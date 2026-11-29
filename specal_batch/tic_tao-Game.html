@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic-Tac-Toe</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --cell-bg: #334155;
+            --cell-hover: #475569;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --x-color: #38bdf8;
+            --o-color: #fb7185;
+            --win-bg: #14532d;
+            --win-border: #4ade80;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: var(--bg);
+            color: var(--text);
+            padding: 1rem;
+        }
+
+        .game {
+            width: 100%;
+            max-width: 380px;
+            background: var(--panel);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .score-box {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 0.6rem 0.4rem;
+        }
+
+        .score-box .label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .score-box .value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 0.15rem;
+        }
+
+        .score-x .value {
+            color: var(--x-color);
+        }
+
+        .score-o .value {
+            color: var(--o-color);
+        }
+
+        .status {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            min-height: 1.5rem;
+            color: var(--text);
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.65rem;
+            aspect-ratio: 1 / 1;
+            margin-bottom: 1.25rem;
+        }
+
+        .cell {
+            background: var(--cell-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+        }
+
+        .cell:hover:not(:disabled) {
+            background: var(--cell-hover);
+            transform: translateY(-2px);
+        }
+
+        .cell:disabled {
+            cursor: default;
+        }
+
+        .cell.x {
+            color: var(--x-color);
+        }
+
+        .cell.o {
+            color: var(--o-color);
+        }
+
+        .cell.win {
+            background: var(--win-bg);
+            border-color: var(--win-border);
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        button.action-btn {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.15s ease, transform 0.1s ease;
+        }
+
+        button.action-btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        #restart-btn {
+            background: var(--x-color);
+            color: #082f49;
+        }
+
+        #reset-scores-btn {
+            background: var(--cell-bg);
+            color: var(--text);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="game">
+        <h1>Tic-Tac-Toe</h1>
+
+        <section class="scoreboard" aria-label="Scoreboard">
+            <div class="score-box score-x">
+                <div class="label">Player X</div>
+                <div class="value" id="score-x">0</div>
+            </div>
+            <div class="score-box">
+                <div class="label">Draws</div>
+                <div class="value" id="score-draws">0</div>
+            </div>
+            <div class="score-box score-o">
+                <div class="label">Player O</div>
+                <div class="value" id="score-o">0</div>
+            </div>
+        </section>
+
+        <p class="status" id="status" aria-live="polite">Player X's turn</p>
+
+        <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe Board">
+            <button class="cell" data-index="0" aria-label="Row 1, Column 1"></button>
+            <button class="cell" data-index="1" aria-label="Row 1, Column 2"></button>
+            <button class="cell" data-index="2" aria-label="Row 1, Column 3"></button>
+            <button class="cell" data-index="3" aria-label="Row 2, Column 1"></button>
+            <button class="cell" data-index="4" aria-label="Row 2, Column 2"></button>
+            <button class="cell" data-index="5" aria-label="Row 2, Column 3"></button>
+            <button class="cell" data-index="6" aria-label="Row 3, Column 1"></button>
+            <button class="cell" data-index="7" aria-label="Row 3, Column 2"></button>
+            <button class="cell" data-index="8" aria-label="Row 3, Column 3"></button>
+        </div>
+
+        <div class="controls">
+            <button class="action-btn" id="restart-btn" type="button">New Round</button>
+            <button class="action-btn" id="reset-scores-btn" type="button">Reset Scores</button>
+        </div>
+    </main>
+
+    <script>
+        const WINNING_COMBOS = [
+            [0, 1, 2],
+            [3, 4, 5],
+            [6, 7, 8],
+            [0, 3, 6],
+            [1, 4, 7],
+            [2, 5, 8],
+            [0, 4, 8],
+            [2, 4, 6],
+        ];
+
+        const cells = Array.from(document.querySelectorAll(".cell"));
+        const statusEl = document.getElementById("status");
+        const restartBtn = document.getElementById("restart-btn");
+        const resetScoresBtn = document.getElementById("reset-scores-btn");
+
+        const scoreXEl = document.getElementById("score-x");
+        const scoreOEl = document.getElementById("score-o");
+        const scoreDrawsEl = document.getElementById("score-draws");
+
+        let boardState = Array(9).fill(null);
+        let currentPlayer = "X";
+        let isGameOver = false;
+        let scores = { X: 0, O: 0, draws: 0 };
+
+        function checkWinner() {
+            for (const combo of WINNING_COMBOS) {
+                const [a, b, c] = combo;
+                if (
+                    boardState[a] &&
+                    boardState[a] === boardState[b] &&
+                    boardState[a] === boardState[c]
+                ) {
+                    return { winner: boardState[a], combo };
+                }
+            }
+            if (boardState.every((cell) => cell !== null)) {
+                return { winner: "draw", combo: [] };
+            }
+            return null;
+        }
+
+        function updateScoreboard() {
+            scoreXEl.textContent = scores.X;
+            scoreOEl.textContent = scores.O;
+            scoreDrawsEl.textContent = scores.draws;
+        }
+
+        function handleCellClick(e) {
+            const cell = e.currentTarget;
+            const index = Number(cell.dataset.index);
+
+            if (isGameOver || boardState[index] !== null) return;
+
+            boardState[index] = currentPlayer;
+            cell.textContent = currentPlayer;
+            cell.classList.add(currentPlayer.toLowerCase());
+            cell.disabled = true;
+
+            const result = checkWinner();
+
+            if (result) {
+                isGameOver = true;
+                cells.forEach((c) => (c.disabled = true));
+
+                if (result.winner === "draw") {
+                    scores.draws += 1;
+                    statusEl.textContent = "It's a draw!";
+                } else {
+                    scores[result.winner] += 1;
+                    result.combo.forEach((idx) => cells[idx].classList.add("win"));
+                    statusEl.textContent = `Player ${result.winner} wins!`;
+                }
+                updateScoreboard();
+                return;
+            }
+
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+            statusEl.textContent = `Player ${currentPlayer}'s turn`;
+        }
+
+        function restartRound() {
+            boardState = Array(9).fill(null);
+            currentPlayer = "X";
+            isGameOver = false;
+            statusEl.textContent = "Player X's turn";
+
+            cells.forEach((cell) => {
+                cell.textContent = "";
+                cell.disabled = false;
+                cell.classList.remove("x", "o", "win");
+            });
+        }
+
+        function resetAllScores() {
+            scores = { X: 0, O: 0, draws: 0 };
+            updateScoreboard();
+            restartRound();
+        }
+
+        cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
+        restartBtn.addEventListener("click", restartRound);
+        resetScoresBtn.addEventListener("click", resetAllScores);
+    </script>
+</body>
+
+</html>

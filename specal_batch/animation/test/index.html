@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+
+body{width: 100vw;height: 100vw;box-sizing: border-box;margin: 0%;padding: 0%;margin: ;}</style>
+    <!-- <script src="https://cdn.jsdelivr.net/gh/0sonukumar1/website-for-code-learning@main/0COMMAN/index.js"defer></script> -->
+</head>
+<body>
+    <!-- <div class="nav_contener"></div>
+    <span>sonu kumar purhara</span>
+    <buttonl>+919876543210</buttonl> -->
+    <script>
+    function border(){  const body=document.querySelector("body");
+        body.addEventListener("click",(e)=>{
+            console.log(e.clientX,e.clientY)
+            const div=document.createElement("span"); div.innerHTML = 'hi, welcome'
+            div.style.marginLeft = `${e.clientX}px`;
+            div.style.marginTop = `${e.clientY }px`;
+
+            body.appendChild(div);
+           
+        })
+     };border();
+
+        
+    </script>
+</body>
+</html>

@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/zindex/style1.css">
     <style>
       *{font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;}
-     
+     .mc_d1{color:navy;#cf4e0e}
       div .mc_d1 button{
         position:fixed;top: 2rem;right: 0px;z-index:11;
         margin-right: 3rem;border: none;border: 1px solid rgb(6, 9, 231);border-radius: 50%; width: 2rem;height: 2rem;
@@ -55,7 +55,7 @@
         details li a{font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;text-transform: capitalize;
 
       }
-      .mcrd_specalBatch{text-align: center;display: flex;justify-content: center;align-items: center;
+      .mcrd_specalBatch{text-align: center;display: flex;justify-content: center;align-items: center; 
     
       }
       .open_rshu{animation: open_rshu 0.2s linear;
@@ -135,6 +135,7 @@
  
 <div class="under_DS">
   <ol>
+    <li><a href="/task/everyDayenglish1_365Day.html">Every day English1-365 day</a></li>
 <li><a href="/task/goodEnglish.html">Good English book</a></li>
 <li><a href="/task/englishTranslation.html">English Translation book</a></li>
 <li><a href="/task/englisGramer.html">English grammar</a></li>
@@ -173,6 +174,7 @@
   <summary>Science Subject</summary>
     
 <div class="under_DS">
+  <li><a href="/specal_batch/tic_tao-Game.html">tic_tao-Game</a></li>
 <!-- <ol>
     <li><a href="/book/">science1</a></li>
     <li><a href="book/">science2</a></li>
@@ -224,13 +226,14 @@
 
 
         <div class="microdiv_container_without_mcd1"> 
-<div class="microdiv mcrd_specalBatch"><a href="/specal_batch/specal_batch.html">Specal Batch</a> </div>
-<div class="microdiv microdiv1"> </div>
 
-<div class="microdiv" style="background-color: transparent;"> </div><div class="microdiv" style="background-color: transparent;"> </div>
 
-<div class="microdiv" style="background-color: transparent;width: 99vw;height:auto;object-fit: cover;"> <img src="/image_container/classWise/pcsBanar.jpeg" alt=""style="width:100%;height:100%"></div>
+<div class="microdiv" style="background-color: transparent;width: 99vw;height:auto;object-fit: cover;margin: 2rem;padding: 0%;"> <img src="/image_container/comman_image/pcs_school_image1.3.jpeg" alt=""style="width:100%;height:100%;"></div>
+<div class="microdiv mcrd_specalBatch"><a href="/specal_batch/specal_batch.html"style="border:2px solid white;border-radius:1pc;padding:0.5rem">Specal Batch</a> </div>
+<!-- <div class="microdiv microdiv1"> </div> -->
 
+<div class="microdiv" style="background-color: transparent;"> </div>
+<div class="microdiv" style="background-color: transparent;"> </div>
 
  
 <!-- <div class="microdiv"> </div>
@@ -341,11 +344,11 @@ const microdiv=document.createElement("div");
     microdiv.innerHTML=`
     <!-- <div style=" border: 0px solid;text-align: center;">class ${all_microdiv_detail[i - 1].class}</div>-->
 
-            <a href="/task/${all_microdiv_detail[i-1].subject_link.trim() }.html" style="border:0px solid green;width:75vw;  display:block;border-radius:1pc">
+            <a href="/task/${all_microdiv_detail[i-1].subject_link.trim() }.html" style="border:0px solid green;width:e75vw;  display:block;border-radius:1pc">
 
 
-           <div class="microdiv_a_innerDiv" style=" display: flexe;object-fit: cover; width: 60vw;height: 200px;aspect-ratio: 3/4;border:0px solid  ;display: flex;">
-               <img src="image_container/classWise/${all_microdiv_detail[i - 1].image_link.trim() }.jpeg" alt="" style="height:100%;width: 100%;;  border:0px solid  ;border-radius:1pc">
+           <div class="microdiv_a_innerDiv" style=" display: flexe;object-fit: cover; width: 60vw;height: auto;aspect-ratio: 3/4;border:0px solid  ;display: flex;">
+               <img src="image_container/classWise/${all_microdiv_detail[i - 1].image_link.trim() }.jpeg" alt="" style="height:auto;width: 100%;;  border:0px solid  ;border-radius:1pc">
              </div>
 
 

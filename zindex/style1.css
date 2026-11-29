@@ -39,8 +39,8 @@
 
 .microdiv {
   width: 85%;
-   /* height: 20vh; */
-/* min-height: 20vh; */
+  /* height: 20vh; */
+  /* min-height: 20vh; */
   margin-left: 0rem;
   padding: 1rem;
   margin-bottom: 2rem;
@@ -48,10 +48,10 @@
   display: block;
   border-radius: 1pc;
   background-color: white;
-
-  
 }
-.microdiv a{border: 1px solid rgb(255, 255, 255);}
+.microdiv a {
+  border: 1px solid rgb(255, 255, 255);
+}
 .mcrd_specalBatch {
   width: 50vw;
   height: 2rem;
@@ -73,7 +73,7 @@ div .mc_d1 {
 
 div .mc_d1 h1 {
   /* margin-right: auto; */
-     margin-right: auto; 
+  margin-right: auto;
   padding-left: 20px;
 }
 
@@ -84,6 +84,24 @@ div .mc_d1 h1 {
 
     margin-left: 0rem;
   } */
+  .microdiv {
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0rem;
+    margin-bottom: 1rem;
+    background-color: transparent;
+  }
+  .mcrd1{margin-top: 3rem;}
+  /* .microdiv_a_innerDiv {
+    width: 100vw;
+  }
+*/
+  .microdiv_a_innerDiv {
+    width: 100vw;background-color: transparent;border: 5px solid white !important;border-radius: 1pc;position: relative;z-index:10;top: 0px;
+  } 
+    
   div .mc_d1 button {
     position: fixed;
     top: 2rem;
@@ -120,12 +138,23 @@ div .mc_d1 h1 {
   align-items: center;
   flex-wrap: wrap;
 }
-@media screen and (min-width:600px) {
-    .microdiv_container_without_mcd1{display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;}
-       .microdiv{ width: 25vw;margin: 2rem;;padding-right: 0rem;}  
-        .microdiv a{width: 23vw !important;}
-        .microdiv_a_innerDiv{width: 20vw !important; }
+@media screen and (min-width: 600px) {
+  .microdiv_container_without_mcd1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .microdiv {
+    width: 25vw;
+    margin-left: 1rem;
+    margin-top: 1rem;
+    padding-right: 0rem;
+  }
+  .microdiv a {
+    width: 23vw !important;
+  }
+  .microdiv_a_innerDiv {
+    width: 20vw !important;
+  }
 }
