@@ -261,7 +261,7 @@
 
         function handleCellClick(e) {
             const cell = e.currentTarget;
-            const index = Number(cell.dataset.index);
+            const index = Number(cell.dataset.index);  
 
             if (isGameOver || boardState[index] !== null) return;
 
