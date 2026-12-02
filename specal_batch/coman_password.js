@@ -19,8 +19,10 @@ const open_colse = document.querySelector(".open_colse");
 const body = document.querySelector("body");
 open_colse.style.display = "none";
 displaybody_input.addEventListener("keyup", () => {
+  let x = 10;
   if (displaybody_input.value == +887326) {
     open_colse.style.display = "block";
     displaybody_input.style.display = "none";
   }
 });
+// displaybody_input.value == +887326

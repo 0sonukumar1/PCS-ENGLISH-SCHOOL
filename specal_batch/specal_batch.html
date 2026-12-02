@@ -20,6 +20,7 @@
         ul{margin-top: 1rem;}
         li a{display: block;padding: 0.5rem; border-radius: 0.5rem; color:black;margin-bottom: 0.5rem;text-transform: capitalize;}
         li a:hover{ background-color:rgb(190, 214, 247);}  
+        .youtube_container{display: ;}
         </style> 
 </head>
 <body>
@@ -47,13 +48,31 @@
                 <li><a href="/specal_batch/work_time.html">work time</a></li>
                 <li><a href="/specal_batch/paddy.html">paddy cutting</a></li>
                 <li><a href="/specal_batch/balloon_liking.html">balloon diffusing</a></li>
-                <iframe width="80%" height="auto" src="https://www.youtube.com/embed/kBUUp_3alMs?si=PqItNakKA_zfsQfH"
-                  title="YouTube video player" frameborder="0"
+                <input type="text"class="youTube_pass"placeholder="Enter password">
+                <div style="background-color: #333;width: 50vw ;height:150px;"> 
+                  
+                <iframe id="ytPlayer" class="youtube_container" src="https://www.youtube.com/embed/kBUUp_3alMs?si=PqItNakKA_zfsQfH"
+                  title="YouTube video player"
+                  style="display: none; width: 50vw; max-width: 800px; aspect-ratio: 16 / 9; height: auto; border: 0; background-color: transparent;width: 50vw ;height:150px;"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                 
+                <!-- <video style="width: 50vw ;height:150px;;display: none;background-color: transparent;" class="youtube_container" src="/image_container/comman_image/pcs_school_overview_videos.mp4" frameborder="0"autoplay allowfullscreen></video> -->
+</div>
+               
+               
             </ol>
        
  
 </div>
+<script>
+  const youtube_container=document.querySelector(".youtube_container");
+const youTube_pass=document.querySelector(".youTube_pass");
+// youTube_pass.style.transform="translateY(70px)";
+  youTube_pass.style.padding="0.3rem"
+  youTube_pass.addEventListener("keyup",()=>{  
+  if(youTube_pass.value==12345){ youtube_container.style.display="block"; youTube_pass.style.visibility="hidden" ; }
+   })
+</script>
 </body>
 </html>
