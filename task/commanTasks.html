@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>जोड़, घटाव, गुना, भाग अभ्यास</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px 14px;
+            background: #f4f6f9;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 22px 18px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .btn-primary {
+            padding: 10px 18px;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .section-block {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 14px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e2e8f0;
+            color: #0f172a;
+        }
+
+        .problems-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+        }
+
+        .problem-card {
+            position: relative;
+            overflow: hidden;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 16px 14px;
+            min-width: 175px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .problem-card.card-correct {
+            border-color: #16a34a;
+            background: #ffffff;
+            box-shadow: inset 0 0 0 999px rgba(240, 253, 244, 0.65);
+        }
+
+        /* पूरे डिव (कार्ड) के ऊपर बड़ा सा पतली लाइन का ग्रीन टिक */
+        .big-thin-tick-overlay {
+            display: none;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+            padding: 10px;
+        }
+
+        .problem-card.card-correct .big-thin-tick-overlay {
+            display: block;
+        }
+
+        /* सिग्नेचर इमेज ओवरले (सफ़ेद हिस्सा multiply से पारदर्शी दिखेगा) */
+        .signature-overlay {
+            display: none;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            z-index: 4;
+            padding: 8px;
+            mix-blend-mode: multiply;
+            opacity: 0.9;
+        }
+
+        .problem-card.card-correct .signature-overlay {
+            display: block;
+        }
+
+        .problem-title {
+            width: 100%;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        /* पारंपरिक गणित का स्टाइल */
+        .math-box {
+            font-family: "Courier New", monospace;
+            font-size: 22px;
+            line-height: 1.5;
+        }
+
+        .num-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .div-inline-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 0;
+        }
+
+        .op-sign {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .sum-line {
+            border-top: 2px solid #111827;
+            margin-top: 6px;
+            padding-top: 8px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* दाएँ (इकाई) से बाएँ (दहाई/सैकड़ा) अंक जोड़ने के लिए सेटिंग */
+        .answer-input {
+            width: 135px;
+            padding: 6px 8px;
+            font-family: "Courier New", monospace;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+            direction: ltr;
+            border: 2px solid #94a3b8;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .item-status {
+            margin-top: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            min-height: 18px;
+            text-align: center;
+        }
+
+        .correct {
+            color: #15803d;
+        }
+
+        .wrong {
+            color: #b91c1c;
+        }
+
+        .actions-footer {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn-check {
+            padding: 12px 24px;
+            background: #0f766e;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn-check:hover {
+            background: #115e59;
+        }
+
+        .summary-box {
+            margin-top: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.6;
+            min-height: 24px;
+        }
+
+        /* मोबाइल व्यू के लिए पूरा सेक्शन सेंटर में */
+        @media (max-width: 640px) {
+            .header-row {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .section-block {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title {
+                width: 100%;
+                text-align: center;
+            }
+
+            .problems-grid {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .problem-card {
+                width: 100%;
+                max-width: 240px;
+            }
+
+            .actions-footer {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-row">
+            <h2>जोड़, घटाव, गुना और भाग अभ्यास</h2>
+            <button type="button" class="btn-primary" onclick="generateAllSections()">नए 20 सवाल बनाएँ</button>
+        </div>
+
+        <!-- जोड़ -->
+        <div class="section-block">
+            <div class="section-title">1. जोड़ (Addition +)</div>
+            <div id="addArea" class="problems-grid"></div>
+        </div>
+
+        <!-- घटाव -->
+        <div class="section-block">
+            <div class="section-title">2. घटाव (Subtraction -)</div>
+            <div id="subArea" class="problems-grid"></div>
+        </div>
+
+        <!-- गुना -->
+        <div class="section-block">
+            <div class="section-title">3. गुना (Multiplication ×)</div>
+            <div id="mulArea" class="problems-grid"></div>
+        </div>
+
+        <!-- भाग -->
+        <div class="section-block">
+            <div class="section-title">4. भाग (Division ÷)</div>
+            <div id="divArea" class="problems-grid"></div>
+        </div>
+
+        <div class="actions-footer">
+            <button type="button" class="btn-check" onclick="checkAllSections()">सभी 20 सवाल जाँचें</button>
+            <div id="summaryArea" class="summary-box"></div>
+        </div>
+    </div>
+    <!-- <img src="/comman/sonukumar_signature.jpeg" alt=""> -->
+    <script>
+        // आपकी सिग्नेचर इमेज का पाथ
+        const SIGNATURE_IMAGE_URL = "/comman/sonukumar_signature.jpeg";
+
+        const PER_SECTION = 5;
+
+        const sections = [
+            { key: "add", label: "जोड़", symbol: "+", containerId: "addArea", answers: [] },
+            { key: "sub", label: "घटाव", symbol: "-", containerId: "subArea", answers: [] },
+            { key: "mul", label: "गुना", symbol: "×", containerId: "mulArea", answers: [] },
+            { key: "div", label: "भाग", symbol: "÷", containerId: "divArea", answers: [] }
+        ];
+
+        /* पूरे कार्ड के ऊपर बड़ा सा पतला ग्रीन टिक */
+        const bigThinGreenTickSvg = `
+      <svg class="big-thin-tick-overlay" viewBox="0 0 120 120" fill="none" aria-label="सही टिक">
+        <polyline
+          points="16,66 48,98 106,22"
+          stroke="#16a34a"
+          stroke-width="3.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-opacity="0.82"
+        />
+      </svg>
+    `;
+
+        /* यदि sin.jpg लोड न हो पाए तो फ़ॉलबैक सिग्नेचर SVG */
+        const fallbackSignatureSvg = `
+      <svg class="signature-overlay" viewBox="0 0 220 140" fill="none" aria-label="Signature">
+        <g transform="translate(110, 72) rotate(-25) translate(-110, -72)">
+          <path d="M46 60 C35 45, 20 52, 23 68 C25 80, 48 78, 46 96 C44 110, 25 113, 19 101" stroke="#111827" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
+          <path d="M54 78 C46 78, 44 96, 53 97 C61 98, 63 80, 54 78 Z" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
+          <path d="M66 78 L67 97 M67 86 C71 77, 78 77, 79 87 L80 97" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
+          <path d="M86 79 L87 92 C88 98, 96 97, 98 89 L99 78 L100 96" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
+          <path d="M114 42 L115 98 M128 69 L115 82 L131 97" stroke="#111827" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
+          <path d="M136 79 L137 92 C138 97, 144 96, 146 88 L147 78 L148 96" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
+          <path d="M153 79 L154 96 M154 85 C157 78, 162 78, 163 86 L164 96 M164 85 C167 78, 172 78, 173 86 L174 96" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
+          <path d="M187 80 C179 80, 178 95, 185 96 C190 96, 192 86, 192 80 L193 95" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
+          <path d="M198 95 L199 80 C202 76, 207 76, 209 80 L228 28" stroke="#111827" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" />
+        </g>
+      </svg>
+    `;
+
+        function getSignatureOverlayHtml() {
+            if (!SIGNATURE_IMAGE_URL) return fallbackSignatureSvg;
+            return `
+        <img
+          class="signature-overlay"
+          src="${SIGNATURE_IMAGE_URL}"
+          alt="Signature"
+          onerror="this.outerHTML = fallbackSignatureSvg;"
+        />
+      `;
+        }
+
+        function getRandomByDigits(digits) {
+            const min = Math.pow(10, digits - 1);
+            const max = Math.pow(10, digits) - 1;
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function getRandomDivisor1Digit() {
+            return Math.floor(Math.random() * 8) + 2;
+        }
+
+        function attachRtlDigitHandler(inputEl) {
+            inputEl.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    checkAllSections();
+                    return;
+                }
+
+                if (/^[0-9]$/.test(e.key)) {
+                    e.preventDefault();
+                    if (inputEl.value.length >= 12) return;
+                    inputEl.value = e.key + inputEl.value;
+                    requestAnimationFrame(() => inputEl.setSelectionRange(0, 0));
+                } else if (e.key === "Backspace") {
+                    e.preventDefault();
+                    inputEl.value = inputEl.value.slice(1);
+                    requestAnimationFrame(() => inputEl.setSelectionRange(0, 0));
+                } else if (e.key === "Delete") {
+                    e.preventDefault();
+                    inputEl.value = "";
+                } else if (e.key === "Tab" || e.key.startsWith("Arrow")) {
+                    // सामान्य नेविगेशन की अनुमति दें
+                } else {
+                    e.preventDefault();
+                }
+            });
+
+            inputEl.addEventListener("input", () => {
+                inputEl.value = inputEl.value.replace(/[^0-9]/g, "");
+            });
+        }
+
+        function createPairForOperation(opKey) {
+            if (opKey === "div") {
+                let divisor = getRandomDivisor1Digit();
+                let minQuotient = Math.ceil(10 / divisor);
+                let maxQuotient = Math.floor(99 / divisor);
+
+                if (minQuotient > maxQuotient) {
+                    divisor = 2;
+                    minQuotient = 5;
+                    maxQuotient = 49;
+                }
+
+                const quotient = Math.floor(Math.random() * (maxQuotient - minQuotient + 1)) + minQuotient;
+                const dividend = divisor * quotient;
+
+                return {
+                    isDivision: true,
+                    dividend,
+                    divisor,
+                    expected: quotient
+                };
+            }
+
+            if (opKey === "mul") {
+                const top = getRandomByDigits(2);
+                const bottom = getRandomByDigits(1);
+                return { isDivision: false, top, bottom, expected: top * bottom };
+            }
+
+            let a = getRandomByDigits(2);
+            let b = getRandomByDigits(2);
+
+            if (opKey === "sub") {
+                if (b > a) {
+                    const temp = a;
+                    a = b;
+                    b = temp;
+                }
+                return { isDivision: false, top: a, bottom: b, expected: a - b };
+            }
+
+            return { isDivision: false, top: a, bottom: b, expected: a + b };
+        }
+
+        function generateAllSections() {
+            let firstInput = null;
+            const overlayHtml = getSignatureOverlayHtml();
+
+            sections.forEach((sec) => {
+                sec.answers = [];
+                const area = document.getElementById(sec.containerId);
+                area.innerHTML = "";
+
+                for (let i = 0; i < PER_SECTION; i++) {
+                    const pair = createPairForOperation(sec.key);
+                    sec.answers.push(pair.expected);
+
+                    const cardId = `${sec.key}_card_${i}`;
+                    const inputId = `${sec.key}_ans_${i}`;
+                    const statusId = `${sec.key}_status_${i}`;
+
+                    const problemBodyHtml = pair.isDivision
+                        ? `
+              <div class="div-inline-row">
+                <span>${pair.dividend}</span>
+                <span class="op-sign">${sec.symbol}</span>
+                <span>${pair.divisor}</span>
+              </div>
+            `
+                        : `
+              <div class="num-row">
+                <span>${pair.top}</span>
+              </div>
+              <div class="num-row">
+                <span class="op-sign">${sec.symbol}</span>
+                <span>${pair.bottom}</span>
+              </div>
+            `;
+
+                    const card = document.createElement("div");
+                    card.id = cardId;
+                    card.className = "problem-card";
+                    card.innerHTML = `
+            ${bigThinGreenTickSvg}
+            ${overlayHtml}
+            <div class="problem-title">${sec.label} ${i + 1}</div>
+            <div class="math-box">
+              ${problemBodyHtml}
+              <div class="sum-line">
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  id="${inputId}"
+                  class="answer-input"
+                  placeholder="दाएँ से लिखें"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+            <div id="${statusId}" class="item-status"></div>
+          `;
+
+                    area.appendChild(card);
+
+                    const inputEl = document.getElementById(inputId);
+                    attachRtlDigitHandler(inputEl);
+                    if (!firstInput) firstInput = inputEl;
+                }
+            });
+
+            if (firstInput) firstInput.focus();
+
+            const summaryEl = document.getElementById("summaryArea");
+            summaryEl.textContent = "";
+            summaryEl.className = "summary-box";
+        }
+
+        function checkAllSections() {
+            let totalCorrect = 0;
+            let totalWrong = 0;
+            const breakdown = [];
+
+            sections.forEach((sec) => {
+                let secCorrect = 0;
+
+                for (let i = 0; i < PER_SECTION; i++) {
+                    const cardEl = document.getElementById(`${sec.key}_card_${i}`);
+                    const inputEl = document.getElementById(`${sec.key}_ans_${i}`);
+                    const statusEl = document.getElementById(`${sec.key}_status_${i}`);
+                    const rawVal = inputEl.value.trim();
+                    const userVal = parseInt(rawVal, 10);
+                    const expected = sec.answers[i];
+
+                    if (rawVal !== "" && !isNaN(userVal) && userVal === expected) {
+                        secCorrect++;
+                        totalCorrect++;
+                        cardEl.classList.add("card-correct");
+                        statusEl.textContent = "सही";
+                        statusEl.className = "item-status correct";
+                        inputEl.style.borderColor = "#15803d";
+                    } else {
+                        totalWrong++;
+                        cardEl.classList.remove("card-correct");
+                        statusEl.textContent = rawVal === "" ? "खाली" : "गलत";
+                        statusEl.className = "item-status wrong";
+                        inputEl.style.borderColor = "#b91c1c";
+                    }
+                }
+
+                breakdown.push(`${sec.label}: ${secCorrect}/${PER_SECTION}`);
+            });
+
+            const totalQuestions = PER_SECTION * sections.length;
+            const summaryEl = document.getElementById("summaryArea");
+            summaryEl.innerHTML = `
+        कुल परिणाम: ${totalCorrect} सही, ${totalWrong} गलत (कुल ${totalQuestions} सवाल)<br/>
+        विवरण: ${breakdown.join(" | ")}
+      `;
+            summaryEl.className = totalWrong === 0 ? "summary-box correct" : "summary-box wrong";
+        }
+
+        document.addEventListener("DOMContentLoaded", generateAllSections);
+    </script>
+</body>
+
+</html>
