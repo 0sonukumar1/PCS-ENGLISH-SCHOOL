@@ -10,7 +10,7 @@
     <title>3D Calculator</title>
     <script src="/netlifyiconjs/netlifyicon.js" defer></script>
     <link rel="shortcut icon" href="/task/pcslogoimage.svg" type="image/x-icon">
-    <script src=""></script>
+    
     <link rel="stylesheet" hrekf="/test/calcy_input.css">
     <style id="cube-styles">
         /* Paste this inside the <style id="cube-styles"> tag */
@@ -20,8 +20,8 @@
             justify-content: center;
             align-items: center;
             height: vh;
-            background-color:
-                rgba(221, 148, 13, 0.76);
+            background-color: bisque;
+                rgba(155, 231, 105, 1.0);
             font-family: sans-serif;
             --p_size: 100px
         }
@@ -205,7 +205,7 @@ border-bottom-left-radius: 15%;     */
             margin-top: 10vh;
             transform-style: preserve-3d;
             outline-color: red;
-            border: 2px solid red;
+            border: 2px solid green;
 
 
         }
@@ -227,12 +227,12 @@ border-bottom-left-radius: 15%;     */
         }
 
         .cube11 .front {
-            font-size: 65px;
+            font-size: 1.5rem;
             font-weight: 100;
         }
 
         .cube15 .front {
-            font-size: 40px;
+            font-size: 1.5rem;
             font-weight: 200;
 
         }
@@ -257,15 +257,15 @@ border-bottom-left-radius: 15%;     */
             "C",
             "%",
             "⌫",
-            "/",
+            "÷",
             7,
             8,
             9,
-            "*",
+            "×",
             4,
             5,
             6,
-            "-",
+            "−",
             1,
             2,
             3,
@@ -275,7 +275,7 @@ border-bottom-left-radius: 15%;     */
             ".",
             "=",
         ];
-        contener.innerHTML += `<div class="div_before_input"></div><input type="text" name="" id="" placeholder=' ' readonly autofocus>`;
+        contener.innerHTML += `<div class="div_before_input"></div><input type="text" name="" id="" placeholder=' 'readonly   autofocus>`;
         /* 
          contener.innerHTML+=`        
         
@@ -322,10 +322,15 @@ border-bottom-left-radius: 15%;     */
     </div>`
         })
         let input = document.querySelector("input");
+    //     input.addEventListener("keyup",(e)=>{
+    //         if(e.key==7) { console.log(99999) } else { readonly = false }
+    //         console.log(e)
+    //         // if(e.innerText=="+"&&-,-,*,/,%,1,2,3,4,5,6,,7,8,9,0,.,00,=){iv = eval(input.value);readonly=true}else{readonly=false}
+    // })
         const front = document.querySelectorAll(".front");
 
         front.forEach((item) => {
-            const operator_array = ["+", "-", "*", "/", "%"];
+            const operator_array = ["+", "−", "×", "÷", "%"];
             if (operator_array.includes(item.innerText)) {
                 item.classList.add("operator")
             }
@@ -424,13 +429,20 @@ border-bottom-left-radius: 15%;     */
 
                 //console.log(eval(input.value));
                 if (e.target.innerText == "=") {
+                     input.value=input.value.replaceAll("×","*");
+                     input.value = input.value.replaceAll( "÷", "/");
+                     input.value = input.value.replaceAll("−", "-");
+                     input.value=input.value.replaceAll("%","/100");
+                    iv = eval(input.value);
+                     
                     iv = eval(input.value);
                     input.value = `   ${iv}`;
-                    console.log("seven")
+                    
                     input.style.color = "";
-                    input.style.fontSize = '50px'
+                    input.style.fontSize = '50px';
+                   
                 }
-
+//  input.addEventListener("keyup", () => { iv = eval(input.value); })
 
                 if (e.target.innerText !== "=") {
                     //input.style.color = 'white';
@@ -444,7 +456,7 @@ border-bottom-left-radius: 15%;     */
                     input.value = `${input.value.substring(0, input.value.length - 1)}`
                 }
 
-
+if(input.value==="+−×÷"){input.value="sonu kumar purhara +91 8002816024"}
 
 
                 if (e.target.innerText === "C") { input.value = "" }
