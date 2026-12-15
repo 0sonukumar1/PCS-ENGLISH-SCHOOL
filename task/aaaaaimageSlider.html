@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Image Slider</title>
+    <link rel="stylesheet" href="style.css">
+    <style>* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f4f4f9;
+}
+
+/* Outer frame that hides off-screen images */
+.slider-container {
+  width: 90%;
+  max-width: 800px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Inner track holding all images in a horizontal row */
+.slider-wrapper {
+  display: flex;
+  width: 100%;
+  /* 16s total = 4 seconds per image (4 images) */
+  animation: slide 16s infinite;
+}
+
+/* Pause sliding when the user hovers over an image */
+.slider-wrapper:hover {
+  animation-play-state: paused;
+}
+
+.slider-wrapper img {
+  width: 100%;
+  flex-shrink: 0; /* Prevents images from squishing */
+  object-fit: cover;
+}
+
+/* Keyframes for 4 images: holds each slide, then quickly transitions */
+@keyframes slide {
+  0%, 20% {
+    transform: translateX(0%);
+  }
+  25%, 45% {
+    transform: translateX(-100%);
+  }
+  50%, 70% {
+    transform: translateX(-200%);
+  }
+  75%, 95% {
+    transform: translateX(-300%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+</style>
+</head>
+
+<body>
+
+    <div class="slider-container">
+        <div class="slider-wrapper">
+            <img src="https://picsum.photos" alt="Slide 1">
+            <img src="https://picsum.photos" alt="Slide 2">
+            <img src="https://picsum.photos" alt="Slide 3">
+            <img src="https://picsum.photos" alt="Slide 4">
+        </div>
+    </div>
+
+</body>
+
+</html>

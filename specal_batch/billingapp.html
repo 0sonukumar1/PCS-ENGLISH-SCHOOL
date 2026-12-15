@@ -1,0 +1,3719 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>स्मार्ट मॉडर्न दुकान बिलिंग स्लिप कैलकुलेटर</title>
+  <script src="/netlifyiconjs/netlifyicon.js" defer></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      padding: 0;
+      margin: 0;
+      font-family: "Noto Sans Devanagari", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --bg-page: #f3f4f6;
+      --bg-card: #fcfcfd;
+      --bg-soft: #f8fafc;
+      --bg-bar: #f1f5f9;
+      --border-grid: #94a3b8;
+      --border-cell: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-green: #15803d;
+      --accent-green-hover: #166534;
+      --accent-blue: #0369a1;
+      --accent-blue-hover: #075985;
+      --accent-red: #dc2626;
+      --edit-bg: #fef08a;
+      --edit-text: #78350f;
+      --edit-border: #eab308;
+      --match-letter: #1d4ed8;
+      --unit-recessed-bg: #e9eef5;
+      --unit-recessed-text: #64748b;
+      --unit-recessed-border: #cbd5e1;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg-page);
+      color: var(--text-main);
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg-card);
+      padding: 8px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      padding: 0 0 4px 0;
+      border-bottom: 1.5px solid var(--border-grid);
+      margin: 0;
+      flex-shrink: 0;
+      background: var(--bg-card);
+      z-index: 25;
+      position: relative;
+      overflow: visible;
+    }
+
+    .header-meta-compact {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+      flex-wrap: nowrap;
+    }
+
+    .header-bill-chip {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 2px 6px;
+      font-size: 11px;
+      line-height: 1.25;
+      font-weight: 700;
+      border-radius: 2px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .header-date-small {
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.25;
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right-wrap {
+      position: relative;
+      flex-shrink: 0;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-voice {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #38bdf8;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      line-height: 1.1;
+      border-radius: 3px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-voice:hover {
+      background: #bae6fd;
+    }
+
+    .btn-voice.listening {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #ef4444;
+      animation: pulseVoice 1.1s infinite;
+    }
+
+    @keyframes pulseVoice {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(220, 38, 38, 0); }
+    }
+
+    .btn-hamburger {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-grid);
+      padding: 5px 10px;
+      font-size: 16px;
+      line-height: 1;
+      border-radius: 3px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-hamburger:hover,
+    .btn-hamburger.active {
+      background: #e2e8f0;
+    }
+
+    .top-menu-drawer {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      width: 255px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--text-main);
+      border-radius: 3px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+      padding: 10px;
+      z-index: 60;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .top-menu-drawer.open {
+      display: flex;
+    }
+
+    .menu-info-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-cell);
+      border-radius: 2px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: var(--border-cell);
+      margin: 1px 0;
+    }
+
+    .menu-actions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-undo-redo-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .active-bill-badge {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub {
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-records {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #0f172a;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+      width: 100%;
+      text-align: center;
+    }
+
+    .btn-records:hover {
+      background: #1e293b;
+    }
+
+    .btn-calc-open {
+      background: var(--bg-bar);
+      color: var(--text-main);
+      border: 1px solid var(--border-grid);
+      padding: 8px 12px;
+      font-size: 13.5px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-weight: 700;
+      width: 100%;
+      text-align: center;
+    }
+
+    .btn-calc-open:hover {
+      background: #e2e8f0;
+    }
+
+    .voice-live-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 10px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-top: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1e3a8a;
+      flex-shrink: 0;
+    }
+
+    .voice-live-banner.open {
+      display: flex;
+    }
+
+    .voice-live-transcript {
+      color: var(--text-main);
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .voice-stop-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 2.2fr) minmax(115px, 1.25fr) minmax(110px, 1.15fr) auto;
+      gap: 4px;
+      margin: 0;
+      background: var(--bg-bar);
+      padding: 4px;
+      border: 1px solid var(--border-grid);
+      border-top: none;
+      border-radius: 0;
+      align-items: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .name-dropdown-wrap {
+      position: relative;
+      min-width: 0;
+    }
+
+    .unit-field-wrap {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      min-width: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      border-radius: 2px;
+      padding-right: 4px;
+    }
+
+    .unit-field-wrap input {
+      border: none;
+      box-shadow: none;
+      padding: 6px 6px;
+      font-size: 14.5px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .unit-field-wrap input:focus {
+      box-shadow: none;
+    }
+
+    .unit-field-wrap:focus-within {
+      border-color: var(--accent-green);
+      box-shadow: inset 0 0 0 1px var(--accent-green);
+    }
+
+    .unit-recessed-tag {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      line-height: 1.15;
+      font-weight: 600;
+      color: var(--unit-recessed-text);
+      background: var(--unit-recessed-bg);
+      border: 1px solid var(--unit-recessed-border);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+      padding: 2px 5px;
+      border-radius: 2px;
+      opacity: 0.88;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .th-unit-sub {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--unit-recessed-text);
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid #cbd5e1;
+      box-shadow: inset 0 1px 1px rgba(15, 23, 42, 0.08);
+      padding: 1px 4px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .recommend-box {
+      display: none;
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      border-radius: 2px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+      z-index: 40;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .recommend-box.open {
+      display: block;
+    }
+
+    .recommend-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      border-bottom: 1px solid #e2e8f0;
+      cursor: pointer;
+      background: var(--bg-card);
+    }
+
+    .recommend-item:last-child {
+      border-bottom: none;
+    }
+
+    .recommend-item:hover,
+    .recommend-item.active-rec {
+      background: #e0f2fe;
+    }
+
+    .match-blue {
+      color: var(--match-letter);
+      font-weight: 700;
+    }
+
+    .rec-rate {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 8px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rec-empty {
+      padding: 9px 10px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    input, button {
+      padding: 7px 9px;
+      border-radius: 2px;
+      font-size: 15px;
+      min-width: 0;
+    }
+
+    input {
+      border: 1px solid var(--border-grid);
+      outline: none;
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[readonly] {
+      background: var(--bg-bar);
+      color: #334155;
+    }
+
+    input:focus {
+      border-color: var(--accent-green);
+      box-shadow: inset 0 0 0 1px var(--accent-green);
+    }
+
+    button {
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-add {
+      background: var(--accent-green);
+      color: #ffffff;
+      padding: 7px 14px;
+      white-space: nowrap;
+      font-size: 14.5px;
+    }
+
+    .btn-add:hover:not(:disabled),
+    .btn-add:focus {
+      background: var(--accent-green-hover);
+      outline: 2px solid #86efac;
+    }
+
+    .table-wrap {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      overflow-x: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    table {
+      width: auto;
+      border-collapse: collapse;
+      border: 1px solid var(--border-grid);
+      background: var(--bg-card);
+    }
+
+    #tableWrap > table {
+      border-top: none;
+    }
+
+    th, td {
+      padding: 2px 3px;
+      border: 1px solid var(--border-cell);
+      text-align: left;
+      font-size: 15.5px;
+      vertical-align: middle;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #e2e8f0;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 6px 8px;
+      border-color: var(--border-grid);
+      user-select: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--bg-soft);
+    }
+
+    tbody tr:hover {
+      background: #eff6ff;
+    }
+
+    .row-num {
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 2px 6px;
+      background: var(--bg-bar);
+      min-width: 34px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num {
+      text-align: center;
+    }
+
+    .cell-input {
+      padding: 7px 8px;
+      font-size: 16px;
+      border-radius: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cell-input:hover {
+      border-color: var(--border-grid);
+      background: var(--bg-card);
+    }
+
+    .cell-input:focus {
+      border: 1.5px solid var(--accent-green);
+      background: var(--bg-card);
+      box-shadow: none;
+    }
+
+    .cell-input.edited-cell {
+      background: var(--edit-bg);
+      color: var(--edit-text);
+      font-weight: 700;
+      border-color: var(--edit-border);
+    }
+
+    .cell-input.edited-cell:hover {
+      background: #fde047;
+      border-color: #ca8a04;
+    }
+
+    .cell-input.edited-cell:focus {
+      background: var(--edit-bg);
+      border: 1.5px solid #b45309;
+    }
+
+    .cell-name {
+      width: auto;
+      min-width: 75px;
+      display: inline-block;
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .cell-qty,
+    .cell-rate {
+      text-align: center;
+      width: auto;
+      min-width: 72px;
+      margin: 0 auto;
+      display: block;
+      font-weight: 700;
+    }
+
+    .amount-cell {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-main);
+      white-space: nowrap;
+      padding: 2px 8px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .del-cell {
+      text-align: center;
+      padding: 2px 4px;
+    }
+
+    .btn-del {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 5px 9px;
+      font-size: 14px;
+      border-radius: 2px;
+    }
+
+    .btn-del:hover:not(:disabled) {
+      background: #fecaca;
+    }
+
+    .empty-row td {
+      padding: 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      background: var(--bg-soft);
+    }
+
+    .footer-bar {
+      margin-top: 8px;
+      padding: 14px 14px 19px;
+      background: var(--bg-bar);
+      border: 1px solid var(--border-grid);
+      border-top: 2px solid var(--text-main);
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 20;
+      box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .summary-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .summary {
+      font-size: 20.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    #grandTotal {
+      color: #dc2626;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-stats {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cash-calc-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-grid);
+      overflow-x: auto;
+    }
+
+    .cash-input-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cash-given-input {
+      width: 98px;
+      padding: 4px 7px;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+      border: 1.5px solid var(--accent-blue);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .cash-given-input:focus {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.18);
+    }
+
+    .cash-result-badge {
+      padding: 4px 9px;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: var(--text-muted);
+      border: 1px solid var(--border-grid);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cash-result-badge.take-blue {
+      background: #e0f2fe;
+      color: #0284c7;
+      border-color: #38bdf8;
+    }
+
+    .cash-result-badge.give-purple {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border-color: #c084fc;
+    }
+
+    .cash-result-badge.zero-green {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #4ade80;
+    }
+
+    .green-double-tick {
+      color: #15803d;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-right: 3px;
+      font-size: 15px;
+    }
+
+    .status-msg {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-green);
+      min-height: 16px;
+    }
+
+    .top-right-new-bill {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+
+    .btn-undo {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 7px 10px;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .btn-undo:hover:not(:disabled) {
+      background: #fde68a;
+    }
+
+    .btn-redo {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #60a5fa;
+      padding: 7px 10px;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .btn-redo:hover:not(:disabled) {
+      background: #bfdbfe;
+    }
+
+    .btn-save {
+      background: var(--accent-blue);
+      color: #ffffff;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      width: 100%;
+    }
+
+    .btn-save:hover:not(:disabled) {
+      background: var(--accent-blue-hover);
+    }
+
+    .btn-print {
+      background: var(--accent-green);
+      color: #ffffff;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      width: 100%;
+    }
+
+    .btn-print:hover:not(:disabled) {
+      background: var(--accent-green-hover);
+    }
+
+    .btn-clear {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-grid);
+      padding: 9px 16px;
+      font-size: 14px;
+    }
+
+    .btn-clear:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .records-panel {
+      display: none;
+      position: fixed;
+      top: 42px;
+      left: 20px;
+      right: 20px;
+      max-height: calc(100vh - 58px);
+      overflow-y: auto;
+      z-index: 50;
+      border: 1.5px solid var(--text-main);
+      background: var(--bg-soft);
+      border-radius: 3px;
+      padding: 12px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
+    }
+
+    .records-panel.open {
+      display: block;
+    }
+
+    .records-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-cell);
+    }
+
+    .records-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .records-subnote {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .records-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      width: 210px;
+      padding: 6px 10px;
+      font-size: 13.5px;
+      border: 1px solid var(--border-grid);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 2px;
+    }
+
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border: 1px solid var(--border-grid);
+    }
+
+    .records-table th,
+    .records-table td {
+      padding: 7px 10px;
+      border: 1px solid var(--border-cell);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .records-table th {
+      background: #e2e8f0;
+    }
+
+    .records-table tbody tr.record-row {
+      cursor: pointer;
+    }
+
+    .records-table tbody tr.record-row:hover {
+      background: #eff6ff;
+    }
+
+    .records-table tbody tr.record-row.selected-row {
+      background: #dbeafe;
+    }
+
+    .bill-detail-box {
+      margin-bottom: 12px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-blue);
+      border-radius: 3px;
+      padding: 10px 12px;
+    }
+
+    .bill-detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-cell);
+    }
+
+    .bill-detail-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .bill-detail-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bill-detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bill-detail-payment-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-cell);
+      border-radius: 2px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-summary-chip {
+      padding: 3px 8px;
+      border-radius: 2px;
+      background: var(--bg-bar);
+      border: 1px solid var(--border-cell);
+      color: var(--text-main);
+    }
+
+    .detail-paid-input {
+      width: 92px;
+      padding: 3px 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+      border: 1.5px solid var(--accent-blue);
+      border-radius: 2px;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .bill-detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border: 1px solid var(--border-grid);
+    }
+
+    .bill-detail-table th,
+    .bill-detail-table td {
+      padding: 6px 8px;
+      border: 1px solid var(--border-cell);
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bill-detail-table th {
+      background: var(--bg-bar);
+      position: static;
+    }
+
+    .bill-detail-footer {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 13px;
+      border-radius: 2px;
+    }
+
+    .btn-view {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+
+    .btn-export {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .btn-reset-records {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 6px 11px;
+      font-size: 13px;
+      border-radius: 2px;
+    }
+
+    .btn-reset-records:hover:not(:disabled) {
+      background: #fecaca;
+    }
+
+    .btn-close-panel {
+      background: #e2e8f0;
+      color: var(--text-main);
+      border: 1px solid var(--border-grid);
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .calc-widget {
+      display: none;
+      position: fixed;
+      top: 44px;
+      right: 20px;
+      width: 248px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--text-main);
+      border-radius: 3px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      z-index: 55;
+      overflow: hidden;
+    }
+
+    .calc-widget.open {
+      display: block;
+    }
+
+    .calc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      background: var(--bg-bar);
+      border-bottom: 1px solid var(--border-grid);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .calc-close-btn {
+      background: #e2e8f0;
+      color: var(--text-main);
+      border: 1px solid var(--border-grid);
+      padding: 2px 7px;
+      font-size: 12px;
+      border-radius: 2px;
+      line-height: 1.2;
+    }
+
+    .calc-close-btn:hover {
+      background: #cbd5e1;
+    }
+
+    .calc-screen-wrap {
+      padding: 8px 10px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border-cell);
+    }
+
+    .calc-expr {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      min-height: 15px;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-display {
+      width: 100%;
+      text-align: right;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      background: var(--bg-card);
+      border: 1px solid var(--border-grid);
+      padding: 5px 8px;
+      border-radius: 2px;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px;
+      background: var(--bg-card);
+    }
+
+    .calc-key {
+      padding: 8px 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-cell);
+      border-radius: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-key:hover {
+      background: #e2e8f0;
+    }
+
+    .calc-key.op {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+
+    .calc-key.op:hover {
+      background: #bae6fd;
+    }
+
+    .calc-key.clear {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    .calc-key.clear:hover {
+      background: #fecaca;
+    }
+
+    .calc-key.eq {
+      background: var(--accent-green);
+      color: #ffffff;
+      border-color: var(--accent-green);
+    }
+
+    .calc-key.eq:hover {
+      background: var(--accent-green-hover);
+    }
+
+    #widthMeasurer {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      visibility: hidden;
+      white-space: pre;
+      padding: 7px 8px;
+      font-size: 16px;
+      font-family: "Noto Sans Devanagari", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      border: 1px solid transparent;
+      box-sizing: border-box;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 4px 5px calc(18px + env(safe-area-inset-bottom, 0px));
+      }
+      .footer-bar {
+        padding: 12px 10px 19px;
+      }
+      header {
+        gap: 5px;
+        padding-bottom: 3px;
+      }
+      .header-meta-compact {
+        gap: 5px;
+      }
+      .header-bill-chip,
+      .header-date-small {
+        font-size: 10.5px;
+        padding: 2px 5px;
+      }
+      .btn-voice {
+        padding: 4px 7px;
+        font-size: 11px;
+      }
+      .btn-hamburger {
+        padding: 4px 8px;
+        font-size: 15px;
+      }
+      th.num:first-child,
+      td.row-num {
+        padding-left: 1px;
+        padding-right: 1px;
+      }
+      .form-row {
+        grid-template-columns: 1.55fr 1.08fr 1.02fr auto;
+        gap: 3px;
+        padding: 2px 3px;
+      }
+      .unit-field-wrap input {
+        padding: 5px 4px;
+        font-size: 12.5px;
+      }
+      .unit-recessed-tag {
+        font-size: 9.5px;
+        padding: 1px 4px;
+      }
+      .form-row > input,
+      .form-row button {
+        padding: 6px 5px;
+        font-size: 13px;
+      }
+      .summary {
+        font-size: 18px;
+      }
+      .cash-calc-bar {
+        gap: 5px;
+      }
+      .cash-input-label {
+        font-size: 12px;
+        gap: 4px;
+      }
+      .cash-given-input {
+        width: 72px;
+        font-size: 13px;
+        padding: 3px 5px;
+      }
+      .cash-result-badge {
+        font-size: 12px;
+        padding: 3px 6px;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .records-panel {
+        top: 38px;
+        left: 5px;
+        right: 5px;
+        max-height: calc(100vh - 52px);
+      }
+      .calc-widget {
+        top: 38px;
+        right: 6px;
+        width: 226px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: auto;
+        margin: 8mm;
+      }
+      html, body, .container, .table-wrap {
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .form-row, .recommend-box, .voice-live-banner, .top-right-new-bill, .no-print, .records-panel, .calc-widget, .header-right-wrap, #widthMeasurer {
+        display: none !important;
+      }
+      .footer-bar {
+        box-shadow: none !important;
+        position: static !important;
+      }
+      table, th, td, .footer-bar {
+        border-color: #000000 !important;
+      }
+      .cell-input {
+        border: none;
+        background: transparent !important;
+        color: #000000 !important;
+        padding: 3px 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="widthMeasurer" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <div class="header-meta-compact">
+        <span class="header-bill-chip" id="headerBillChip">बिल #अगला 1</span>
+        <span class="header-date-small" id="headerDateSmall"></span>
+      </div>
+
+      <div class="header-right-wrap" id="headerMenuWrap">
+        <button
+          type="button"
+          class="btn-voice"
+          id="btnVoice"
+          title="बोलकर सामान, मात्रा और रेट भरें (अंत में 'प्लस' कहें)"
+          onclick="toggleVoiceInput()"
+        >
+          🎤 बोलें
+        </button>
+
+        <button
+          type="button"
+          class="btn-hamburger"
+          id="btnHamburger"
+          aria-label="मेनू खोलें"
+          aria-expanded="false"
+          onclick="toggleTopMenu(event)"
+        >
+          ☰
+        </button>
+
+        <div class="top-menu-drawer" id="topMenuDrawer">
+          <button type="button" class="btn-records" onclick="toggleRecordsPanel()">
+            📁 सेव बिल रिकॉर्ड (<span id="savedCount">0</span>)
+          </button>
+
+          <button type="button" class="btn-calc-open" onclick="toggleCalculator()">
+            🧮 कैलकुलेटर
+          </button>
+
+          <div class="menu-info-box">
+            <div class="menu-info-row">
+              <span>बिल स्थिति:</span>
+              <span class="active-bill-badge" id="activeBillBadge">अगला बिल #1</span>
+            </div>
+            <div class="menu-info-row">
+              <span>दिनांक व समय:</span>
+              <span class="sub" id="slipDate"></span>
+            </div>
+          </div>
+
+          <div class="menu-divider"></div>
+
+          <div class="menu-actions-grid">
+            <div class="menu-undo-redo-row">
+              <button type="button" class="btn-undo" id="btnUndo" onclick="undoLastChange()" disabled>↶ अंडू</button>
+              <button type="button" class="btn-redo" id="btnRedo" onclick="redoLastChange()" disabled>↷ रीडू</button>
+            </div>
+            <button type="button" class="btn-save" onclick="saveCurrentBillToRecord()">💾 बिल सेव करें</button>
+            <button type="button" class="btn-print" onclick="window.print()">स्लिप प्रिंट करें</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="voice-live-banner" id="voiceLiveBanner">
+      <span>🎙️ सुन रहा हूँ: <span class="voice-live-transcript" id="voiceLiveTranscript">उदाहरण: "2 केजी आलू ₹100 पर सेरी प्लस"</span></span>
+      <button type="button" class="voice-stop-btn" onclick="stopVoiceInput()">रोकें</button>
+    </div>
+
+    <section class="calc-widget" id="calcWidget" aria-label="कैलकुलेटर">
+      <div class="calc-header">
+        <span>🧮 कैलकुलेटर</span>
+        <button type="button" class="calc-close-btn" onclick="closeCalculator()">✕</button>
+      </div>
+      <div class="calc-screen-wrap">
+        <div class="calc-expr" id="calcExpr"></div>
+        <input type="text" class="calc-display" id="calcDisplay" value="0" readonly />
+      </div>
+      <div class="calc-keys">
+        <button type="button" class="calc-key clear" onclick="calcClearAll()">C</button>
+        <button type="button" class="calc-key op" onclick="calcBackspace()">⌫</button>
+        <button type="button" class="calc-key op" onclick="calcInputOp('%')">%</button>
+        <button type="button" class="calc-key op" onclick="calcInputOp('/')">÷</button>
+
+        <button type="button" class="calc-key" onclick="calcInputDigit('7')">7</button>
+        <button type="button" class="calc-key" onclick="calcInputDigit('8')">8</button>
+        <button type="button" class="calc-key" onclick="calcInputDigit('9')">9</button>
+        <button type="button" class="calc-key op" onclick="calcInputOp('*')">×</button>
+
+        <button type="button" class="calc-key" onclick="calcInputDigit('4')">4</button>
+        <button type="button" class="calc-key" onclick="calcInputDigit('5')">5</button>
+        <button type="button" class="calc-key" onclick="calcInputDigit('6')">6</button>
+        <button type="button" class="calc-key op" onclick="calcInputOp('-')">−</button>
+
+        <button type="button" class="calc-key" onclick="calcInputDigit('1')">1</button>
+        <button type="button" class="calc-key" onclick="calcInputDigit('2')">2</button>
+        <button type="button" class="calc-key" onclick="calcInputDigit('3')">3</button>
+        <button type="button" class="calc-key op" onclick="calcInputOp('+')">+</button>
+
+        <button type="button" class="calc-key" onclick="calcInputDigit('0')">0</button>
+        <button type="button" class="calc-key" onclick="calcInputDigit('00')">00</button>
+        <button type="button" class="calc-key" onclick="calcInputDot()">.</button>
+        <button type="button" class="calc-key eq" onclick="calcCalculate()">=</button>
+      </div>
+    </section>
+
+    <section class="records-panel" id="recordsPanel">
+      <div class="records-top">
+        <div>
+          <div class="records-title">सेव किए गए बिलों का रिकॉर्ड (किसी भी बिल नंबर पर क्लिक करें — जानकारी सबसे ऊपर दिखेगी)</div>
+          <div class="records-subnote">ऑटो-रीसेट: 7 दिन पुराने बिल अपने आप हट जाते हैं</div>
+        </div>
+        <div class="records-controls">
+          <input
+            type="text"
+            class="search-input"
+            id="recordSearch"
+            placeholder="बिल # या दिनांक खोजें..."
+            oninput="renderRecordsTable()"
+          />
+          <button class="btn-export btn-sm" onclick="downloadAllRecordsCsv()">⬇ सभी CSV</button>
+          <button class="btn-export btn-sm" onclick="downloadAllRecordsJson()">⬇ JSON फ़ाइल</button>
+          <button class="btn-reset-records" onclick="resetAllSavedRecords()">🗑 रिकॉर्ड रीसेट करें</button>
+          <button class="btn-close-panel" onclick="toggleRecordsPanel()">✕ बंद करें</button>
+        </div>
+      </div>
+
+      <div class="bill-detail-box" id="billDetailBox" style="display: none;"></div>
+
+      <div class="table-wrap">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th class="num">बिल SN</th>
+              <th>दिनांक व समय</th>
+              <th class="num">आइटम संख्या</th>
+              <th class="num">कुल राशि</th>
+              <th class="num">देखें / फ़ाइल</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="form-row">
+      <div class="name-dropdown-wrap" id="nameDropdownWrap">
+        <input
+          type="text"
+          id="itemName"
+          placeholder="सामान (आलू, aalu, केला...)"
+          autocomplete="off"
+          enterkeyhint="next"
+          onclick="unlockAndOpenRecommend()"
+          onfocus="openRecommendBox()"
+          oninput="handleItemNameInput()"
+        />
+        <div class="recommend-box" id="recommendBox"></div>
+      </div>
+
+      <div class="unit-field-wrap">
+        <input
+          type="text"
+          id="itemQty"
+          placeholder="मात्रा (2 केजी, 6 पीस...)"
+          autocomplete="off"
+          enterkeyhint="next"
+          onclick="unlockInput(this)"
+          oninput="handleQtyInputChange()"
+        />
+        <span class="unit-recessed-tag" id="qtyUnitBadge" title="मात्रा की यूनिट">यूनिट</span>
+      </div>
+
+      <div class="unit-field-wrap">
+        <input
+          type="number"
+          id="itemRate"
+          placeholder="रेट (₹)"
+          min="0"
+          step="any"
+          enterkeyhint="next"
+          onclick="unlockInput(this)"
+          oninput="refreshUnitTagsOnly()"
+        />
+        <span class="unit-recessed-tag" id="rateUnitBadge" title="रेट की बदली हुई यूनिट">₹/यूनिट</span>
+      </div>
+
+      <button type="button" class="btn-add" id="btnAddItem" onclick="addItem(false)">+ जोड़ें</button>
+    </div>
+
+    <div class="table-wrap" id="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">SN</th>
+            <th>सामान</th>
+            <th class="num">मात्रा <span class="th-unit-sub" id="thQtyUnit">यूनिट</span></th>
+            <th class="num">दर / रेट ₹ <span class="th-unit-sub" id="thRateUnit">₹/यूनिट</span></th>
+            <th class="num">राशि (₹)</th>
+            <th class="num no-print">हटाएं</th>
+          </tr>
+        </thead>
+        <tbody id="billBody"></tbody>
+      </table>
+    </div>
+
+    <div class="footer-bar">
+      <div class="summary-row">
+        <div class="summary-left">
+          <div class="summary">
+            कुल देय राशि (Grand Total): <span id="grandTotal">₹0</span>
+          </div>
+          <div class="meta-stats" id="metaStats">सामान: 0 | कुल मात्रा: 0</div>
+        </div>
+        <div class="top-right-new-bill">
+          <button class="btn-clear" onclick="newBillAutoSave()">नया बिल</button>
+        </div>
+      </div>
+
+      <div class="cash-calc-bar no-print">
+        <label class="cash-input-label" for="customerPaidInput">
+          ग्राहक ने दिया (₹):
+          <input
+            type="number"
+            id="customerPaidInput"
+            class="cash-given-input"
+            placeholder="0"
+            min="0"
+            step="any"
+            oninput="updateCashSettlement()"
+          />
+        </label>
+        <div class="cash-result-badge" id="cashResultBadge">
+          लेन-देन हिसाब: ग्राहक की राशि लिखें
+        </div>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "shop_billing_slip_records_v1";
+    const CATALOG_STORAGE_KEY = "shop_billing_items_catalog_v1";
+    const RESET_PASSWORD = "100";
+    const AUTO_RESET_DAYS = 7;
+    const AUTO_RESET_MS = AUTO_RESET_DAYS * 24 * 60 * 60 * 1000;
+
+    const DEFAULT_SUGGESTED_ITEMS = [
+      { name: "आटा", rate: 36 },
+      { name: "दाल", rate: 110 },
+      { name: "चीनी", rate: 44 },
+      { name: "चावल", rate: 52 },
+      { name: "सर्फ", rate: 95 },
+      { name: "आलू", rate: 20 },
+      { name: "केला", rate: 1 },
+      { name: "तेल", rate: 140 },
+      { name: "साबुन", rate: 10 }
+    ];
+
+    const QTY_UNIT_PATTERN_STR = "(?:केजी|किलो|कि\\.ग्रा\\.|kg|kgs|kilo|kilos|ग्राम|gram|grams|gm|gms|g|लीटर|लिटर|litre|liter|litres|liters|l|मिली|मिलीलीटर|ml|पैकेट|pkt|packet|packets|पीस|piece|pieces|नग|गो|बंडल|bundle|bundles)";
+    const RATE_UNIT_PATTERN_STR = "(?:पर\\s*सेरी|पर\\s*सारी|पसर|पसरी|पसेरी|पासरी|पंसारी|पेसरी|pasari|paseri|क्विंटल|कुंतल|quintal|quntal|दर्जन|dozen|केजी|किलो|कि\\.ग्रा\\.|kg|kgs|kilo|kilos|ग्राम|gram|grams|gm|gms|g|लीटर|लिटर|litre|liter|litres|liters|l|मिली|मिलीलीटर|ml|पैकेट|pkt|packet|packets|पीस|piece|pieces|नग|गो|बंडल|bundle|bundles)";
+    const ALL_UNIT_PATTERN_STR = "(?:पर\\s*सेरी|पर\\s*सारी|पसर|पसरी|पसेरी|पासरी|पंसारी|पेसरी|pasari|paseri|क्विंटल|कुंतल|quintal|quntal|दर्जन|dozen|केजी|किलो|कि\\.ग्रा\\.|kg|kgs|kilo|kilos|ग्राम|gram|grams|gm|gms|g|लीटर|लिटर|litre|liter|litres|liters|l|मिली|मिलीलीटर|ml|पैकेट|pkt|packet|packets|पीस|piece|pieces|नग|गो|बंडल|bundle|bundles)";
+
+    function formatShortDate(dateInput) {
+      const d = dateInput instanceof Date ? dateInput : new Date(dateInput || Date.now());
+      if (isNaN(d.getTime())) return String(dateInput || "");
+      const day = String(d.getDate()).padStart(2, "0");
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const year2 = String(d.getFullYear()).slice(-2);
+      const time = d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      return `${day}/${month}/${year2} ${time}`;
+    }
+
+    let items = [
+      { name: "आटा", qty: 5, rate: 36, qtyDisplay: "5 केजी", qtyUnit: "केजी", rateUnit: "₹/केजी", edited: { name: false, qty: false, rate: false } },
+      { name: "चीनी", qty: 2, rate: 44, qtyDisplay: "2 केजी", qtyUnit: "केजी", rateUnit: "₹/केजी", edited: { name: false, qty: false, rate: false } },
+      { name: "सर्फ", qty: 1, rate: 95, qtyDisplay: "1 पैकेट", qtyUnit: "पैकेट", rateUnit: "₹/पैकेट", edited: { name: false, qty: false, rate: false } }
+    ];
+
+    let currentBillSn = null;
+    let inspectedBillSn = null;
+    let inspectedPaidOverride = null;
+    let currentBillDateText = formatShortDate(new Date());
+    let savedBills = loadSavedBills();
+    let itemsCatalog = loadItemsCatalog();
+    let historyStack = [];
+    let redoStack = [];
+    let isEditingCell = false;
+    let isAddingNow = false;
+
+    let activeQtyUnit = "यूनिट";
+    let activeRateUnit = "₹/यूनिट";
+
+    let currentFilteredSuggestions = [];
+    let activeRecommendIndex = 0;
+
+    let calcCurrent = "0";
+    let calcPrev = null;
+    let calcOp = null;
+    let calcResetNext = false;
+
+    let recognition = null;
+    let isListeningVoice = false;
+
+    function normalizeHindiDigits(str) {
+      const hindiMap = {
+        "०": "0", "१": "1", "२": "2", "३": "3", "४": "4",
+        "५": "5", "६": "6", "७": "7", "८": "8", "९": "9"
+      };
+      return String(str || "").replace(/[०-९]/g, (ch) => hindiMap[ch] || ch);
+    }
+
+    // रोमन/अंग्रेज़ी अक्षरों को हिंदी ध्वनि/अक्षर रूपों में बदलना (उदाहरण: aalu / aaloo / alu -> आलू)
+    function romanToHindiPhoneticVariants(romanInput) {
+      let s = String(romanInput || "").toLowerCase().trim();
+      if (!s || !/[a-z]/.test(s)) return [];
+
+      // सामान्य शब्दों के सीधे उच्चारण विकल्प
+      const exactOrAlias = {
+        aalu: ["आलू", "आलु"],
+        aaloo: ["आलू", "आलु"],
+        alu: ["आलू", "आलु"],
+        aalo: ["आलू", "आलो"],
+        kela: ["केला"],
+        kaila: ["केला"],
+        atta: ["आटा"],
+        aata: ["आटा"],
+        ata: ["आटा"],
+        daal: ["दाल"],
+        dal: ["दाल"],
+        cheeni: ["चीनी"],
+        chini: ["चीनी"],
+        chawal: ["चावल"],
+        chaval: ["चावल"],
+        surf: ["सर्फ"],
+        tel: ["तेल"],
+        oil: ["तेल"],
+        sabun: ["साबुन"],
+        saban: ["साबुन"],
+        pyaaz: ["प्याज", "प्याज़"],
+        pyaz: ["प्याज", "प्याज़"],
+        tamatar: ["टमाटर"],
+        dhaniya: ["धनिया"],
+        mirch: ["मिर्च", "मिर्ची"],
+        mirchi: ["मिर्ची", "मिर्च"],
+        haldi: ["हल्दी"],
+        namak: ["नमक"],
+        doodh: ["दूध"],
+        dudh: ["दूध"],
+        milk: ["दूध"],
+        chai: ["चाय"],
+        tea: ["चाय"],
+        gud: ["गुड़", "गूड़"],
+        gur: ["गुड़", "गूड़"]
+      };
+
+      const variants = new Set(exactOrAlias[s] || []);
+
+      // क्रमिक रोमन-से-देवनागरी ध्वनि रूपांतरण
+      const rules = [
+        ["ksh", "क्ष"], ["chh", "छ"], ["shh", "ष"],
+        ["aa", "आ"], ["ai", "ऐ"], ["au", "औ"], ["ee", "ई"], ["oo", "ऊ"],
+        ["kh", "ख"], ["gh", "घ"], ["ch", "च"], ["jh", "झ"],
+        ["th", "थ"], ["dh", "ध"], ["ph", "फ"], ["bh", "भ"], ["sh", "श"],
+        ["a", "अ"], ["i", "इ"], ["u", "उ"], ["e", "ए"], ["o", "ओ"],
+        ["k", "क"], ["g", "ग"], ["c", "क"], ["j", "ज"], ["t", "ट"], ["d", "ड"],
+        ["n", "न"], ["p", "प"], ["b", "ब"], ["m", "म"], ["y", "य"],
+        ["r", "र"], ["l", "ल"], ["v", "व"], ["w", "व"], ["s", "स"], ["h", "ह"]
+      ];
+
+      let phonetic = s;
+      for (const [lat, dev] of rules) {
+        phonetic = phonetic.split(lat).join(dev);
+      }
+
+      variants.add(phonetic);
+      // प्रारंभिक 'अ' को 'आ' और 'इ/उ' को 'ई/ऊ' के रूप में भी जोड़ें
+      if (phonetic.startsWith("अ")) variants.add("आ" + phonetic.slice(1));
+      variants.add(phonetic.replace(/ु/g, "ू").replace(/ि/g, "ी"));
+      variants.add(phonetic.replace(/ू/g, "ु").replace(/ी/g, "ि"));
+
+      return Array.from(variants).filter(Boolean);
+    }
+
+    function convertSpokenNumberWords(text) {
+      let s = normalizeHindiDigits(String(text || "")).toLowerCase();
+
+      const baseNums = {
+        "एक": 1, "वन": 1, "one": 1,
+        "दो": 2, "टू": 2, "two": 2,
+        "तीन": 3, "थ्री": 3, "three": 3,
+        "चार": 4, "फोर": 4, "four": 4,
+        "पांच": 5, "पाँच": 5, "फाइव": 5, "five": 5,
+        "छह": 6, "छः": 6, "छे": 6, "सिक्स": 6, "six": 6,
+        "सात": 7, "सेवन": 7, "seven": 7,
+        "आठ": 8, "एट": 8, "eight": 8,
+        "नौ": 9, "नाइन": 9, "nine": 9,
+        "दस": 10, "टेन": 10, "ten": 10,
+        "बीस": 20, "ट्वेंटी": 20, "twenty": 20,
+        "तीस": 30, "थर्टी": 30, "thirty": 30,
+        "चालीस": 40, "फोर्टी": 40, "forty": 40,
+        "पचास": 50, "फिफ्टी": 50, "fifty": 50,
+        "साठ": 60, "सिक्सटी": 60, "sixty": 60,
+        "सत्तर": 70, "सेवेंटी": 70, "seventy": 70,
+        "अस्सी": 80, "असी": 80, "एटी": 80, "eighty": 80,
+        "नब्बे": 90, "नबे": 90, "नाइंटी": 90, "ninety": 90,
+        "सौ": 100, "सो": 100, "हंड्रेड": 100, "hundred": 100
+      };
+
+      s = s.replace(/(?:^|[^\u0900-\u097F\w])सवा\s+(एक|दो|तीन|चार|पांच|पाँच|छह|छः|छे|सात|आठ|नौ|दस|\d+(?:\.\d+)?)(?=$|[^\u0900-\u097F\w])/gi, (_, w) => {
+        const v = baseNums[w.toLowerCase()] ?? parseFloat(w);
+        return isNaN(v) ? _ : ` ${v + 0.25} `;
+      });
+
+      s = s.replace(/(?:^|[^\u0900-\u097F\w])पौने?\s+(एक|दो|तीन|चार|पांच|पाँच|छह|छः|छे|सात|आठ|नौ|दस|\d+(?:\.\d+)?)(?=$|[^\u0900-\u097F\w])/gi, (_, w) => {
+        const v = baseNums[w.toLowerCase()] ?? parseFloat(w);
+        return isNaN(v) ? _ : ` ${Math.max(0.25, v - 0.25)} `;
+      });
+
+      s = s.replace(/(?:^|[^\u0900-\u097F\w])साढ़े?\s+(एक|दो|तीन|चार|पांच|पाँच|छह|छः|छे|सात|आठ|नौ|दस|\d+(?:\.\d+)?)(?=$|[^\u0900-\u097F\w])/gi, (_, w) => {
+        const v = baseNums[w.toLowerCase()] ?? parseFloat(w);
+        return isNaN(v) ? _ : ` ${v + 0.5} `;
+      });
+
+      s = s.replace(/(?:^|[^\u0900-\u097F\w])(अढ़ाई|ढाई)(?=$|[^\u0900-\u097F\w])/gi, " 2.5 ");
+      s = s.replace(/(?:^|[^\u0900-\u097F\w])डेढ़(?=$|[^\u0900-\u097F\w])/gi, " 1.5 ");
+      s = s.replace(/(?:^|[^\u0900-\u097F\w])आधा(?=$|[^\u0900-\u097F\w])/gi, " 0.5 ");
+
+      Object.entries(baseNums).forEach(([word, num]) => {
+        const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        s = s.replace(new RegExp(`(?:^|[^\\u0900-\\u097F\\w])${escaped}(?=$|[^\\u0900-\\u097F\\w])`, "gi"), ` ${num} `);
+      });
+
+      return s.replace(/\s+/g, " ").trim();
+    }
+
+    function canonicalUnit(rawUnit) {
+      const u = String(rawUnit || "").toLowerCase().replace(/\s+/g, " ").trim();
+      if (!u) return null;
+      if (/^(केजी|किलो|कि\.?ग्रा\.?|kg|kgs|kilo|kilos)$/.test(u)) {
+        return { key: "kg", label: "केजी" };
+      }
+      if (/^(ग्राम|gram|grams|gm|gms|g)$/.test(u)) {
+        return { key: "g", label: "ग्राम" };
+      }
+      if (/^(पर\s*सेरी|पर\s*सारी|पसर|पसरी|पसेरी|पासरी|पंसारी|पेसरी|pasari|paseri)$/.test(u)) {
+        return { key: "paseri", label: "पसेरी" };
+      }
+      if (/^(क्विंटल|कुंतल|quintal|quntal)$/.test(u)) {
+        return { key: "quintal", label: "क्विंटल" };
+      }
+      if (/^(लीटर|लिटर|litre|liter|litres|liters|l)$/.test(u)) {
+        return { key: "l", label: "लीटर" };
+      }
+      if (/^(मिली|मिलीलीटर|ml|millilitre|milliliter)$/.test(u)) {
+        return { key: "ml", label: "मिली" };
+      }
+      if (/^(पैकेट|pkt|packet|packets)$/.test(u)) {
+        return { key: "pkt", label: "पैकेट" };
+      }
+      if (/^(पीस|piece|pieces|नग)$/.test(u)) {
+        return { key: "pcs", label: "पीस" };
+      }
+      if (/^(गो)$/.test(u)) {
+        return { key: "go", label: "गो" };
+      }
+      if (/^(बंडल|bundle|bundles)$/.test(u)) {
+        return { key: "bundle", label: "बंडल" };
+      }
+      if (/^(दर्जन|dozen)$/.test(u)) {
+        return { key: "dozen", label: "दर्जन" };
+      }
+      return { key: "custom", label: rawUnit.trim() };
+    }
+
+    function convertRateToQtyUnit(rawRate, qtyUnitObj, rateUnitObj) {
+      if (rawRate === null || isNaN(rawRate)) return null;
+      const rateVal = Number(rawRate);
+      if (!rateUnitObj) return rateVal;
+
+      if (rateUnitObj.key === "dozen") {
+        if (qtyUnitObj && qtyUnitObj.key === "dozen") return rateVal;
+        return Number((rateVal / 12).toFixed(6));
+      }
+
+      const weightGroup = { kg: 1000, g: 1, paseri: 5000, quintal: 100000 };
+      if (weightGroup[rateUnitObj.key]) {
+        const rateGramsPerUnit = weightGroup[rateUnitObj.key];
+        const qtyGramsPerUnit = qtyUnitObj && weightGroup[qtyUnitObj.key]
+          ? weightGroup[qtyUnitObj.key]
+          : 1000;
+        const converted = rateVal * (qtyGramsPerUnit / rateGramsPerUnit);
+        return Number(converted.toFixed(6));
+      }
+
+      const volumeGroup = { l: 1000, ml: 1 };
+      if (qtyUnitObj && volumeGroup[qtyUnitObj.key] && volumeGroup[rateUnitObj.key]) {
+        const converted = rateVal * (volumeGroup[qtyUnitObj.key] / volumeGroup[rateUnitObj.key]);
+        return Number(converted.toFixed(6));
+      }
+
+      const countGroup = { pkt: 1, pcs: 1, go: 1, bundle: 1, dozen: 12 };
+      if (qtyUnitObj && countGroup[qtyUnitObj.key] && countGroup[rateUnitObj.key]) {
+        const converted = rateVal * (countGroup[qtyUnitObj.key] / countGroup[rateUnitObj.key]);
+        return Number(converted.toFixed(6));
+      }
+
+      return rateVal;
+    }
+
+    function parseQtyFieldValue(rawQtyText) {
+      const converted = convertSpokenNumberWords(rawQtyText);
+      const trimmed = String(converted || "").trim();
+      if (!trimmed) {
+        return { qty: NaN, qtyUnitObj: null, qtyUnit: "यूनिट", qtyDisplay: "" };
+      }
+
+      const unitBeforeMatch = trimmed.match(
+        new RegExp(`(?:^|[^\\u0900-\\u097F\\w])(\\d+(?:\\.\\d+)?)\\s*${QTY_UNIT_PATTERN_STR}(?=$|[^\\u0900-\\u097F\\w])`, "i")
+      );
+
+      if (unitBeforeMatch) {
+        const numVal = parseFloat(unitBeforeMatch[1]);
+        const uMatch = unitBeforeMatch[0].match(new RegExp(`${QTY_UNIT_PATTERN_STR}$`, "i"));
+        const uObj = uMatch ? canonicalUnit(uMatch[0]) : null;
+        const unitLabel = uObj ? uObj.label : "";
+        return {
+          qty: numVal,
+          qtyUnitObj: uObj,
+          qtyUnit: unitLabel || "यूनिट",
+          qtyDisplay: unitLabel ? `${numVal} ${unitLabel}` : String(numVal)
+        };
+      }
+
+      const numMatch = trimmed.match(/(\d+(?:\.\d+)?)/);
+      if (numMatch) {
+        const numVal = parseFloat(numMatch[1]);
+        return {
+          qty: numVal,
+          qtyUnitObj: null,
+          qtyUnit: "यूनिट",
+          qtyDisplay: String(numVal)
+        };
+      }
+
+      return { qty: NaN, qtyUnitObj: null, qtyUnit: "यूनिट", qtyDisplay: trimmed };
+    }
+
+    function cleanItemNameOnly(rawName) {
+      return String(rawName || "")
+        .replace(/[₹।,]/g, " ")
+        .replace(new RegExp(`(?:^|[^\\u0900-\\u097F\\w])${ALL_UNIT_PATTERN_STR}(?=$|[^\\u0900-\\u097F\\w])`, "gi"), " ")
+        .replace(/(?:^|[^\u0900-\u097F\w])(?:रुपये|रुपया|रु\.?|rs\.?|rupees?|रेट|rate|कीमत|भाव|प्रति|पर|का|की|के|में|और|हिसाब|से|लगाओ|भरें|लिखो|बोलो)(?=$|[^\u0900-\u097F\w])/gi, " ")
+        .replace(/(?:^|[^\u0900-\u097F\w])\d+(?:\.\d+)?(?=$|[^\u0900-\u097F\w])/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function parseVoiceBillCommand(rawSpoken) {
+      const converted = convertSpokenNumberWords(rawSpoken);
+      const cleaned = converted
+        .replace(/[₹।,]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (!cleaned) {
+        return { name: "", qty: null, qtyDisplay: "", rate: null, qtyUnit: null, rateUnit: null, shouldAdd: false };
+      }
+
+      const addTriggerRegex = /(?:^|[^\u0900-\u097F\w]|\+)(?:प्लस|\+|ऐड|एड|जोड़ें|जोड़|जोड़ें|जोड़|डाल दो|डालो|add)(?=$|[^\u0900-\u097F\w])/i;
+      const shouldAdd = addTriggerRegex.test(cleaned);
+
+      let working = cleaned
+        .replace(/(?:^|[^\u0900-\u097F\w]|\+)(?:प्लस|\+|ऐड|एड|जोड़ें|जोड़|जोड़ें|जोड़|डाल दो|डालो|add)(?=$|[^\u0900-\u097F\w])/gi, " ")
+        .trim();
+
+      let qty = null;
+      let rawRate = null;
+      let qtyUnitObj = null;
+      let rateUnitObj = null;
+
+      const qtyWithUnitMatch = working.match(
+        new RegExp(`(?:^|[^\\u0900-\\u097F\\w])(\\d+(?:\\.\\d+)?)\\s*${QTY_UNIT_PATTERN_STR}(?=$|[^\\u0900-\\u097F\\w])`, "i")
+      );
+      if (qtyWithUnitMatch) {
+        qty = parseFloat(qtyWithUnitMatch[1]);
+        const uMatch = qtyWithUnitMatch[0].match(new RegExp(`${QTY_UNIT_PATTERN_STR}$`, "i"));
+        if (uMatch) qtyUnitObj = canonicalUnit(uMatch[0]);
+        working = working.replace(qtyWithUnitMatch[0], " ");
+      }
+
+      const rateWithUnitMatch = working.match(
+        new RegExp(`(?:^|[^\\u0900-\\u097F\\w])(?:रेट|rate|कीमत|भाव)?\\s*(\\d+(?:\\.\\d+)?)\\s*(?:रुपये|रुपया|रु\\.?|rs\\.?|rupees?)?\\s*(?:प्रति|पर|का|के|की)?\\s*${RATE_UNIT_PATTERN_STR}(?=$|[^\\u0900-\\u097F\\w])`, "i")
+      );
+      if (rateWithUnitMatch) {
+        rawRate = parseFloat(rateWithUnitMatch[1]);
+        const uMatch = rateWithUnitMatch[0].match(new RegExp(`${RATE_UNIT_PATTERN_STR}$`, "i"));
+        if (uMatch) rateUnitObj = canonicalUnit(uMatch[0]);
+        working = working.replace(rateWithUnitMatch[0], " ");
+      } else {
+        const plainRateMatch = working.match(
+          /(?:^|[^\u0900-\u097F\w])(?:(?:रेट|rate|कीमत|भाव)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:रुपये|रुपया|रु\.?|rs\.?|rupees?))(?=$|[^\u0900-\u097F\w])/i
+        );
+        if (plainRateMatch) {
+          rawRate = parseFloat(plainRateMatch[1] || plainRateMatch[2]);
+          working = working.replace(plainRateMatch[0], " ");
+        }
+      }
+
+      if (!rateUnitObj) {
+        const trailingRateUnitMatch = working.match(
+          new RegExp(`(?:^|[^\\u0900-\\u097F\\w])(?:पर\\s*सेरी|पर\\s*सारी|पसर|पसरी|पसेरी|पासरी|पंसारी|पेसरी|pasari|paseri|क्विंटल|कुंतल|quintal|quntal|दर्जन|dozen)(?=$|[^\\u0900-\\u097F\\w])`, "i")
+        );
+        if (trailingRateUnitMatch) {
+          rateUnitObj = canonicalUnit(trailingRateUnitMatch[0]);
+          working = working.replace(trailingRateUnitMatch[0], " ");
+        }
+      }
+
+      const leftoverNumbers = [];
+      working = working.replace(/(?:^|[^\u0900-\u097F\w])(\d+(?:\.\d+)?)(?=$|[^\u0900-\u097F\w])/g, (_, numStr) => {
+        leftoverNumbers.push(parseFloat(numStr));
+        return " ";
+      });
+
+      if (qty === null && leftoverNumbers.length > 0) {
+        qty = leftoverNumbers.shift();
+      }
+      if (rawRate === null && leftoverNumbers.length > 0) {
+        rawRate = leftoverNumbers.pop();
+      }
+
+      if (!qtyUnitObj && rateUnitObj && rateUnitObj.key === "dozen") {
+        qtyUnitObj = { key: "pcs", label: "पीस" };
+      }
+
+      if (rawRate !== null && !rateUnitObj && qtyUnitObj) {
+        rateUnitObj = qtyUnitObj;
+      }
+
+      const finalRate = convertRateToQtyUnit(rawRate, qtyUnitObj, rateUnitObj);
+      const itemName = cleanItemNameOnly(working);
+      const qtyLabel = qtyUnitObj ? qtyUnitObj.label : "";
+      const qtyDisplay = qty !== null && !isNaN(qty)
+        ? (qtyLabel ? `${qty} ${qtyLabel}` : String(qty))
+        : "";
+
+      const displayedRateUnit = qtyUnitObj
+        ? `₹/${qtyUnitObj.label}`
+        : (rateUnitObj ? `₹/${rateUnitObj.label}` : "₹/यूनिट");
+
+      return {
+        name: itemName,
+        qty: qty !== null && !isNaN(qty) ? qty : null,
+        qtyDisplay,
+        rate: finalRate !== null && !isNaN(finalRate) ? finalRate : null,
+        qtyUnit: qtyUnitObj ? qtyUnitObj.label : "यूनिट",
+        rateUnit: displayedRateUnit,
+        shouldAdd
+      };
+    }
+
+    function updateUnitBadges(qtyLabel, rateLabel) {
+      activeQtyUnit = qtyLabel || "यूनिट";
+      activeRateUnit = rateLabel || "₹/यूनिट";
+
+      const qBadge = document.getElementById("qtyUnitBadge");
+      const rBadge = document.getElementById("rateUnitBadge");
+      const thQ = document.getElementById("thQtyUnit");
+      const thR = document.getElementById("thRateUnit");
+
+      if (qBadge) qBadge.textContent = activeQtyUnit;
+      if (rBadge) rBadge.textContent = activeRateUnit;
+      if (thQ) thQ.textContent = activeQtyUnit;
+      if (thR) thR.textContent = activeRateUnit;
+    }
+
+    function handleQtyInputChange() {
+      const qInput = document.getElementById("itemQty");
+      if (!qInput) return;
+      const parsedQty = parseQtyFieldValue(qInput.value);
+      if (parsedQty.qtyUnit && parsedQty.qtyUnit !== "यूनिट") {
+        updateUnitBadges(parsedQty.qtyUnit, `₹/${parsedQty.qtyUnit}`);
+      } else if (!qInput.value.trim()) {
+        updateUnitBadges("यूनिट", "₹/यूनिट");
+      }
+    }
+
+    function refreshUnitTagsOnly() {
+      const qVal = document.getElementById("itemQty")?.value;
+      const rVal = document.getElementById("itemRate")?.value;
+      if (!qVal && !rVal) {
+        updateUnitBadges("यूनिट", "₹/यूनिट");
+      }
+    }
+
+    function matchCatalogName(spokenName) {
+      const cleanedSpoken = cleanItemNameOnly(spokenName);
+      const q = cleanedSpoken.toLowerCase();
+      if (!q) return "";
+
+      const phoneticTargets = romanToHindiPhoneticVariants(q).map((v) => v.toLowerCase());
+      const knownList = Array.from(getKnownRatesMap().values());
+
+      const exactOrPrefix = knownList.find((entry) => {
+        const key = entry.name.toLowerCase();
+        const basePart = key.split("(")[0].trim();
+        return (
+          key === q ||
+          basePart === q ||
+          key.startsWith(q) ||
+          basePart.startsWith(q) ||
+          phoneticTargets.some((pt) => key === pt || basePart === pt || key.startsWith(pt) || basePart.startsWith(pt))
+        );
+      });
+
+      return exactOrPrefix ? exactOrPrefix.name : cleanedSpoken;
+    }
+
+    function applyVoiceResult(transcript, isFinal) {
+      const bannerText = document.getElementById("voiceLiveTranscript");
+      if (bannerText) {
+        bannerText.textContent = transcript || "सुन रहा हूँ...";
+      }
+
+      const parsed = parseVoiceBillCommand(transcript);
+      const nameInput = document.getElementById("itemName");
+      const qtyInput = document.getElementById("itemQty");
+      const rateInput = document.getElementById("itemRate");
+
+      unlockFormInputs();
+
+      const matchedName = matchCatalogName(parsed.name);
+      if (matchedName) {
+        nameInput.value = matchedName;
+      }
+      if (parsed.qtyDisplay) {
+        qtyInput.value = parsed.qtyDisplay;
+      } else if (parsed.qty !== null && parsed.qty > 0) {
+        qtyInput.value = String(parsed.qty);
+      }
+      if (parsed.rate !== null && !isNaN(parsed.rate)) {
+        rateInput.value = parsed.rate;
+      }
+
+      updateUnitBadges(parsed.qtyUnit, parsed.rateUnit);
+
+      if (nameInput.value.trim()) {
+        renderRecommendBox();
+      }
+
+      if (isFinal && parsed.shouldAdd) {
+        const added = addItem(true);
+        if (added) {
+          setStatus(`🎤 "${nameInput.value || transcript}" ('प्लस' पर) बिल में जुड़ गया।`);
+          stopVoiceInput();
+        } else {
+          setStatus("🎤 जोड़ने के लिए सामान, मात्रा और रेट पूरे बोलें।");
+        }
+      } else if (isFinal) {
+        setStatus(`🎤 सुना गया: "${transcript}" (जोड़ने के लिए "प्लस" कहें या "+ जोड़ें" दबाएं)`);
+      }
+    }
+
+    function updateVoiceButtonUI() {
+      const btn = document.getElementById("btnVoice");
+      const banner = document.getElementById("voiceLiveBanner");
+      if (btn) {
+        btn.classList.toggle("listening", isListeningVoice);
+        btn.innerHTML = isListeningVoice ? "🛑 सुन रहा है..." : "🎤 बोलें";
+      }
+      if (banner) {
+        banner.classList.toggle("open", isListeningVoice);
+      }
+    }
+
+    function stopVoiceInput() {
+      isListeningVoice = false;
+      updateVoiceButtonUI();
+      if (recognition) {
+        try {
+          recognition.stop();
+        } catch (e) {
+          // इग्नोर करें
+        }
+      }
+    }
+
+    function toggleVoiceInput() {
+      if (isListeningVoice) {
+        stopVoiceInput();
+        return;
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        alert("इस ब्राउज़र में बोलकर लिखने (Speech Recognition) की सुविधा समर्थित नहीं है। कृपया Chrome या Edge ब्राउज़र का उपयोग करें।");
+        return;
+      }
+
+      closeTopMenu();
+      closeCalculator();
+
+      if (!recognition) {
+        recognition = new SpeechRec();
+        recognition.lang = "hi-IN";
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+
+        recognition.onresult = (event) => {
+          let combined = "";
+          let finalReached = false;
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            combined += event.results[i][0].transcript + " ";
+            if (event.results[i].isFinal) {
+              finalReached = true;
+            }
+          }
+          const cleanTranscript = combined.trim();
+          if (cleanTranscript) {
+            applyVoiceResult(cleanTranscript, finalReached);
+          }
+        };
+
+        recognition.onerror = (event) => {
+          isListeningVoice = false;
+          updateVoiceButtonUI();
+          if (event.error === "not-allowed") {
+            setStatus("माइक्रोफ़ोन की अनुमति दें और फिर से प्रयास करें।");
+          } else if (event.error !== "no-speech" && event.error !== "aborted") {
+            setStatus(`वॉइस इनपुट त्रुटि: ${event.error}`);
+          }
+        };
+
+        recognition.onend = () => {
+          isListeningVoice = false;
+          updateVoiceButtonUI();
+        };
+      }
+
+      try {
+        isListeningVoice = true;
+        const bannerText = document.getElementById("voiceLiveTranscript");
+        if (bannerText) bannerText.textContent = "बोलें: '2 केजी आलू ₹100 पर सेरी प्लस'";
+        updateVoiceButtonUI();
+        recognition.start();
+      } catch (e) {
+        isListeningVoice = false;
+        updateVoiceButtonUI();
+      }
+    }
+
+    function loadItemsCatalog() {
+      try {
+        const raw = localStorage.getItem(CATALOG_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        const base = Array.isArray(parsed) ? parsed : [];
+        const map = new Map();
+
+        DEFAULT_SUGGESTED_ITEMS.forEach((it) => {
+          map.set(it.name.trim().toLowerCase(), { name: it.name.trim(), rate: Number(it.rate) || 0 });
+        });
+
+        base.forEach((it) => {
+          if (it && it.name && !isNaN(it.rate)) {
+            const cleanName = String(it.name).trim();
+            map.set(cleanName.toLowerCase(), { name: cleanName, rate: Number(it.rate) });
+          }
+        });
+
+        return Array.from(map.values());
+      } catch (e) {
+        return [...DEFAULT_SUGGESTED_ITEMS];
+      }
+    }
+
+    function persistItemsCatalog() {
+      try {
+        localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(itemsCatalog));
+      } catch (e) {
+        // स्टोरेज फुल होने पर चुपचाप अनदेखा करें
+      }
+    }
+
+    function saveItemToCatalog(name, rate) {
+      const cleanName = String(name || "").trim();
+      const numRate = Number(rate);
+      if (!cleanName || isNaN(numRate) || numRate < 0) return;
+
+      const key = cleanName.toLowerCase();
+      const idx = itemsCatalog.findIndex((entry) => entry.name.trim().toLowerCase() === key);
+      if (idx !== -1) {
+        itemsCatalog[idx] = { name: cleanName, rate: numRate };
+      } else {
+        itemsCatalog.push({ name: cleanName, rate: numRate });
+      }
+      persistItemsCatalog();
+      renderRecommendBox();
+    }
+
+    function isCalcOpen() {
+      const w = document.getElementById("calcWidget");
+      return Boolean(w && w.classList.contains("open"));
+    }
+
+    function toggleCalculator() {
+      closeTopMenu();
+      const w = document.getElementById("calcWidget");
+      if (!w) return;
+      w.classList.toggle("open");
+      updateCalcScreen();
+    }
+
+    function closeCalculator() {
+      const w = document.getElementById("calcWidget");
+      if (w) w.classList.remove("open");
+    }
+
+    function formatCalcNumber(num) {
+      if (!isFinite(num) || isNaN(num)) return "Error";
+      return String(Number(num.toFixed(8)));
+    }
+
+    function opSymbol(op) {
+      if (op === "/") return "÷";
+      if (op === "*") return "×";
+      if (op === "-") return "−";
+      return op || "";
+    }
+
+    function updateCalcScreen() {
+      const disp = document.getElementById("calcDisplay");
+      const expr = document.getElementById("calcExpr");
+      if (disp) disp.value = calcCurrent;
+      if (expr) {
+        expr.textContent = calcPrev !== null && calcOp ? `${calcPrev} ${opSymbol(calcOp)}` : "";
+      }
+    }
+
+    function calcClearAll() {
+      calcCurrent = "0";
+      calcPrev = null;
+      calcOp = null;
+      calcResetNext = false;
+      updateCalcScreen();
+    }
+
+    function calcBackspace() {
+      if (calcResetNext || calcCurrent === "Error") {
+        calcClearAll();
+        return;
+      }
+      if (calcCurrent.length <= 1) {
+        calcCurrent = "0";
+      } else {
+        calcCurrent = calcCurrent.slice(0, -1);
+      }
+      updateCalcScreen();
+    }
+
+    function calcInputDigit(digit) {
+      if (calcCurrent === "Error" || calcResetNext) {
+        calcCurrent = digit === "00" ? "0" : digit;
+        calcResetNext = false;
+        updateCalcScreen();
+        return;
+      }
+      if (calcCurrent === "0") {
+        calcCurrent = digit === "00" ? "0" : digit;
+      } else {
+        calcCurrent += digit;
+      }
+      updateCalcScreen();
+    }
+
+    function calcInputDot() {
+      if (calcCurrent === "Error" || calcResetNext) {
+        calcCurrent = "0.";
+        calcResetNext = false;
+        updateCalcScreen();
+        return;
+      }
+      if (!calcCurrent.includes(".")) {
+        calcCurrent += ".";
+        updateCalcScreen();
+      }
+    }
+
+    function computePair(a, b, op) {
+      if (op === "+") return a + b;
+      if (op === "-") return a - b;
+      if (op === "*") return a * b;
+      if (op === "/") return b === 0 ? NaN : a / b;
+      if (op === "%") return (a * b) / 100;
+      return b;
+    }
+
+    function calcInputOp(nextOp) {
+      if (calcCurrent === "Error") {
+        calcClearAll();
+        return;
+      }
+      const val = parseFloat(calcCurrent);
+      if (isNaN(val)) return;
+
+      if (calcPrev !== null && calcOp && !calcResetNext) {
+        const res = computePair(calcPrev, val, calcOp);
+        const formatted = formatCalcNumber(res);
+        if (formatted === "Error") {
+          calcCurrent = "Error";
+          calcPrev = null;
+          calcOp = null;
+          calcResetNext = true;
+          updateCalcScreen();
+          return;
+        }
+        calcPrev = parseFloat(formatted);
+        calcCurrent = formatted;
+      } else {
+        calcPrev = val;
+      }
+
+      calcOp = nextOp;
+      calcResetNext = true;
+      updateCalcScreen();
+    }
+
+    function calcCalculate() {
+      if (calcCurrent === "Error" || calcPrev === null || !calcOp) return;
+      const currentVal = parseFloat(calcCurrent);
+      if (isNaN(currentVal)) return;
+
+      const res = computePair(calcPrev, currentVal, calcOp);
+      const formatted = formatCalcNumber(res);
+      const exprEl = document.getElementById("calcExpr");
+      if (exprEl) {
+        exprEl.textContent = `${calcPrev} ${opSymbol(calcOp)} ${currentVal} =`;
+      }
+      calcCurrent = formatted;
+      calcPrev = null;
+      calcOp = null;
+      calcResetNext = true;
+      if (document.getElementById("calcDisplay")) {
+        document.getElementById("calcDisplay").value = calcCurrent;
+      }
+    }
+
+    function toggleTopMenu(e) {
+      if (e) e.stopPropagation();
+      const drawer = document.getElementById("topMenuDrawer");
+      const btn = document.getElementById("btnHamburger");
+      const willOpen = !drawer.classList.contains("open");
+      drawer.classList.toggle("open", willOpen);
+      btn.classList.toggle("active", willOpen);
+      btn.setAttribute("aria-expanded", String(willOpen));
+    }
+
+    function closeTopMenu() {
+      const drawer = document.getElementById("topMenuDrawer");
+      const btn = document.getElementById("btnHamburger");
+      if (drawer) drawer.classList.remove("open");
+      if (btn) {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function pruneExpiredBills(list) {
+      const now = Date.now();
+      return list.filter((rec) => {
+        const ts = typeof rec.savedAtTs === "number" ? rec.savedAtTs : now;
+        return now - ts < AUTO_RESET_MS;
+      });
+    }
+
+    function getKnownRatesMap() {
+      const map = new Map();
+
+      itemsCatalog.forEach((it) => {
+        if (it && it.name && !isNaN(it.rate)) {
+          map.set(it.name.trim().toLowerCase(), { name: it.name.trim(), rate: Number(it.rate) });
+        }
+      });
+
+      savedBills.forEach((rec) => {
+        (rec.items || []).forEach((it) => {
+          if (it.name && !isNaN(it.rate)) {
+            map.set(it.name.trim().toLowerCase(), { name: it.name.trim(), rate: Number(it.rate) });
+          }
+        });
+      });
+
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        if (it.name && !isNaN(it.rate)) {
+          map.set(it.name.trim().toLowerCase(), { name: it.name.trim(), rate: Number(it.rate) });
+        }
+      }
+
+      return map;
+    }
+
+    function isSuggestionMatched(entryName, queryLower) {
+      if (!queryLower) return true;
+      const key = entryName.toLowerCase();
+
+      // 1. सीधा अंग्रेज़ी या हिंदी अक्षर मिलान
+      if (key.includes(queryLower)) return true;
+      if (Array.from(queryLower).some((ch) => ch.trim() !== "" && key.includes(ch))) return true;
+
+      // 2. रोमन/अंग्रेज़ी टाइपिंग से हिंदी ध्वनि मिलान (जैसे "aalu" -> "आलू")
+      const phoneticCandidates = romanToHindiPhoneticVariants(queryLower);
+      if (phoneticCandidates.some((cand) => {
+        const cLower = cand.toLowerCase();
+        return key.includes(cLower) || cLower.includes(key.split("(")[0].trim());
+      })) {
+        return true;
+      }
+
+      return false;
+    }
+
+    function highlightMatchedLetters(targetName, queryLower) {
+      if (!queryLower) return escapeHtml(targetName);
+      const lowerName = targetName.toLowerCase();
+      const matched = new Array(targetName.length).fill(false);
+
+      let from = 0;
+      while (from < lowerName.length) {
+        const idx = lowerName.indexOf(queryLower, from);
+        if (idx === -1) break;
+        for (let i = idx; i < idx + queryLower.length; i++) {
+          matched[i] = true;
+        }
+        from = idx + 1;
+      }
+
+      for (let i = 0; i < lowerName.length; i++) {
+        if (lowerName[i].trim() !== "" && queryLower.includes(lowerName[i])) {
+          matched[i] = true;
+        }
+      }
+
+      // ध्वनि मिलान के लिए हिंदी शब्द के अक्षरों को भी हाइलाइट करें
+      const phoneticCandidates = romanToHindiPhoneticVariants(queryLower);
+      const hasPhoneticMatch = phoneticCandidates.some((cand) => {
+        const cLower = cand.toLowerCase();
+        return lowerName.includes(cLower) || cLower.includes(lowerName.split("(")[0].trim());
+      });
+      if (hasPhoneticMatch && !matched.some(Boolean)) {
+        for (let i = 0; i < targetName.length; i++) {
+          if (targetName[i].trim() !== "") matched[i] = true;
+        }
+      }
+
+      return Array.from(targetName).map((ch, idx) => {
+        const safe = escapeHtml(ch);
+        return matched[idx] && ch.trim() !== ""
+          ? `<span class="match-blue">${safe}</span>`
+          : safe;
+      }).join("");
+    }
+
+    function getMatchRank(entryName, queryLower) {
+      if (!queryLower) return 0;
+      const lower = entryName.toLowerCase();
+      if (lower.startsWith(queryLower)) return 1;
+      if (lower.includes(queryLower)) return 2;
+
+      const phoneticCandidates = romanToHindiPhoneticVariants(queryLower);
+      if (phoneticCandidates.some((cand) => lower.startsWith(cand.toLowerCase()))) return 3;
+      if (phoneticCandidates.some((cand) => lower.includes(cand.toLowerCase()))) return 4;
+
+      return 5;
+    }
+
+    function compareAlphabetical(a, b) {
+      return a.name.localeCompare(b.name, ["en", "hi"], { sensitivity: "base" });
+    }
+
+    function renderRecommendBox() {
+      const box = document.getElementById("recommendBox");
+      const nameInput = document.getElementById("itemName");
+      const queryLower = nameInput.value.trim().toLowerCase();
+      const knownMap = getKnownRatesMap();
+
+      const allEntries = Array.from(knownMap.values());
+
+      currentFilteredSuggestions = queryLower
+        ? allEntries
+            .filter((entry) => isSuggestionMatched(entry.name, queryLower))
+            .sort((a, b) => {
+              const rankDiff = getMatchRank(a.name, queryLower) - getMatchRank(b.name, queryLower);
+              if (rankDiff !== 0) return rankDiff;
+              return compareAlphabetical(a, b);
+            })
+        : [...allEntries].sort(compareAlphabetical);
+
+      if (currentFilteredSuggestions.length === 0) {
+        activeRecommendIndex = -1;
+        box.innerHTML = `<div class="rec-empty">कोई मैच करता सामान नहीं मिला</div>`;
+        return;
+      }
+
+      if (activeRecommendIndex < 0 || activeRecommendIndex >= currentFilteredSuggestions.length) {
+        activeRecommendIndex = 0;
+      }
+
+      box.innerHTML = currentFilteredSuggestions.map((entry, idx) => {
+        const highlighted = highlightMatchedLetters(entry.name, queryLower);
+        const activeClass = idx === activeRecommendIndex ? " active-rec" : "";
+        return `
+          <div
+            class="recommend-item${activeClass}"
+            onmouseenter="setActiveRecommendIndex(${idx})"
+            onclick="pickRecommendItem('${escapeAttr(entry.name)}', ${entry.rate})"
+          >
+            <span>${highlighted}</span>
+            <span class="rec-rate">₹${entry.rate}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setActiveRecommendIndex(idx) {
+      if (idx < 0 || idx >= currentFilteredSuggestions.length) return;
+      activeRecommendIndex = idx;
+      const itemsEls = document.querySelectorAll("#recommendBox .recommend-item");
+      itemsEls.forEach((el, i) => {
+        el.classList.toggle("active-rec", i === idx);
+      });
+    }
+
+    function moveActiveRecommend(delta) {
+      const box = document.getElementById("recommendBox");
+      if (!box.classList.contains("open")) {
+        openRecommendBox();
+        return;
+      }
+      if (currentFilteredSuggestions.length === 0) return;
+      const nextIdx = (activeRecommendIndex + delta + currentFilteredSuggestions.length) % currentFilteredSuggestions.length;
+      setActiveRecommendIndex(nextIdx);
+      const activeEl = box.querySelectorAll(".recommend-item")[nextIdx];
+      if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+    }
+
+    function applySuggestionOnNext() {
+      const box = document.getElementById("recommendBox");
+      const nameInput = document.getElementById("itemName");
+      const rateInput = document.getElementById("itemRate");
+      const qtyInput = document.getElementById("itemQty");
+
+      if (box.classList.contains("open") && currentFilteredSuggestions.length > 0) {
+        const pickIdx = activeRecommendIndex >= 0 && activeRecommendIndex < currentFilteredSuggestions.length
+          ? activeRecommendIndex
+          : 0;
+        const chosen = currentFilteredSuggestions[pickIdx];
+        unlockFormInputs();
+        nameInput.value = chosen.name;
+        rateInput.value = chosen.rate;
+        closeRecommendBox();
+        qtyInput.focus();
+        return;
+      }
+
+      prefillRateFromHistory();
+      closeRecommendBox();
+      unlockInput(qtyInput);
+      qtyInput.focus();
+    }
+
+    function unlockInput(el) {
+      if (el) el.readOnly = false;
+    }
+
+    function unlockFormInputs() {
+      document.getElementById("itemName").readOnly = false;
+      document.getElementById("itemQty").readOnly = false;
+      document.getElementById("itemRate").readOnly = false;
+    }
+
+    function unlockAndOpenRecommend() {
+      unlockInput(document.getElementById("itemName"));
+      openRecommendBox();
+    }
+
+    function openRecommendBox() {
+      const nameInput = document.getElementById("itemName");
+      if (nameInput.readOnly) return;
+      activeRecommendIndex = 0;
+      renderRecommendBox();
+      document.getElementById("recommendBox").classList.add("open");
+    }
+
+    function closeRecommendBox() {
+      document.getElementById("recommendBox").classList.remove("open");
+    }
+
+    function pickRecommendItem(name, rate) {
+      const nameInput = document.getElementById("itemName");
+      const rateInput = document.getElementById("itemRate");
+      const qtyInput = document.getElementById("itemQty");
+      unlockFormInputs();
+      nameInput.value = name;
+      rateInput.value = rate;
+      closeRecommendBox();
+      qtyInput.focus();
+    }
+
+    function prefillRateFromHistory() {
+      const nameInput = document.getElementById("itemName");
+      const rateInput = document.getElementById("itemRate");
+      if (rateInput.value !== "") return;
+
+      const key = nameInput.value.trim().toLowerCase();
+      if (!key) return;
+
+      const known = getKnownRatesMap();
+      if (known.has(key)) {
+        rateInput.value = known.get(key).rate;
+      }
+    }
+
+    function handleItemNameInput() {
+      activeRecommendIndex = 0;
+      openRecommendBox();
+      prefillRateFromHistory();
+    }
+
+    function updateHeaderMeta() {
+      document.getElementById("slipDate").textContent = currentBillDateText;
+      document.getElementById("headerDateSmall").textContent = currentBillDateText;
+
+      const badge = document.getElementById("activeBillBadge");
+      const chip = document.getElementById("headerBillChip");
+      if (currentBillSn !== null) {
+        badge.textContent = `बिल #${currentBillSn}`;
+        chip.textContent = `बिल #${currentBillSn}`;
+      } else {
+        const nextNum = savedBills.length + 1;
+        badge.textContent = `अगला बिल #${nextNum}`;
+        chip.textContent = `अगला बिल # ${nextNum}`;
+      }
+    }
+
+    function updateMetaStats() {
+      const count = items.length;
+      const totalQty = items.reduce((sum, item) => sum + (isNaN(item.qty) ? 0 : Number(item.qty)), 0);
+      const cleanQty = Number(totalQty.toFixed(4));
+      document.getElementById("metaStats").textContent = `सामान: ${count} | कुल मात्रा: ${cleanQty}`;
+    }
+
+    function buildSettlementView(totalBill, paidRawStr) {
+      const billVal = Number((totalBill || 0).toFixed(2));
+      const trimmed = String(paidRawStr ?? "").trim();
+
+      if (trimmed === "") {
+        return {
+          className: "",
+          html: `हिसाब: राशि लिखें`
+        };
+      }
+
+      const paid = parseFloat(trimmed);
+      if (isNaN(paid) || paid < 0) {
+        return {
+          className: "",
+          html: `सही राशि लिखें`
+        };
+      }
+
+      const diff = Number((paid - billVal).toFixed(2));
+
+      if (diff > 0) {
+        return {
+          className: "give-purple",
+          html: `ग्राहक को दें: <span>${formatAmount(diff)}</span>`
+        };
+      } else if (diff < 0) {
+        return {
+          className: "take-blue",
+          html: `ग्राहक से लें: <span>${formatAmount(Math.abs(diff))}</span>`
+        };
+      } else {
+        return {
+          className: "zero-green",
+          html: `<span class="green-double-tick">✔✔</span> हिसाब बराबर`
+        };
+      }
+    }
+
+    function updateCashSettlement() {
+      const inputEl = document.getElementById("customerPaidInput");
+      const badgeEl = document.getElementById("cashResultBadge");
+      if (!inputEl || !badgeEl) return;
+
+      const rawStr = inputEl.value.trim();
+      const totalBill = Number(calculateTotal(items).toFixed(2));
+
+      badgeEl.classList.remove("take-blue", "give-purple", "zero-green");
+
+      if (rawStr === "") {
+        badgeEl.textContent = "हिसाब: राशि लिखें";
+        return;
+      }
+
+      const info = buildSettlementView(totalBill, rawStr);
+      if (info.className) badgeEl.classList.add(info.className);
+      badgeEl.innerHTML = info.html;
+    }
+
+    function setStatus(msg) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      if (msg) {
+        clearTimeout(setStatus._timer);
+        setStatus._timer = setTimeout(() => {
+          el.textContent = "";
+        }, 3500);
+      }
+    }
+
+    function loadSavedBills() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        const valid = pruneExpiredBills(Array.isArray(parsed) ? parsed : []);
+        if (valid.length !== parsed.length) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(valid));
+        }
+        return valid;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function persistSavedBills() {
+      savedBills = pruneExpiredBills(savedBills);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedBills));
+      } catch (e) {
+        alert("ब्राउज़र स्टोरेज में सेव करने में समस्या आई।");
+      }
+      updateSavedCount();
+      updateHeaderMeta();
+      renderRecommendBox();
+    }
+
+    function resetAllSavedRecords() {
+      if (savedBills.length === 0) {
+        setStatus("रिकॉर्ड पहले से ही खाली है।");
+        return;
+      }
+
+      const ok = confirm("क्या आप सभी सेव किए गए बिल रिकॉर्ड रीसेट करना चाहते हैं?");
+      if (!ok) return;
+
+      const enteredPassword = prompt("रिकॉर्ड रीसेट करने के लिए पासवर्ड दर्ज करें:");
+      if (enteredPassword === null) return;
+
+      if (enteredPassword.trim() !== RESET_PASSWORD) {
+        alert("गलत पासवर्ड! रिकॉर्ड रीसेट नहीं किया गया।");
+        return;
+      }
+
+      savedBills = [];
+      currentBillSn = null;
+      inspectedBillSn = null;
+      inspectedPaidOverride = null;
+      persistSavedBills();
+      renderRecordsTable();
+      renderBillDetailBox();
+      setStatus("✓ पासवर्ड सत्यापित: सभी सेव बिल रिकॉर्ड रीसेट कर दिए गए हैं।");
+    }
+
+    function updateSavedCount() {
+      document.getElementById("savedCount").textContent = savedBills.length;
+    }
+
+    function calculateTotal(list) {
+      return list.reduce((sum, item) => {
+        const q = isNaN(item.qty) ? 0 : item.qty;
+        const r = isNaN(item.rate) ? 0 : item.rate;
+        return sum + q * r;
+      }, 0);
+    }
+
+    function getCurrentCustomerPaidValue() {
+      const paidEl = document.getElementById("customerPaidInput");
+      if (!paidEl) return "";
+      return paidEl.value.trim();
+    }
+
+    function saveCurrentBillToRecord(silent = false) {
+      if (items.length === 0) {
+        if (!silent) alert("सेव करने के लिए बिल में कम से कम एक सामान जोड़ें।");
+        return null;
+      }
+
+      items.forEach((it) => {
+        if (it && it.name && !isNaN(it.rate)) {
+          saveItemToCatalog(it.name, it.rate);
+        }
+      });
+
+      const totalVal = Number(calculateTotal(items).toFixed(2));
+      const paidStr = getCurrentCustomerPaidValue();
+      const nowTs = Date.now();
+      const nowText = formatShortDate(new Date(nowTs));
+
+      if (currentBillSn !== null) {
+        const idx = savedBills.findIndex((b) => b.billSn === currentBillSn);
+        if (idx !== -1) {
+          savedBills[idx] = {
+            billSn: currentBillSn,
+            savedAt: savedBills[idx].savedAt || currentBillDateText,
+            savedAtTs: savedBills[idx].savedAtTs || nowTs,
+            updatedAt: nowText,
+            total: totalVal,
+            customerPaid: paidStr,
+            items: cloneItems(items)
+          };
+          persistSavedBills();
+          renderRecordsTable();
+          if (inspectedBillSn === currentBillSn) {
+            inspectedPaidOverride = paidStr;
+            renderBillDetailBox();
+          }
+          if (!silent) {
+            setStatus(`✓ बिल #${currentBillSn} अपडेट होकर सेव हो गया।`);
+          }
+          return savedBills[idx];
+        }
+      }
+
+      const nextSn = savedBills.length + 1;
+      const billRecord = {
+        billSn: nextSn,
+        savedAt: nowText,
+        savedAtTs: nowTs,
+        total: totalVal,
+        customerPaid: paidStr,
+        items: cloneItems(items)
+      };
+
+      currentBillSn = nextSn;
+      currentBillDateText = nowText;
+      savedBills.push(billRecord);
+      persistSavedBills();
+      renderRecordsTable();
+
+      if (!silent) {
+        setStatus(`✓ बिल #${nextSn} रिकॉर्ड में सेव हो गया।`);
+      }
+      return billRecord;
+    }
+
+    function newBillAutoSave() {
+      const paidInput = document.getElementById("customerPaidInput");
+      if (items.length > 0) {
+        const saved = saveCurrentBillToRecord(true);
+        saveHistory(true);
+        isEditingCell = false;
+        items = [];
+        currentBillSn = null;
+        currentBillDateText = formatShortDate(new Date());
+        if (paidInput) paidInput.value = "";
+        updateUnitBadges("यूनिट", "₹/यूनिट");
+        renderBill();
+        renderRecordsTable();
+        if (saved) {
+          setStatus(`✓ पिछला बिल #${saved.billSn} ऑटोमेटिक सेव होकर नया बिल शुरू हुआ।`);
+        }
+      } else {
+        saveHistory(true);
+        isEditingCell = false;
+        items = [];
+        currentBillSn = null;
+        currentBillDateText = formatShortDate(new Date());
+        if (paidInput) paidInput.value = "";
+        updateUnitBadges("यूनिट", "₹/यूनिट");
+        renderBill();
+        setStatus("नया बिल तैयार है।");
+      }
+    }
+
+    function toggleRecordsPanel() {
+      closeTopMenu();
+      closeCalculator();
+      const panel = document.getElementById("recordsPanel");
+      panel.classList.toggle("open");
+      if (panel.classList.contains("open")) {
+        savedBills = pruneExpiredBills(savedBills);
+        persistSavedBills();
+        renderRecordsTable();
+        renderBillDetailBox();
+      }
+    }
+
+    function renderRecordsTable() {
+      const tbody = document.getElementById("recordsBody");
+      const query = (document.getElementById("recordSearch")?.value || "").trim().toLowerCase();
+      tbody.innerHTML = "";
+
+      const filtered = [...savedBills].reverse().filter((rec) => {
+        if (!query) return true;
+        return (
+          String(rec.billSn).includes(query) ||
+          `#${rec.billSn}`.includes(query) ||
+          String(rec.savedAt || "").toLowerCase().includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b;">कोई सेव बिल रिकॉर्ड नहीं मिला।</td></tr>`;
+        return;
+      }
+
+      filtered.forEach((rec) => {
+        const isSelected = inspectedBillSn === rec.billSn;
+        const tr = document.createElement("tr");
+        tr.className = "record-row" + (isSelected ? " selected-row" : "");
+        tr.onclick = () => inspectSavedBill(rec.billSn);
+
+        tr.innerHTML = `
+          <td class="num"><strong>#${rec.billSn}</strong></td>
+          <td>${escapeHtml(rec.savedAt)}</td>
+          <td class="num">${rec.items.length}</td>
+          <td class="num"><strong>${formatAmount(rec.total)}</strong></td>
+          <td class="num" onclick="event.stopPropagation()">
+            <button class="btn-view btn-sm" onclick="inspectSavedBill(${rec.billSn})">जानकारी देखें</button>
+            <button class="btn-export btn-sm" onclick="downloadSingleBillCsv(${rec.billSn})">CSV</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function inspectSavedBill(billSn) {
+      inspectedBillSn = billSn;
+      const rec = savedBills.find((b) => b.billSn === billSn);
+      inspectedPaidOverride = rec ? String(rec.customerPaid ?? "") : "";
+      renderRecordsTable();
+      renderBillDetailBox();
+      const panel = document.getElementById("recordsPanel");
+      if (panel) panel.scrollTop = 0;
+    }
+
+    function closeBillDetailBox() {
+      inspectedBillSn = null;
+      inspectedPaidOverride = null;
+      renderRecordsTable();
+      renderBillDetailBox();
+    }
+
+    function updateDetailPaidInput(valStr) {
+      inspectedPaidOverride = valStr;
+      if (inspectedBillSn === null) return;
+      const rec = savedBills.find((b) => b.billSn === inspectedBillSn);
+      if (!rec) return;
+
+      rec.customerPaid = valStr.trim();
+      persistSavedBills();
+
+      if (currentBillSn === rec.billSn) {
+        const mainPaidEl = document.getElementById("customerPaidInput");
+        if (mainPaidEl) {
+          mainPaidEl.value = valStr;
+          updateCashSettlement();
+        }
+      }
+
+      const badge = document.getElementById("detailSettlementBadge");
+      if (!badge) return;
+
+      const info = buildSettlementView(rec.total, valStr);
+      badge.className = "cash-result-badge" + (info.className ? ` ${info.className}` : "");
+      badge.innerHTML = info.html;
+    }
+
+    function renderBillDetailBox() {
+      const box = document.getElementById("billDetailBox");
+      if (!box) return;
+
+      if (inspectedBillSn === null) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+
+      const rec = savedBills.find((b) => b.billSn === inspectedBillSn);
+      if (!rec) {
+        inspectedBillSn = null;
+        inspectedPaidOverride = null;
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+
+      const mainPaidVal = document.getElementById("customerPaidInput")?.value ?? "";
+      const savedPaidStr = String(rec.customerPaid ?? "");
+      const effectivePaidStr = inspectedPaidOverride !== null
+        ? inspectedPaidOverride
+        : (savedPaidStr !== "" ? savedPaidStr : (currentBillSn === rec.billSn ? mainPaidVal : ""));
+
+      const settlement = buildSettlementView(rec.total, effectivePaidStr);
+      const list = rec.items || [];
+      const totalQty = list.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+      const rowsHtml = list.length === 0
+        ? `<tr><td colspan="5" style="text-align:center; color:#64748b;">इस बिल में कोई आइटम नहीं है।</td></tr>`
+        : list.map((it, idx) => {
+            const q = Number(it.qty) || 0;
+            const r = Number(it.rate) || 0;
+            const amt = q * r;
+            const qtyText = it.qtyDisplay || `${q} ${it.qtyUnit || ""}`.trim();
+            const rateText = `₹${r}${it.rateUnit ? ` (${it.rateUnit})` : ""}`;
+            return `
+              <tr>
+                <td class="num">${list.length - idx}</td>
+                <td>${escapeHtml(it.name)}</td>
+                <td class="num">${escapeHtml(qtyText)}</td>
+                <td class="num">${escapeHtml(rateText)}</td>
+                <td class="num"><strong>${formatAmount(amt)}</strong></td>
+              </tr>
+            `;
+          }).join("");
+
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="bill-detail-header">
+          <div>
+            <div class="bill-detail-title">बिल #${rec.billSn} की जानकारी</div>
+            <div class="bill-detail-meta">दिनांक व समय: ${escapeHtml(rec.savedAt)}${rec.updatedAt ? ` | अपडेट: ${escapeHtml(rec.updatedAt)}` : ""}</div>
+          </div>
+          <div class="bill-detail-actions">
+            <button type="button" class="btn-view btn-sm" onclick="openBillInMainFormat(${rec.billSn})">मुख्य स्लिप में लोड करें</button>
+            <button type="button" class="btn-export btn-sm" onclick="downloadSingleBillCsv(${rec.billSn})">CSV</button>
+            <button type="button" class="btn-close-panel btn-sm" onclick="closeBillDetailBox()">✕ छिपाएं</button>
+          </div>
+        </div>
+        <div class="bill-detail-payment-bar">
+          <span class="detail-summary-chip">बिल राशि: <strong>${formatAmount(rec.total)}</strong></span>
+          <label class="cash-input-label" style="font-size:13.5px;">
+            ग्राहक ने दिया (₹):
+            <input
+              type="number"
+              class="detail-paid-input"
+              value="${escapeAttr(effectivePaidStr)}"
+              placeholder="0"
+              min="0"
+              step="any"
+              oninput="updateDetailPaidInput(this.value)"
+            />
+          </label>
+          <span class="cash-result-badge${settlement.className ? ` ${settlement.className}` : ""}" id="detailSettlementBadge">
+            ${settlement.html}
+          </span>
+        </div>
+        <div class="table-wrap">
+          <table class="bill-detail-table">
+            <thead>
+              <tr>
+                <th class="num">SN</th>
+                <th>सामान</th>
+                <th class="num">मात्रा</th>
+                <th class="num">दर / रेट ₹</th>
+                <th class="num">राशि (₹)</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <div class="bill-detail-footer">
+          <span>आइटम: ${list.length} | कुल मात्रा: ${Number(totalQty.toFixed(4))}</span>
+          <span>कुल राशि: ${formatAmount(rec.total)}</span>
+        </div>
+      `;
+    }
+
+    function openBillInMainFormat(billSn) {
+      const rec = savedBills.find((b) => b.billSn === billSn);
+      if (!rec) return;
+
+      saveHistory(true);
+      isEditingCell = false;
+      currentBillSn = rec.billSn;
+      currentBillDateText = rec.savedAt ? formatShortDate(rec.savedAtTs || new Date()) : formatShortDate(new Date());
+      items = cloneItems(rec.items);
+
+      const paidToLoad = inspectedPaidOverride !== null
+        ? inspectedPaidOverride
+        : String(rec.customerPaid ?? "");
+
+      document.getElementById("recordsPanel").classList.remove("open");
+      renderBill();
+
+      const paidInput = document.getElementById("customerPaidInput");
+      if (paidInput) {
+        paidInput.value = paidToLoad;
+        updateCashSettlement();
+      }
+
+      renderRecordsTable();
+      document.getElementById("tableWrap").scrollTop = 0;
+      setStatus(`बिल #${rec.billSn} मुख्य स्लिप में लोड हो गया है।`);
+    }
+
+    function downloadSingleBillCsv(billSn) {
+      const rec = savedBills.find((b) => b.billSn === billSn);
+      if (!rec) return;
+
+      const paidStr = String(rec.customerPaid ?? "");
+      const paidNum = paidStr.trim() === "" ? 0 : (parseFloat(paidStr) || 0);
+      const diff = Number((paidNum - (Number(rec.total) || 0)).toFixed(2));
+      const settlementLabel = diff > 0
+        ? `ग्राहक को दें: ₹${diff}`
+        : (diff < 0 ? `ग्राहक से लें: ₹${Math.abs(diff)}` : "हिसाब बराबर");
+
+      const lines = [
+        ["Bill SN", "Date/Time", "Item SN", "Item Name", "Qty", "Qty Display", "Unit", "Rate", "Rate Unit", "Amount"],
+        ...rec.items.map((it, idx) => {
+          const q = Number(it.qty) || 0;
+          const r = Number(it.rate) || 0;
+          return [rec.billSn, rec.savedAt, rec.items.length - idx, it.name, q, it.qtyDisplay || q, it.qtyUnit || "", r, it.rateUnit || "", q * r];
+        }),
+        ["", "", "", "", "", "Grand Total", "", "", "", rec.total],
+        ["", "", "", "", "", "Customer Paid", "", "", "", paidNum],
+        ["", "", "", "", "", "Settlement", "", "", "", settlementLabel]
+      ];
+
+      triggerCsvDownload(lines, `bill-${rec.billSn}.csv`);
+    }
+
+    function downloadAllRecordsCsv() {
+      if (savedBills.length === 0) {
+        alert("डाउनलोड करने के लिए कोई सेव बिल मौजूद नहीं है।");
+        return;
+      }
+
+      const lines = [["Bill SN", "Date/Time", "Item SN", "Item Name", "Qty", "Qty Display", "Unit", "Rate", "Rate Unit", "Amount", "Bill Total", "Customer Paid"]];
+      savedBills.forEach((rec) => {
+        const paidNum = String(rec.customerPaid ?? "").trim() === "" ? 0 : (parseFloat(rec.customerPaid) || 0);
+        rec.items.forEach((it, idx) => {
+          const q = Number(it.qty) || 0;
+          const r = Number(it.rate) || 0;
+          lines.push([rec.billSn, rec.savedAt, rec.items.length - idx, it.name, q, it.qtyDisplay || q, it.qtyUnit || "", r, it.rateUnit || "", q * r, rec.total, paidNum]);
+        });
+      });
+
+      triggerCsvDownload(lines, "all-shop-bills.csv");
+    }
+
+    function downloadAllRecordsJson() {
+      if (savedBills.length === 0) {
+        alert("डाउनलोड करने के लिए कोई सेव बिल मौजूद नहीं है।");
+        return;
+      }
+      const blob = new Blob([JSON.stringify(savedBills, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "shop-bills-record.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function triggerCsvDownload(rows, filename) {
+      const csvContent = "\uFEFF" + rows
+        .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function cloneItems(arr) {
+      return arr.map((item) => ({
+        name: item.name,
+        qty: item.qty,
+        qtyDisplay: item.qtyDisplay || String(item.qty),
+        rate: item.rate,
+        qtyUnit: item.qtyUnit || "यूनिट",
+        rateUnit: item.rateUnit || "₹/यूनिट",
+        edited: { ...(item.edited || { name: false, qty: false, rate: false }) }
+      }));
+    }
+
+    function updateHistoryButtons() {
+      const undoBtn = document.getElementById("btnUndo");
+      const redoBtn = document.getElementById("btnRedo");
+
+      undoBtn.disabled = historyStack.length === 0;
+      undoBtn.title = historyStack.length > 0
+        ? `पिछला बदलाव वापस देखें (${historyStack.length} स्टेप उपलब्ध)`
+        : "कोई पिछला बदलाव नहीं";
+
+      redoBtn.disabled = redoStack.length === 0;
+      redoBtn.title = redoStack.length > 0
+        ? `अंडू किया बदलाव फिर से लागू करें (${redoStack.length} स्टेप उपलब्ध)`
+        : "रीडू करने के लिए कोई स्टेप नहीं";
+    }
+
+    function saveHistory(clearRedo = true) {
+      historyStack.push(cloneItems(items));
+      if (historyStack.length > 50) {
+        historyStack.shift();
+      }
+      if (clearRedo) {
+        redoStack = [];
+      }
+      updateHistoryButtons();
+    }
+
+    function undoLastChange() {
+      if (historyStack.length === 0) return;
+      redoStack.push(cloneItems(items));
+      items = historyStack.pop();
+      isEditingCell = false;
+      renderBill();
+      updateHistoryButtons();
+    }
+
+    function redoLastChange() {
+      if (redoStack.length === 0) return;
+      historyStack.push(cloneItems(items));
+      items = redoStack.pop();
+      isEditingCell = false;
+      renderBill();
+      updateHistoryButtons();
+    }
+
+    function formatAmount(num) {
+      const clean = Number(num.toFixed(2));
+      return `₹${clean}`;
+    }
+
+    function applyAutoWidthToClass(selector) {
+      const measurer = document.getElementById("widthMeasurer");
+      const inputs = document.querySelectorAll(selector);
+
+      if (inputs.length === 0) return;
+
+      let maxWidth = 0;
+
+      inputs.forEach((input) => {
+        measurer.textContent = input.value || input.placeholder || "";
+        const measuredWidth = measurer.getBoundingClientRect().width;
+        if (measuredWidth > maxWidth) {
+          maxWidth = measuredWidth;
+        }
+      });
+
+      const targetWidth = Math.ceil(maxWidth + 5);
+      inputs.forEach((input) => {
+        input.style.width = `${targetWidth}px`;
+      });
+    }
+
+    function syncColumnInputWidths() {
+      applyAutoWidthToClass(".cell-name");
+      applyAutoWidthToClass(".cell-qty");
+      applyAutoWidthToClass(".cell-rate");
+    }
+
+    function renderBill() {
+      updateHeaderMeta();
+      updateMetaStats();
+      renderRecommendBox();
+      const tbody = document.getElementById("billBody");
+      tbody.innerHTML = "";
+
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="6">कोई सामान नहीं है — ऊपर से सामान जोड़ें या सेव बिल रिकॉर्ड खोलें।</td></tr>`;
+        document.getElementById("grandTotal").textContent = "₹0";
+        updateCashSettlement();
+        return;
+      }
+
+      let total = 0;
+
+      items.forEach((item, index) => {
+        const qtyVal = isNaN(item.qty) ? 0 : item.qty;
+        const rateVal = isNaN(item.rate) ? 0 : item.rate;
+        const amount = qtyVal * rateVal;
+        total += amount;
+
+        const edited = item.edited || { name: false, qty: false, rate: false };
+        const nameEditedClass = edited.name ? " edited-cell" : "";
+        const qtyEditedClass = edited.qty ? " edited-cell" : "";
+        const rateEditedClass = edited.rate ? " edited-cell" : "";
+
+        const snNumber = items.length - index;
+        const qtyDisplayValue = item.qtyDisplay || String(item.qty);
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td class="row-num">${snNumber}</td>
+          <td>
+            <input
+              type="text"
+              class="cell-input cell-name${nameEditedClass}"
+              id="input-name-${index}"
+              value="${escapeAttr(item.name)}"
+              onfocus="startCellEdit()"
+              oninput="updateItem(${index}, 'name', this.value, this)"
+              onblur="finishCellEdit()"
+            />
+          </td>
+          <td class="num">
+            <input
+              type="text"
+              class="cell-input cell-qty${qtyEditedClass}"
+              id="input-qty-${index}"
+              value="${escapeAttr(qtyDisplayValue)}"
+              onfocus="startCellEdit()"
+              oninput="updateItem(${index}, 'qty', this.value, this)"
+              onblur="finishCellEdit()"
+            />
+          </td>
+          <td class="num">
+            <input
+              type="number"
+              class="cell-input cell-rate${rateEditedClass}"
+              id="input-rate-${index}"
+              value="${item.rate}"
+              min="0"
+              step="any"
+              onfocus="startCellEdit()"
+              oninput="updateItem(${index}, 'rate', this.value, this)"
+              onblur="finishCellEdit()"
+            />
+          </td>
+          <td class="amount-cell" id="amount-${index}">${formatAmount(amount)}</td>
+          <td class="del-cell no-print">
+            <button class="btn-del" onclick="deleteItem(${index})">✕</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      document.getElementById("grandTotal").textContent = formatAmount(total);
+      syncColumnInputWidths();
+      updateCashSettlement();
+    }
+
+    function startCellEdit() {
+      if (!isEditingCell) {
+        saveHistory(true);
+        isEditingCell = true;
+      }
+    }
+
+    function finishCellEdit() {
+      isEditingCell = false;
+    }
+
+    function updateItem(index, field, value, inputEl) {
+      redoStack = [];
+      updateHistoryButtons();
+
+      if (!items[index].edited) {
+        items[index].edited = { name: false, qty: false, rate: false };
+      }
+      items[index].edited[field] = true;
+
+      if (inputEl) {
+        inputEl.classList.add("edited-cell");
+      }
+
+      if (field === "name") {
+        items[index].name = value;
+        applyAutoWidthToClass(".cell-name");
+      } else if (field === "qty") {
+        const parsedQty = parseQtyFieldValue(value);
+        items[index].qtyDisplay = value;
+        items[index].qty = isNaN(parsedQty.qty) ? 0 : parsedQty.qty;
+        if (parsedQty.qtyUnit) {
+          items[index].qtyUnit = parsedQty.qtyUnit;
+        }
+        applyAutoWidthToClass(".cell-qty");
+        updateMetaStats();
+      } else if (field === "rate") {
+        const parsed = parseFloat(value);
+        items[index].rate = isNaN(parsed) ? 0 : parsed;
+        applyAutoWidthToClass(".cell-rate");
+      }
+
+      if (items[index].name && !isNaN(items[index].rate)) {
+        saveItemToCatalog(items[index].name, items[index].rate);
+      }
+
+      let total = 0;
+      items.forEach((item, idx) => {
+        const q = isNaN(item.qty) ? 0 : item.qty;
+        const r = isNaN(item.rate) ? 0 : item.rate;
+        const amt = q * r;
+        total += amt;
+
+        const amtCell = document.getElementById(`amount-${idx}`);
+        if (amtCell) {
+          amtCell.textContent = formatAmount(amt);
+        }
+      });
+
+      document.getElementById("grandTotal").textContent = formatAmount(total);
+      renderRecommendBox();
+      updateCashSettlement();
+    }
+
+    function addItem(silentInvalid = false) {
+      if (isAddingNow) return false;
+
+      const nameInput = document.getElementById("itemName");
+      const qtyInput = document.getElementById("itemQty");
+      const rateInput = document.getElementById("itemRate");
+
+      const rawName = nameInput.value.trim();
+      const matchedCatalog = matchCatalogName(rawName);
+      const name = cleanItemNameOnly(matchedCatalog || rawName) || (matchedCatalog || rawName);
+      const parsedQty = parseQtyFieldValue(qtyInput.value);
+      const qty = parsedQty.qty;
+      const rate = parseFloat(rateInput.value);
+
+      if (!name || isNaN(qty) || qty <= 0 || isNaN(rate) || rate < 0) {
+        if (!silentInvalid) {
+          alert("कृपया सामान का नाम, सही मात्रा और दर दर्ज करें।");
+        }
+        return false;
+      }
+
+      const alreadyExists = items.some(
+        (existing) => existing.name.trim().toLowerCase() === name.toLowerCase()
+      );
+
+      if (alreadyExists) {
+        const proceed = confirm(
+          `अलर्ट: "${name}" पहले से बिल में ऐड है। क्या आप इसे दोबारा ऐड करना चाहते हैं?`
+        );
+        if (!proceed) {
+          setStatus(`अलर्ट: "${name}" दोबारा ऐड नहीं किया गया।`);
+          nameInput.focus();
+          return false;
+        }
+      }
+
+      isAddingNow = true;
+      try {
+        saveHistory(true);
+        isEditingCell = false;
+
+        saveItemToCatalog(name, rate);
+
+        const resolvedUnit = (parsedQty.qtyUnit && parsedQty.qtyUnit !== "यूनिट")
+          ? parsedQty.qtyUnit
+          : activeQtyUnit;
+        const resolvedRateUnit = (parsedQty.qtyUnit && parsedQty.qtyUnit !== "यूनिट")
+          ? `₹/${parsedQty.qtyUnit}`
+          : activeRateUnit;
+        const resolvedQtyDisplay = parsedQty.qtyDisplay || qtyInput.value.trim() || String(qty);
+
+        items.unshift({
+          name,
+          qty,
+          qtyDisplay: resolvedQtyDisplay,
+          rate,
+          qtyUnit: resolvedUnit,
+          rateUnit: resolvedRateUnit,
+          edited: { name: false, qty: false, rate: false }
+        });
+        renderBill();
+
+        unlockFormInputs();
+        nameInput.value = "";
+        qtyInput.value = "";
+        rateInput.value = "";
+        updateUnitBadges("यूनिट", "₹/यूनिट");
+        activeRecommendIndex = 0;
+        renderRecommendBox();
+        nameInput.focus();
+        openRecommendBox();
+        return true;
+      } finally {
+        setTimeout(() => {
+          isAddingNow = false;
+        }, 120);
+      }
+    }
+
+    function deleteItem(index) {
+      saveHistory(true);
+      isEditingCell = false;
+      items.splice(index, 1);
+      renderBill();
+    }
+
+    function escapeAttr(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("nameDropdownWrap");
+      if (wrap && !wrap.contains(e.target)) {
+        closeRecommendBox();
+      }
+      const headerWrap = document.getElementById("headerMenuWrap");
+      if (headerWrap && !headerWrap.contains(e.target)) {
+        closeTopMenu();
+      }
+    });
+
+    const itemNameEl = document.getElementById("itemName");
+    const itemQtyEl = document.getElementById("itemQty");
+    const itemRateEl = document.getElementById("itemRate");
+    const btnAddEl = document.getElementById("btnAddItem");
+
+    itemNameEl.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        moveActiveRecommend(1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        moveActiveRecommend(-1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        applySuggestionOnNext();
+      } else if (e.key === "Escape") {
+        closeRecommendBox();
+      }
+    });
+
+    itemQtyEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleQtyInputChange();
+        unlockInput(itemRateEl);
+        itemRateEl.focus();
+      }
+    });
+
+    itemRateEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addItem(false);
+      }
+    });
+
+    itemRateEl.addEventListener("blur", () => {
+      if (isAddingNow) return;
+      addItem(true);
+    });
+
+    btnAddEl.addEventListener("mouseenter", () => {
+      addItem(true);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const key = e.key.toLowerCase();
+
+      if (isCalcOpen() && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+        if (/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          calcInputDigit(e.key);
+          return;
+        }
+        if (e.key === ".") {
+          e.preventDefault();
+          calcInputDot();
+          return;
+        }
+        if (["+", "-", "*", "/", "%"].includes(e.key)) {
+          e.preventDefault();
+          calcInputOp(e.key);
+          return;
+        }
+        if (e.key === "Enter" || e.key === "=") {
+          e.preventDefault();
+          calcCalculate();
+          return;
+        }
+        if (e.key === "Backspace") {
+          e.preventDefault();
+          calcBackspace();
+          return;
+        }
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeCalculator();
+          return;
+        }
+      }
+
+      if (e.key === "Escape") {
+        closeTopMenu();
+        closeCalculator();
+        stopVoiceInput();
+      } else if ((e.ctrlKey || e.metaKey) && key === "z" && !e.shiftKey) {
+        if (historyStack.length > 0) {
+          e.preventDefault();
+          undoLastChange();
+        }
+      } else if (((e.ctrlKey || e.metaKey) && key === "y") || ((e.ctrlKey || e.metaKey) && key === "z" && e.shiftKey)) {
+        if (redoStack.length > 0) {
+          e.preventDefault();
+          redoLastChange();
+        }
+      } else if (e.altKey && key === "s") {
+        e.preventDefault();
+        saveCurrentBillToRecord();
+      } else if (e.altKey && key === "n") {
+        e.preventDefault();
+        newBillAutoSave();
+      } else if (e.altKey && key === "p") {
+        e.preventDefault();
+        window.print();
+      }
+    });
+
+    renderBill();
+    updateHistoryButtons();
+    updateSavedCount();
+    renderRecordsTable();
+    updateCalcScreen();
+    updateVoiceButtonUI();
+    updateUnitBadges("यूनिट", "₹/यूनिट");
+  </script>
+</body>
+</html>

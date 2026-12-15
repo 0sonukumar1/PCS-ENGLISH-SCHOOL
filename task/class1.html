@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 1 All Subjects 150+ Topic-Wise Question Bank</title>
+    <script src="/netlifyiconjs/netlifyicon.js" defer></script>
+    <link rel="shortcut icon" href="/task/pcslogoimage.svg" type="image/x-icon">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fredoka: ['Fredoka', 'sans-serif'],
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        math: { light: '#fee2e2', main: '#ef4444', dark: '#b91c1c' },
+                        evs: { light: '#dcfce7', main: '#22c55e', dark: '#15803d' },
+                        english: { light: '#e0f2fe', main: '#0284c7', dark: '#0369a1' },
+                        hindi: { light: '#fef3c7', main: '#d97706', dark: '#b45309' },
+                        gk: { light: '#f3e8ff', main: '#9333ea', dark: '#6b21a8' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-heading {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 12pt;
+            }
+
+            .page-break {
+                page-break-after: always;
+            }
+        }
+
+        .print-only {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col text-slate-800 antialiased selection:bg-amber-200">
+
+    <!-- Header Banner -->
+    <header
+        class="bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-500 text-white shadow-lg sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="p-2.5 bg-white/20 backdrop-blur-md rounded-2xl border border-white/30 shadow-inner">
+                    <i data-lucide="smile" class="w-8 h-8 text-yellow-200"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-wide drop-shadow-sm">Class 1 Master Question Bank
+                    </h1>
+                    <p class="text-xs sm:text-sm text-pink-100 font-medium">150 Topic-Wise Interactive Questions &
+                        Worksheets</p>
+                </div>
+            </div>
+
+            <!-- Mode Selector & Print Action -->
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <div
+                    class="bg-black/20 p-1 rounded-xl flex items-center space-x-1 border border-white/20 text-xs font-semibold">
+                    <button id="mode-quiz-btn" onclick="setAppMode('quiz')"
+                        class="px-3 py-1.5 rounded-lg transition bg-white text-slate-900 shadow">
+                        <i data-lucide="gamepad-2" class="w-3.5 h-3.5 inline mr-1"></i>Quiz Mode
+                    </button>
+                    <button id="mode-cards-btn" onclick="setAppMode('cards')"
+                        class="px-3 py-1.5 rounded-lg transition text-white hover:bg-white/10">
+                        <i data-lucide="layers" class="w-3.5 h-3.5 inline mr-1"></i>Flashcards
+                    </button>
+                </div>
+
+                <button onclick="window.print()"
+                    class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center space-x-1.5 border border-emerald-400">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Print Worksheets</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- App Layout -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-grow flex flex-col md:flex-row gap-6 no-print">
+
+        <!-- Sidebar Filters -->
+        <aside class="w-full md:w-72 flex-shrink-0 space-y-5">
+
+            <!-- Subject Filter Card -->
+            <div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+                <h2
+                    class="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 flex items-center justify-between">
+                    <span>Class 1 Subjects (150 Qs)</span>
+                    <i data-lucide="book-open" class="w-4 h-4 text-slate-400"></i>
+                </h2>
+
+                <div class="space-y-1.5" id="subject-buttons">
+                    <button onclick="filterSubject('all')" data-subject="all"
+                        class="sub-btn w-full text-left px-3.5 py-2.5 rounded-2xl font-bold text-sm transition flex items-center justify-between bg-indigo-600 text-white shadow-md">
+                        <span class="flex items-center"><i data-lucide="award" class="w-4 h-4 mr-2"></i> All
+                            Subjects</span>
+                        <span class="bg-white/20 text-xs px-2 py-0.5 rounded-full">150</span>
+                    </button>
+                    <button onclick="filterSubject('math')" data-subject="math"
+                        class="sub-btn w-full text-left px-3.5 py-2.5 rounded-2xl font-bold text-sm transition flex items-center justify-between text-slate-700 hover:bg-rose-50 hover:text-rose-600">
+                        <span class="flex items-center"><i data-lucide="calculator"
+                                class="w-4 h-4 mr-2 text-rose-500"></i> Mathematics</span>
+                        <span class="bg-rose-100 text-rose-700 text-xs px-2 py-0.5 rounded-full font-bold">30</span>
+                    </button>
+                    <button onclick="filterSubject('evs')" data-subject="evs"
+                        class="sub-btn w-full text-left px-3.5 py-2.5 rounded-2xl font-bold text-sm transition flex items-center justify-between text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">
+                        <span class="flex items-center"><i data-lucide="leaf" class="w-4 h-4 mr-2 text-emerald-500"></i>
+                            EVS & Nature</span>
+                        <span
+                            class="bg-emerald-100 text-emerald-700 text-xs px-2 py-0.5 rounded-full font-bold">30</span>
+                    </button>
+                    <button onclick="filterSubject('english')" data-subject="english"
+                        class="sub-btn w-full text-left px-3.5 py-2.5 rounded-2xl font-bold text-sm transition flex items-center justify-between text-slate-700 hover:bg-sky-50 hover:text-sky-600">
+                        <span class="flex items-center"><i data-lucide="languages"
+                                class="w-4 h-4 mr-2 text-sky-500"></i> English Grammar</span>
+                        <span class="bg-sky-100 text-sky-700 text-xs px-2 py-0.5 rounded-full font-bold">30</span>
+                    </button>
+                    <button onclick="filterSubject('hindi')" data-subject="hindi"
+                        class="sub-btn w-full text-left px-3.5 py-2.5 rounded-2xl font-bold text-sm transition flex items-center justify-between text-slate-700 hover:bg-amber-50 hover:text-amber-600">
+                        <span class="flex items-center"><i data-lucide="book-marked"
+                                class="w-4 h-4 mr-2 text-amber-500"></i> हिन्दी (Hindi)</span>
+                        <span class="bg-amber-100 text-amber-700 text-xs px-2 py-0.5 rounded-full font-bold">30</span>
+                    </button>
+                    <button onclick="filterSubject('gk')" data-subject="gk"
+                        class="sub-btn w-full text-left px-3.5 py-2.5 rounded-2xl font-bold text-sm transition flex items-center justify-between text-slate-700 hover:bg-purple-50 hover:text-purple-600">
+                        <span class="flex items-center"><i data-lucide="monitor"
+                                class="w-4 h-4 mr-2 text-purple-500"></i> GK & Computer</span>
+                        <span class="bg-purple-100 text-purple-700 text-xs px-2 py-0.5 rounded-full font-bold">30</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Topic Dropdown Filter -->
+            <div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-400 block px-1">Specific Topic
+                    Filter</label>
+                <select id="topic-select" onchange="filterTopic(this.value)"
+                    class="w-full bg-slate-50 border-2 border-slate-200 text-slate-700 text-sm font-semibold rounded-xl p-2.5 outline-none focus:border-indigo-500">
+                    <option value="all">All Topics (150 Questions)</option>
+                </select>
+            </div>
+
+            <!-- Quick Navigator Grid -->
+            <div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Quick Navigator</span>
+                    <span id="score-counter"
+                        class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Score:
+                        0</span>
+                </div>
+                <div id="nav-grid" class="grid grid-cols-6 gap-1.5 max-h-56 overflow-y-auto pr-1">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Quiz / Flashcard Workspace -->
+        <section class="flex-grow space-y-4">
+
+            <!-- Progress & Nav Header -->
+            <div
+                class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="w-full sm:w-1/2 space-y-1">
+                    <div class="flex justify-between text-xs font-bold text-slate-500">
+                        <span>Overall Progress</span>
+                        <span id="progress-text">Question 1 of 150</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden p-0.5 border border-slate-200">
+                        <div id="progress-bar"
+                            class="bg-gradient-to-r from-pink-400 to-indigo-500 h-full rounded-full transition-all duration-300 w-0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <button id="btn-prev" onclick="prevQuestion()"
+                        class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition flex items-center space-x-1 border border-slate-200">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i><span>Prev</span>
+                    </button>
+                    <button id="btn-next" onclick="nextQuestion()"
+                        class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition flex items-center space-x-1 shadow-md">
+                        <span>Next</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Question Card View -->
+            <div id="quiz-view" class="bg-white border-2 border-slate-200 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6">
+
+                <!-- Question Badge & Meta -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div class="flex items-center space-x-2">
+                        <span id="badge-subject"
+                            class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200">
+                            Mathematics
+                        </span>
+                        <span id="badge-topic"
+                            class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                            Numbers 1-50
+                        </span>
+                    </div>
+                    <span id="q-id-tag" class="text-xs font-mono text-slate-400 font-bold">Q #1 of 150</span>
+                </div>
+
+                <!-- Question Body (Image & Text) -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-4 flex justify-center">
+                        <div
+                            class="w-full h-44 rounded-2xl overflow-hidden bg-slate-50 border-2 border-slate-100 relative shadow-inner flex items-center justify-center p-2">
+                            <img id="q-image" src="" alt="Question Illustration"
+                                class="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105">
+                        </div>
+                    </div>
+                    <div class="md:col-span-8 space-y-4">
+                        <h2 id="q-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            Loading Question...
+                        </h2>
+                        <div id="options-box" class="grid grid-cols-1 gap-2.5">
+                            <!-- Dynamically populated options -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explanation Footer -->
+                <div id="explanation-box" class="hidden border-2 border-dashed rounded-2xl p-4 transition-all">
+                    <div class="flex items-start space-x-3">
+                        <div id="feedback-icon-bg" class="p-2 rounded-xl text-white flex-shrink-0">
+                            <i id="feedback-icon" data-lucide="check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 id="feedback-title" class="font-bold text-sm">Correct Answer!</h4>
+                            <p id="explanation-text" class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Flashcards View (Hidden by Default) -->
+            <div id="cards-view"
+                class="hidden bg-white border-2 border-slate-200 rounded-3xl p-6 shadow-sm min-h-[350px] flex flex-col justify-between">
+                <div class="flex justify-between items-center border-b pb-3">
+                    <span id="card-badge"
+                        class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">Topic</span>
+                    <span class="text-xs font-bold text-slate-400">Flashcard Mode</span>
+                </div>
+                <div class="py-8 text-center space-y-6 cursor-pointer" onclick="flipCard()">
+                    <p id="card-q-text" class="text-xl font-bold text-slate-800 px-4"></p>
+                    <div id="card-answer-box"
+                        class="hidden bg-emerald-50 border-2 border-emerald-200 text-emerald-800 p-4 rounded-2xl max-w-lg mx-auto">
+                        <span class="text-xs font-bold text-emerald-600 block uppercase mb-1">Answer</span>
+                        <p id="card-answer-text" class="font-bold text-lg"></p>
+                        <p id="card-exp-text" class="text-xs text-emerald-700 mt-2 italic"></p>
+                    </div>
+                    <p id="flip-hint" class="text-xs font-bold text-indigo-500 animate-pulse">💡 Click anywhere to
+                        reveal answer</p>
+                </div>
+                <div class="flex justify-between items-center border-t pt-3">
+                    <button onclick="prevQuestion()"
+                        class="px-3 py-1.5 bg-slate-100 rounded-xl text-xs font-bold">Previous</button>
+                    <button onclick="nextQuestion()"
+                        class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold">Next Card</button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Printable Worksheet Container -->
+    <div class="print-only max-w-4xl mx-auto p-6 space-y-6">
+        <div class="text-center border-b-2 border-slate-900 pb-4">
+            <h1 class="text-3xl font-bold text-slate-900">PCS English School & Academy</h1>
+            <h2 class="text-xl font-semibold text-slate-700">Class 1 Topic-Wise Master Question Paper</h2>
+            <div class="flex justify-between text-sm mt-4 font-semibold text-slate-600">
+                <span>Student Name: _______________________</span>
+                <span>Roll No: __________</span>
+                <span>Date: ____________</span>
+            </div>
+        </div>
+
+        <div id="print-questions-grid" class="space-y-4">
+            <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="page-break"></div>
+
+        <div class="pt-6">
+            <h3 class="text-xl font-bold border-b pb-2 mb-4">Teacher's Answer Key & Explanations</h3>
+            <div id="print-answer-key" class="grid grid-cols-2 gap-4 text-xs">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Database & Logic Script -->
+    <script>
+        // === 150 TOPIC-WISE CLASS 1 QUESTIONS DATABASE ===
+        const questionsDB = [
+            // -------------------------------------------------------------
+            // MATHEMATICS (30 Questions: 5 Topics x 6 Qs)
+            // -------------------------------------------------------------
+            // Topic: Numbers & Counting (1-50)
+            {
+                id: 1, subject: 'math', topic: 'Numbers 1-50',
+                question: 'Count the stars: ⭐⭐⭐. How many stars are there?',
+                options: ['2', '3', '4', '5'],
+                answer: 1, explanation: 'Counting one by one gives 1, 2, 3 stars.',
+                image: 'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 2, subject: 'math', topic: 'Numbers 1-50',
+                question: 'What number comes after 19?',
+                options: ['18', '20', '21', '17'],
+                answer: 1, explanation: 'When counting forward, 20 comes directly after 19.',
+                image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 3, subject: 'math', topic: 'Numbers 1-50',
+                question: 'What number comes before 30?',
+                options: ['29', '31', '28', '20'],
+                answer: 0, explanation: '30 - 1 = 29 comes right before 30.',
+                image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 4, subject: 'math', topic: 'Numbers 1-50',
+                question: 'Which number is bigger: 15 or 25?',
+                options: ['15', '25', 'Both are equal', 'None'],
+                answer: 1, explanation: '25 has 2 tens, which is greater than 1 ten in 15.',
+                image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 5, subject: 'math', topic: 'Numbers 1-50',
+                question: 'What is the number name for 12?',
+                options: ['Ten', 'Eleven', 'Twelve', 'Thirteen'],
+                answer: 2, explanation: 'The number 12 is spelled as Twelve.',
+                image: 'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 6, subject: 'math', topic: 'Numbers 1-50',
+                question: 'What number comes between 41 and 43?',
+                options: ['40', '42', '44', '45'],
+                answer: 1, explanation: '42 comes in between 41 and 43.',
+                image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Single Digit Addition
+            {
+                id: 7, subject: 'math', topic: 'Single Digit Addition',
+                question: 'What is 3 + 4?',
+                options: ['5', '6', '7', '8'],
+                answer: 2, explanation: '3 plus 4 equals 7.',
+                image: 'https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 8, subject: 'math', topic: 'Single Digit Addition',
+                question: 'If you have 5 apples and get 2 more, how many apples do you have?',
+                options: ['6', '7', '8', '9'],
+                answer: 1, explanation: '5 + 2 = 7 apples total.',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 9, subject: 'math', topic: 'Single Digit Addition',
+                question: 'What is 0 + 6?',
+                options: ['0', '6', '60', '1'],
+                answer: 1, explanation: 'Adding zero to any number keeps it unchanged.',
+                image: 'https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 10, subject: 'math', topic: 'Single Digit Addition',
+                question: 'What is 5 + 5?',
+                options: ['9', '10', '11', '15'],
+                answer: 1, explanation: '5 + 5 = 10.',
+                image: 'https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 11, subject: 'math', topic: 'Single Digit Addition',
+                question: '2 birds + 3 birds + 1 bird = ____ birds',
+                options: ['5', '6', '7', '4'],
+                answer: 1, explanation: '2 + 3 + 1 = 6 birds.',
+                image: 'https://images.unsplash.com/photo-1444464666168-49d633b86797?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 12, subject: 'math', topic: 'Single Digit Addition',
+                question: 'Find the sum: 8 + 1 = ?',
+                options: ['7', '8', '9', '10'],
+                answer: 2, explanation: 'Adding 1 to 8 gives 9.',
+                image: 'https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Single Digit Subtraction
+            {
+                id: 13, subject: 'math', topic: 'Single Digit Subtraction',
+                question: 'What is 9 - 3?',
+                options: ['5', '6', '7', '4'],
+                answer: 1, explanation: 'Taking away 3 from 9 leaves 6.',
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 14, subject: 'math', topic: 'Single Digit Subtraction',
+                question: 'You had 4 balloons, and 1 popped. How many are left?',
+                options: ['2', '3', '4', '5'],
+                answer: 1, explanation: '4 - 1 = 3 balloons remaining.',
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 15, subject: 'math', topic: 'Single Digit Subtraction',
+                question: 'What is 7 - 7?',
+                options: ['7', '1', '0', '14'],
+                answer: 2, explanation: 'Subtracting a number from itself results in 0.',
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 16, subject: 'math', topic: 'Single Digit Subtraction',
+                question: 'What is 8 - 2?',
+                options: ['5', '6', '7', '4'],
+                answer: 1, explanation: '8 take away 2 is 6.',
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 17, subject: 'math', topic: 'Single Digit Subtraction',
+                question: 'There were 5 fish in a bowl. 2 swam away. How many are left?',
+                options: ['2', '3', '4', '1'],
+                answer: 1, explanation: '5 - 2 = 3 fish left.',
+                image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 18, subject: 'math', topic: 'Single Digit Subtraction',
+                question: 'What is 6 - 0?',
+                options: ['0', '6', '5', '1'],
+                answer: 1, explanation: 'Subtracting 0 leaves the original number 6.',
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Basic Shapes & Comparison
+            {
+                id: 19, subject: 'math', topic: 'Basic Shapes & Sizes',
+                question: 'Which shape is round like a ball?',
+                options: ['Square', 'Circle', 'Triangle', 'Rectangle'],
+                answer: 1, explanation: 'A circle is completely round with no sharp corners.',
+                image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 20, subject: 'math', topic: 'Basic Shapes & Sizes',
+                question: 'Which shape has 3 sides?',
+                options: ['Circle', 'Square', 'Triangle', 'Star'],
+                answer: 2, explanation: 'A triangle is a closed shape with 3 straight sides.',
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 21, subject: 'math', topic: 'Basic Shapes & Sizes',
+                question: 'Which object is BIGGER?',
+                options: ['Elephant', 'Mouse', 'Ant', 'Cat'],
+                answer: 0, explanation: 'An elephant is much bigger than a mouse or ant.',
+                image: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 22, subject: 'math', topic: 'Basic Shapes & Sizes',
+                question: 'A square has ____ equal sides.',
+                options: ['2', '3', '4', '5'],
+                answer: 2, explanation: 'A square has 4 equal straight sides.',
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 23, subject: 'math', topic: 'Basic Shapes & Sizes',
+                question: 'Which line is TALLER?',
+                options: ['A short pencil', 'A long ruler', 'An eraser', 'A button'],
+                answer: 1, explanation: 'A long ruler is taller than an eraser or button.',
+                image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 24, subject: 'math', topic: 'Basic Shapes & Sizes',
+                question: 'Which object is HEAVY?',
+                options: ['A feather', 'A large rock', 'A piece of paper', 'A leaf'],
+                answer: 1, explanation: 'A large rock weighs more than feathers or leaves.',
+                image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Simple Time & Money
+            {
+                id: 25, subject: 'math', topic: 'Time & Money Basics',
+                question: 'What do we use to buy toys and chocolates?',
+                options: ['Paper', 'Money / Coins', 'Leaves', 'Stones'],
+                answer: 1, explanation: 'Currency (coins and currency notes) is used to buy goods.',
+                image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 26, subject: 'math', topic: 'Time & Money Basics',
+                question: 'When do we see stars in the sky?',
+                options: ['Morning', 'Afternoon', 'Night', 'Noon'],
+                answer: 2, explanation: 'Stars shine in the dark night sky.',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 27, subject: 'math', topic: 'Time & Money Basics',
+                question: 'Which instrument tells us the time?',
+                options: ['Scale', 'Clock', 'Thermometer', 'Book'],
+                answer: 1, explanation: 'A clock displays hours and minutes.',
+                image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 28, subject: 'math', topic: 'Time & Money Basics',
+                question: 'If you have a ₹5 coin and a ₹2 coin, how much money do you have in total?',
+                options: ['₹5', '₹6', '₹7', '₹10'],
+                answer: 2, explanation: '₹5 + ₹2 = ₹7.',
+                image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 29, subject: 'math', topic: 'Time & Money Basics',
+                question: 'What comes after Morning?',
+                options: ['Night', 'Afternoon', 'Midnight', 'Yesterday'],
+                answer: 1, explanation: 'The daytime progresses: Morning -> Afternoon -> Evening -> Night.',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 30, subject: 'math', topic: 'Time & Money Basics',
+                question: 'How many days are in a weekend (Saturday & Sunday)?',
+                options: ['1 day', '2 days', '3 days', '5 days'],
+                answer: 1, explanation: 'Saturday and Sunday equal 2 weekend days.',
+                image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // -------------------------------------------------------------
+            // EVS & NATURE (30 Questions: 5 Topics x 6 Qs)
+            // -------------------------------------------------------------
+            // Topic: Parts of My Body
+            {
+                id: 31, subject: 'evs', topic: 'Parts of My Body',
+                question: 'Which body part helps us to see pictures?',
+                options: ['Ears', 'Eyes', 'Nose', 'Feet'],
+                answer: 1, explanation: 'Eyes are sense organs for vision.',
+                image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 32, subject: 'evs', topic: 'Parts of My Body',
+                question: 'How many fingers do we have on ONE hand?',
+                options: ['4', '5', '10', '8'],
+                answer: 1, explanation: 'One human hand has 5 fingers (including the thumb).',
+                image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 33, subject: 'evs', topic: 'Parts of My Body',
+                question: 'Which organ helps us smell flowers?',
+                options: ['Nose', 'Tongue', 'Ear', 'Leg'],
+                answer: 0, explanation: 'Our nose senses fragrance and smells.',
+                image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 34, subject: 'evs', topic: 'Parts of My Body',
+                question: 'We walk and run with the help of our ____.',
+                options: ['Hands', 'Legs & Feet', 'Ears', 'Hair'],
+                answer: 1, explanation: 'Legs and feet help in movement.',
+                image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 35, subject: 'evs', topic: 'Parts of My Body',
+                question: 'Which sense organ is inside our mouth and tastes food?',
+                options: ['Teeth', 'Tongue', 'Lips', 'Chin'],
+                answer: 1, explanation: 'The tongue helps us taste flavours.',
+                image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 36, subject: 'evs', topic: 'Parts of My Body',
+                question: 'How many total sense organs do we have?',
+                options: ['3', '4', '5', '6'],
+                answer: 2, explanation: 'We have 5 sense organs: Eyes, Ears, Nose, Tongue, and Skin.',
+                image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Plants & Flowers
+            {
+                id: 37, subject: 'evs', topic: 'Plants & Flowers',
+                question: 'What color are most plant leaves?',
+                options: ['Red', 'Green', 'Blue', 'Yellow'],
+                answer: 1, explanation: 'Green chlorophyll gives leaves their green color.',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 38, subject: 'evs', topic: 'Plants & Flowers',
+                question: 'Which flower always faces the Sun?',
+                options: ['Rose', 'Lotus', 'Sunflower', 'Lily'],
+                answer: 2, explanation: 'Sunflowers track the direction of the sun.',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 39, subject: 'evs', topic: 'Plants & Flowers',
+                question: 'What do seeds need to grow into a plant?',
+                options: ['Water, Soil & Sunlight', 'Juice & Chocolate', 'Ice & Cold', 'Dark box'],
+                answer: 0, explanation: 'Seeds require water, nutrients from soil, and warmth from sunlight.',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 40, subject: 'evs', topic: 'Plants & Flowers',
+                question: 'Which part of a rose plant has sharp points that can prick fingers?',
+                options: ['Petals', 'Thorns', 'Leaves', 'Roots'],
+                answer: 1, explanation: 'Thorns protect rose bushes from animals.',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 41, subject: 'evs', topic: 'Plants & Flowers',
+                question: 'Which fruit grows on a big tree?',
+                options: ['Mango', 'Watermelon', 'Strawberry', 'Grape'],
+                answer: 0, explanation: 'Mangoes grow on large trees.',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 42, subject: 'evs', topic: 'Plants & Flowers',
+                question: 'Which flower grows in water ponds?',
+                options: ['Rose', 'Lotus', 'Marigold', 'Jasmine'],
+                answer: 1, explanation: 'Lotus flowers float on water ponds.',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Animals & Birds
+            {
+                id: 43, subject: 'evs', topic: 'Animals & Birds',
+                question: 'Which animal says "Meow"?',
+                options: ['Dog', 'Cat', 'Cow', 'Duck'],
+                answer: 1, explanation: 'Cats make the meow sound.',
+                image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 44, subject: 'evs', topic: 'Animals & Birds',
+                question: 'Which animal gives us milk?',
+                options: ['Dog', 'Lion', 'Cow', 'Cat'],
+                answer: 2, explanation: 'Cows give nutritious milk.',
+                image: 'https://images.unsplash.com/photo-1535083783855-76ae62b2914e?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 45, subject: 'evs', topic: 'Animals & Birds',
+                question: 'Which bird has colorful feathers and dances in the rain?',
+                options: ['Crow', 'Peacock', 'Pigeon', 'Sparrow'],
+                answer: 1, explanation: 'Peacocks display vibrant feathers.',
+                image: 'https://images.unsplash.com/photo-1535083783855-76ae62b2914e?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 46, subject: 'evs', topic: 'Animals & Birds',
+                question: 'Where do birds live?',
+                options: ['In a den', 'In a nest', 'In water', 'Underground'],
+                answer: 1, explanation: 'Birds build nests in trees to keep eggs safe.',
+                image: 'https://images.unsplash.com/photo-1444464666168-49d633b86797?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 47, subject: 'evs', topic: 'Animals & Birds',
+                question: 'Which animal is known as the "King of the Jungle"?',
+                options: ['Tiger', 'Lion', 'Elephant', 'Monkey'],
+                answer: 1, explanation: 'Lions are called the King of the Jungle.',
+                image: 'https://images.unsplash.com/photo-1535083783855-76ae62b2914e?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 48, subject: 'evs', topic: 'Animals & Birds',
+                question: 'Which creature swims in water and breathes through gills?',
+                options: ['Fish', 'Bird', 'Rabbit', 'Horse'],
+                answer: 0, explanation: 'Fish are aquatic animals.',
+                image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Food & Water
+            {
+                id: 49, subject: 'evs', topic: 'Food & Clean Water',
+                question: 'Why do we eat food?',
+                options: ['To get energy and grow', 'To sleep all day', 'To get dirty', 'To play games'],
+                answer: 0, explanation: 'Food gives us energy to work, play, and grow strong.',
+                image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 50, subject: 'evs', topic: 'Food & Clean Water',
+                question: 'Which of these is a HEALTHY fruit?',
+                options: ['Apple', 'Candy', 'Chips', 'Burger'],
+                answer: 0, explanation: 'Apples are nutritious natural fruits.',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 51, subject: 'evs', topic: 'Food & Clean Water',
+                question: 'What should we drink when we are thirsty?',
+                options: ['Clean Water', 'Oil', 'Ketchup', 'Shampoo'],
+                answer: 0, explanation: 'Clean water quenches thirst and keeps our body healthy.',
+                image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 52, subject: 'evs', topic: 'Food & Clean Water',
+                question: 'We eat ____ at night before sleeping.',
+                options: ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
+                answer: 2, explanation: 'The night meal is called Dinner.',
+                image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 53, subject: 'evs', topic: 'Food & Clean Water',
+                question: 'We should always ____ fruits before eating them.',
+                options: ['Wash', 'Throw', 'Paint', 'Cut with teeth without washing'],
+                answer: 0, explanation: 'Washing removes dirt and germs.',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 54, subject: 'evs', topic: 'Food & Clean Water',
+                question: 'Which animal product do we use to make cheese and butter?',
+                options: ['Milk', 'Eggs', 'Honey', 'Wool'],
+                answer: 0, explanation: 'Cheese and butter are made from milk.',
+                image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: My Family & House
+            {
+                id: 55, subject: 'evs', topic: 'My Family & Home',
+                question: 'Who is your mother’s mother?',
+                options: ['Grandmother (Nani/Dadi)', 'Aunt', 'Sister', 'Mother'],
+                answer: 0, explanation: 'Your mother’s mother is your grandmother.',
+                image: 'https://images.unsplash.com/photo-1508873696983-2df515122519?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 56, subject: 'evs', topic: 'My Family & Home',
+                question: 'Where do we sleep at home?',
+                options: ['Kitchen', 'Bedroom', 'Bathroom', 'Garden'],
+                answer: 1, explanation: 'We sleep in the bedroom.',
+                image: 'https://images.unsplash.com/photo-1508873696983-2df515122519?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 57, subject: 'evs', topic: 'My Family & Home',
+                question: 'Where does food get cooked at home?',
+                options: ['Kitchen', 'Garage', 'Balcony', 'Bathroom'],
+                answer: 0, explanation: 'Meals are cooked in the kitchen.',
+                image: 'https://images.unsplash.com/photo-1508873696983-2df515122519?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 58, subject: 'evs', topic: 'My Family & Home',
+                question: 'A family with mother, father, and one or two children is a ____ family.',
+                options: ['Small / Nuclear', 'Large / Joint', 'Huge', 'Neighbourhood'],
+                answer: 0, explanation: 'Parents with 1-2 children form a small nuclear family.',
+                image: 'https://images.unsplash.com/photo-1508873696983-2df515122519?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 59, subject: 'evs', topic: 'My Family & Home',
+                question: 'What protects us from heat, cold, rain, and wild animals?',
+                options: ['Our House', 'Tree leaves', 'Umbrella only', 'Car'],
+                answer: 0, explanation: 'A house provides shelter and safety.',
+                image: 'https://images.unsplash.com/photo-1508873696983-2df515122519?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 60, subject: 'evs', topic: 'My Family & Home',
+                question: 'What should we do to keep our home clean?',
+                options: ['Put toys in proper place', 'Throw trash on floor', 'Draw on walls', 'Leave shoes on bed'],
+                answer: 0, explanation: 'Tidying up toys keeps our home neat.',
+                image: 'https://images.unsplash.com/photo-1508873696983-2df515122519?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // -------------------------------------------------------------
+            // ENGLISH GRAMMAR (30 Questions: 5 Topics x 6 Qs)
+            // -------------------------------------------------------------
+            // Topic: Alphabet & Phonics
+            {
+                id: 61, subject: 'english', topic: 'Alphabet & Phonics',
+                question: 'Which letter comes after "M" in the English alphabet?',
+                options: ['L', 'N', 'O', 'P'],
+                answer: 1, explanation: 'Alphabet sequence: J, K, L, M, N...',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 62, subject: 'english', topic: 'Alphabet & Phonics',
+                question: 'Which of the following is a VOWEL?',
+                options: ['B', 'E', 'F', 'G'],
+                answer: 1, explanation: 'The 5 vowels are A, E, I, O, U. E is a vowel.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 63, subject: 'english', topic: 'Alphabet & Phonics',
+                question: 'How many letters are there in the English Alphabet?',
+                options: ['20', '24', '26', '30'],
+                answer: 2, explanation: 'There are 26 letters (A to Z).',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 64, subject: 'english', topic: 'Alphabet & Phonics',
+                question: 'What is the starting letter for "Elephant"?',
+                options: ['A', 'E', 'I', 'O'],
+                answer: 1, explanation: 'Elephant starts with letter E.',
+                image: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 65, subject: 'english', topic: 'Alphabet & Phonics',
+                question: 'Which word rhymes with "CAT"?',
+                options: ['BAT', 'DOG', 'SUN', 'PEN'],
+                answer: 0, explanation: 'CAT and BAT share the -AT rhyming sound.',
+                image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 66, subject: 'english', topic: 'Alphabet & Phonics',
+                question: 'What is the small letter for capital "G"?',
+                options: ['g', 'q', 'p', 'j'],
+                answer: 0, explanation: 'Capital G -> lowercase g.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Naming Words (Nouns)
+            {
+                id: 67, subject: 'english', topic: 'Naming Words (Nouns)',
+                question: 'Which word is the name of an ANIMAL?',
+                options: ['Chair', 'Dog', 'Delhi', 'Doctor'],
+                answer: 1, explanation: 'Dog is the naming word for an animal.',
+                image: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 68, subject: 'english', topic: 'Naming Words (Nouns)',
+                question: 'Find the name of a PLACE: "I go to school."',
+                options: ['go', 'I', 'school', 'to'],
+                answer: 2, explanation: 'School is a naming word for a place.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 69, subject: 'english', topic: 'Naming Words (Nouns)',
+                question: 'What is the naming word (noun) for a THING?',
+                options: ['Ball', 'Rohan', 'Park', 'Teacher'],
+                answer: 0, explanation: 'Ball is a non-living object/thing.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 70, subject: 'english', topic: 'Naming Words (Nouns)',
+                question: 'Plural of "Boy" is ____.',
+                options: ['Boyes', 'Boys', 'Boyies', 'Child'],
+                answer: 1, explanation: 'Add -s to form plural: Boy -> Boys.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 71, subject: 'english', topic: 'Naming Words (Nouns)',
+                question: 'Plural of "Apple" is ____.',
+                options: ['Apples', 'Appless', 'Applies', 'Apple'],
+                answer: 0, explanation: 'Add -s to form plural: Apple -> Apples.',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 72, subject: 'english', topic: 'Naming Words (Nouns)',
+                question: 'Special names (Proper nouns) always start with a ____ letter.',
+                options: ['Small', 'Capital', 'Vowel', 'Number'],
+                answer: 1, explanation: 'Proper nouns (like Rahul, India) begin with a Capital letter.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Use of A / An & This / That
+            {
+                id: 73, subject: 'english', topic: 'A/An & This/That',
+                question: 'Fill with A or An: "This is _____ egg."',
+                options: ['a', 'an', 'the', 'some'],
+                answer: 1, explanation: 'Egg begins with vowel sound \'e\', so we use "an".',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 74, subject: 'english', topic: 'A/An & This/That',
+                question: 'Fill with A or An: "I have _____ cat."',
+                options: ['a', 'an', 'the', 'no article'],
+                answer: 0, explanation: 'Cat begins with consonant sound \'c\', so we use "a".',
+                image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 75, subject: 'english', topic: 'A/An & This/That',
+                question: 'We use "THIS" for an object that is ____.',
+                options: ['Far away', 'Near to us', 'Very high', 'Underground'],
+                answer: 1, explanation: '"This" points to a singular object close by.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 76, subject: 'english', topic: 'A/An & This/That',
+                question: 'We use "THAT" for an object that is ____.',
+                options: ['Near to us', 'Far away', 'In our hand', 'Under table'],
+                answer: 1, explanation: '"That" points to a singular object further away.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 77, subject: 'english', topic: 'A/An & This/That',
+                question: 'Fill in blank: "_____ is an umbrella." (pointing near)',
+                options: ['This', 'Those', 'These', 'He'],
+                answer: 0, explanation: 'Near object singular: This.',
+                image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 78, subject: 'english', topic: 'A/An & This/That',
+                question: 'Fill in blank: "_____ is an owl."',
+                options: ['a', 'an', 'the', 'two'],
+                answer: 1, explanation: 'Owl begins with vowel sound \'o\', so we use "an".',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Action Words (Verbs)
+            {
+                id: 79, subject: 'english', topic: 'Action Words (Verbs)',
+                question: 'What action is the boy doing? "Rohan can ____ fast."',
+                options: ['run', 'chair', 'blue', 'apple'],
+                answer: 0, explanation: 'Run is an action verb.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 80, subject: 'english', topic: 'Action Words (Verbs)',
+                question: 'Birds ____ in the sky.',
+                options: ['fly', 'swim', 'read', 'write'],
+                answer: 0, explanation: 'Fly is the action done by birds.',
+                image: 'https://images.unsplash.com/photo-1444464666168-49d633b86797?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 81, subject: 'english', topic: 'Action Words (Verbs)',
+                question: 'Fish ____ in water.',
+                options: ['dance', 'swim', 'fly', 'walk'],
+                answer: 1, explanation: 'Swim is the action performed by fish.',
+                image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 82, subject: 'english', topic: 'Action Words (Verbs)',
+                question: 'Find the action word: "She eats a mango."',
+                options: ['She', 'eats', 'mango', 'a'],
+                answer: 1, explanation: 'Eats is the action word (verb).',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 83, subject: 'english', topic: 'Action Words (Verbs)',
+                question: 'We use our eyes to ____.',
+                options: ['hear', 'see', 'smell', 'taste'],
+                answer: 1, explanation: 'Seeing is the function of eyes.',
+                image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 84, subject: 'english', topic: 'Action Words (Verbs)',
+                question: 'We use a pencil to ____.',
+                options: ['write', 'drink', 'sleep', 'jump'],
+                answer: 0, explanation: 'Write is the action done with a pencil.',
+                image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Pronouns & Opposites
+            {
+                id: 85, subject: 'english', topic: 'Pronouns & Opposites',
+                question: 'What pronoun replaces a boy’s name (like Amit)?',
+                options: ['She', 'He', 'It', 'They'],
+                answer: 1, explanation: 'He replaces singular male nouns.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 86, subject: 'english', topic: 'Pronouns & Opposites',
+                question: 'What pronoun replaces a girl’s name (like Sita)?',
+                options: ['He', 'She', 'It', 'I'],
+                answer: 1, explanation: 'She replaces singular female nouns.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 87, subject: 'english', topic: 'Pronouns & Opposites',
+                question: 'Opposite of "HAPPY" is ____.',
+                options: ['Sad', 'Big', 'Cold', 'Tall'],
+                answer: 0, explanation: 'Opposite of Happy is Sad.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 88, subject: 'english', topic: 'Pronouns & Opposites',
+                question: 'Opposite of "UP" is ____.',
+                options: ['Down', 'In', 'Out', 'Left'],
+                answer: 0, explanation: 'Opposite of Up is Down.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 89, subject: 'english', topic: 'Pronouns & Opposites',
+                question: 'Opposite of "BIG" is ____.',
+                options: ['Small', 'Tall', 'Heavy', 'Long'],
+                answer: 0, explanation: 'Opposite of Big is Small.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 90, subject: 'english', topic: 'Pronouns & Opposites',
+                question: 'Which pronoun is used for a ball or a toy?',
+                options: ['He', 'She', 'It', 'You'],
+                answer: 2, explanation: 'It is used for non-living objects and animals.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // -------------------------------------------------------------
+            // HINDI (हिन्दी) (30 Questions: 5 Topics x 6 Qs)
+            // -------------------------------------------------------------
+            // Topic: अमात्रिक शब्द (बिना मात्रा के शब्द)
+            {
+                id: 91, subject: 'hindi', topic: 'अमात्रिक शब्द',
+                question: 'बिना मात्रा वाला सही दो अक्षर का शब्द चुनिए:',
+                options: ['अनल', 'नल', 'नाला', 'नील'],
+                answer: 1, explanation: 'न + ल = नल (दो अक्षर का अमात्रिक शब्द)।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 92, subject: 'hindi', topic: 'अमात्रिक शब्द',
+                question: 'तीन अक्षर का अमात्रिक शब्द पहचानिए:',
+                options: ['कमल', 'काला', 'कीड़ा', 'कोयल'],
+                answer: 0, explanation: 'क + म + ल = कमल।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 93, subject: 'hindi', topic: 'अमात्रिक शब्द',
+                question: 'चार अक्षर का बिना मात्रा वाला शब्द कौन सा है?',
+                options: ['अजगर', 'अनार', 'आम', 'इमली'],
+                answer: 0, explanation: 'अ + ज + ग + र = अजगर।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 94, subject: 'hindi', topic: 'अमात्रिक शब्द',
+                question: '"फ + ल" मिलाकर क्या बनेगा?',
+                options: ['फूल', 'फल', 'फाल', 'फैल'],
+                answer: 1, explanation: 'फ + ल = फल।',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 95, subject: 'hindi', topic: 'अमात्रिक शब्द',
+                question: '"ब + स" मिलाकर कौन सा शब्द बनेगा?',
+                options: ['बस', 'बांस', 'बीस', 'बोसा'],
+                answer: 0, explanation: 'ब + स = बस।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 96, subject: 'hindi', topic: 'अमात्रिक शब्द',
+                question: '"म + ट + र" मिलकर क्या बनता है?',
+                options: ['मटर', 'मोटा', 'माटी', 'मीठा'],
+                answer: 0, explanation: 'म + ट + र = मटर।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: आ, इ, ई की मात्राएं
+            {
+                id: 97, subject: 'hindi', topic: 'आ, इ, ई की मात्राएं',
+                question: '"आ" (ा) की मात्रा वाला सही शब्द चुनिए:',
+                options: ['आम', 'इमली', 'उल्लू', 'ऋषि'],
+                answer: 0, explanation: 'आ + म = आम ("आ" का शब्द)।',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 98, subject: 'hindi', topic: 'आ, इ, ई की मात्राएं',
+                question: 'छोटी इ (ि) की मात्रा का सही शब्द कौन सा है?',
+                options: ['दिन', 'दीन', 'दान', 'दो'],
+                answer: 0, explanation: 'द + िफ + न = दिन (छोटी इ की मात्रा)।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 99, subject: 'hindi', topic: 'आ, इ, ई की मात्राएं',
+                question: 'बड़ी ई (ी) की मात्रा वाला शब्द पहचानिए:',
+                options: ['हाथी', 'हाथ', 'हित', 'हंस'],
+                answer: 0, explanation: 'ह + ा + थ + ी = हाथी (बड़ी ई की मात्रा)।',
+                image: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 100, subject: 'hindi', topic: 'आ, इ, ई की मात्राएं',
+                question: 'शब्द "राजा" में र और ज पर कौन सी मात्रा लगी है?',
+                options: ['आ (ा)', 'इ (ि)', 'उ (ु)', 'ए (े)'],
+                answer: 0, explanation: 'र + ा + ज + ा = राजा (आ की मात्रा)।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 101, subject: 'hindi', topic: 'आ, इ, ई की मात्राएं',
+                question: 'शब्द "चिड़िया" में च और ड़ पर कौन सी मात्रा है?',
+                options: ['छोटी इ (ि)', 'बड़ी ई (ी)', 'छोटा उ (ु)', 'आ (ा)'],
+                answer: 0, explanation: 'च और ड़ पर छोटी इ (ि) की मात्रा है।',
+                image: 'https://images.unsplash.com/photo-1444464666168-49d633b86797?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 102, subject: 'hindi', topic: 'आ, इ, ई की मात्राएं',
+                question: '"म +  मछली" चित्र देखकर बताइए, "मछली" में ल पर कौन सी मात्रा है?',
+                options: ['बड़ी ई (ी)', 'छोटी इ (ि)', 'आ (ा)', 'कोई नहीं'],
+                answer: 0, explanation: 'म + छ + ल + ी = मछली (बड़ी ई की मात्रा)।',
+                image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: उ, ऊ, ए, ऐ की मात्राएं
+            {
+                id: 103, subject: 'hindi', topic: 'उ, ऊ, ए, ऐ की मात्राएं',
+                question: 'छोटे उ (ु) की मात्रा वाला शब्द पहचानिए:',
+                options: ['गुलाब', 'फूल', 'केला', 'पैसा'],
+                answer: 0, explanation: 'ग + ु + ल + ा + ब = गुलाब।',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 104, subject: 'hindi', topic: 'उ, ऊ, ए, ऐ की मात्राएं',
+                question: 'बड़े ऊ (ू) की मात्रा वाला सही शब्द कौन सा है?',
+                options: ['सूरज', 'सुन', 'सिर', 'सेब'],
+                answer: 0, explanation: 'स + ू + र + ज = सूरज।',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 105, subject: 'hindi', topic: 'उ, ऊ, ए, ऐ की मात्राएं',
+                question: 'ए (े) की मात्रा वाला शब्द चुनिए:',
+                options: ['केला', 'काली', 'कोयल', 'कौआ'],
+                answer: 0, explanation: 'क + े + ल + ा = केला (ए की मात्रा)।',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 106, subject: 'hindi', topic: 'उ, ऊ, ए, ऐ की मात्राएं',
+                question: 'ऐ (ै) की मात्रा वाला शब्द पहचानिए:',
+                options: ['पैसा', 'पेड़', 'पानी', 'पीला'],
+                answer: 0, explanation: 'प + ै + स + ा = पैसा।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 107, subject: 'hindi', topic: 'उ, ऊ, ए, ऐ की मात्राएं',
+                question: 'शब्द "चूहा" में च पर कौन सी मात्रा है?',
+                options: ['बड़ा ऊ (ू)', 'छोटा उ (ु)', 'ओ (ो)', 'औ (ौ)'],
+                answer: 0, explanation: 'च + ू + ह + ा = चूहा।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 108, subject: 'hindi', topic: 'उ, ऊ, ए, ऐ की मात्राएं',
+                question: 'शब्द "सेब" में स पर कौन सी मात्रा है?',
+                options: ['ए (े)', 'ऐ (ै)', 'इ (ि)', 'ई (ी)'],
+                answer: 0, explanation: 'स + े + ब = सेब।',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: फल, फूल व जानवरों के नाम
+            {
+                id: 109, subject: 'hindi', topic: 'फल, फूल व जानवर',
+                question: 'फलों का राजा किसे कहते हैं?',
+                options: ['आम', 'सेब', 'केला', 'अंगूर'],
+                answer: 0, explanation: 'आम को फलों का राजा कहा जाता है।',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 110, subject: 'hindi', topic: 'फल, फूल व जानवर',
+                question: 'हमारा राष्ट्रीय फूल कौन सा है?',
+                options: ['कमल', 'गुलाब', 'सूरजमुखी', 'गेंद'],
+                answer: 0, explanation: 'कमल भारत का राष्ट्रीय फूल है।',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 111, subject: 'hindi', topic: 'फल, फूल व जानवर',
+                question: 'कौन सा जानवर घर की रखवाली करता है?',
+                options: ['कुत्ता', 'बिल्ली', 'शेर', 'हिरण'],
+                answer: 0, explanation: 'कुत्ता एक वफादार जानवर है जो घर की रखवाली करता है।',
+                image: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 112, subject: 'hindi', topic: 'फल, फूल व जानवर',
+                question: 'जंगल का राजा कौन सा जानवर है?',
+                options: ['शेर', 'हाथी', 'भालू', 'चीता'],
+                answer: 0, explanation: 'शेर जंगल का राजा कहलाता है।',
+                image: 'https://images.unsplash.com/photo-1535083783855-76ae62b2914e?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 113, subject: 'hindi', topic: 'फल, फूल व जानवर',
+                question: 'लाल रंग का फल कौन सा होता है?',
+                options: ['सेब', 'केला', 'पपीता', 'अमरूद'],
+                answer: 0, explanation: 'सेब लाल रंग का होता है।',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 114, subject: 'hindi', topic: 'फल, फूल व जानवर',
+                question: 'दूध देने वाले जानवर का नाम पहचानिए:',
+                options: ['गाय', 'शेर', 'बंदर', 'भालू'],
+                answer: 0, explanation: 'गाय हमें मीठा दूध देती है।',
+                image: 'https://images.unsplash.com/photo-1535083783855-76ae62b2914e?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: विलोम शब्द व गिनती (१-१०)
+            {
+                id: 115, subject: 'hindi', topic: 'विलोम व गिनती (१-१०)',
+                question: '"दिन" का उल्टा शब्द क्या होगा?',
+                options: ['रात', 'सुबह', 'शाम', 'दोपहर'],
+                answer: 0, explanation: 'दिन का विलोम शब्द रात होता है।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 116, subject: 'hindi', topic: 'विलोम व गिनती (१-१०)',
+                question: '"बड़ा" का उल्टा (विलोम) शब्द क्या है?',
+                options: ['छोटा', 'लंबा', 'मोटा', 'ऊंचा'],
+                answer: 0, explanation: 'बड़ा का विलोम छोटा होता है।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 117, subject: 'hindi', topic: 'विलोम व गिनती (१-१०)',
+                question: 'संख्या "1" को हिन्दी शब्दों में क्या लिखते हैं?',
+                options: ['एक', 'दो', 'तीन', 'चार'],
+                answer: 0, explanation: '1 = एक।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 118, subject: 'hindi', topic: 'विलोम व गिनती (१-१०)',
+                question: 'संख्या "5" को हिन्दी शब्दों में क्या कहते हैं?',
+                options: ['पाँच', 'छह', 'सात', 'आठ'],
+                answer: 0, explanation: '5 = पाँच।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 119, subject: 'hindi', topic: 'विलोम व गिनती (१-१०)',
+                question: '"अंदर" का उल्टा शब्द क्या होगा?',
+                options: ['बाहर', 'ऊपर', 'नीचे', 'आगे'],
+                answer: 0, explanation: 'अंदर का विलोम बाहर होता है।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 120, subject: 'hindi', topic: 'विलोम व गिनती (१-१०)',
+                question: 'संख्या "10" को हिन्दी में क्या कहते हैं?',
+                options: ['दस', 'नौ', 'आठ', 'सात'],
+                answer: 0, explanation: '10 = दस।',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // -------------------------------------------------------------
+            // GENERAL KNOWLEDGE & COMPUTERS (30 Questions: 5 Topics x 6 Qs)
+            // -------------------------------------------------------------
+            // Topic: Colors & Rainbow
+            {
+                id: 121, subject: 'gk', topic: 'Colors & Rainbow',
+                question: 'What is the color of milk?',
+                options: ['Red', 'White', 'Black', 'Blue'],
+                answer: 1, explanation: 'Milk is white in color.',
+                image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 122, subject: 'gk', topic: 'Colors & Rainbow',
+                question: 'What color is fresh grass?',
+                options: ['Green', 'Yellow', 'Pink', 'Purple'],
+                answer: 0, explanation: 'Healthy grass is green.',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 123, subject: 'gk', topic: 'Colors & Rainbow',
+                question: 'What color is a ripe banana skin?',
+                options: ['Blue', 'Yellow', 'Black', 'Red'],
+                answer: 1, explanation: 'Ripe bananas have a yellow peel.',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 124, subject: 'gk', topic: 'Colors & Rainbow',
+                question: 'Where do we see a Rainbow?',
+                options: ['In the sky after rain', 'Under the water', 'On the tree', 'Inside house'],
+                answer: 0, explanation: 'Rainbows appear in the sky when sunlight passes through raindrops.',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 125, subject: 'gk', topic: 'Colors & Rainbow',
+                question: 'How many colors are in a Rainbow?',
+                options: ['5', '6', '7', '10'],
+                answer: 2, explanation: 'A rainbow has 7 spectrum colors.',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 126, subject: 'gk', topic: 'Colors & Rainbow',
+                question: 'What is the color of the clear sky during a sunny day?',
+                options: ['Blue', 'Green', 'Red', 'Black'],
+                answer: 0, explanation: 'The daytime sky looks blue.',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Days of the Week & Months
+            {
+                id: 127, subject: 'gk', topic: 'Days & Months',
+                question: 'How many days are there in a week?',
+                options: ['5', '6', '7', '8'],
+                answer: 2, explanation: 'There are 7 days in a week.',
+                image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 128, subject: 'gk', topic: 'Days & Months',
+                question: 'Which day comes after Monday?',
+                options: ['Sunday', 'Tuesday', 'Wednesday', 'Friday'],
+                answer: 1, explanation: 'Tuesday follows Monday.',
+                image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 129, subject: 'gk', topic: 'Days & Months',
+                question: 'Which day is a school holiday when we rest at home?',
+                options: ['Monday', 'Wednesday', 'Friday', 'Sunday'],
+                answer: 3, explanation: 'Sunday is the weekly holiday.',
+                image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 130, subject: 'gk', topic: 'Days & Months',
+                question: 'What is the FIRST month of the year?',
+                options: ['December', 'January', 'March', 'April'],
+                answer: 1, explanation: 'January is the 1st month of the year.',
+                image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 131, subject: 'gk', topic: 'Days & Months',
+                question: 'How many months are in a year?',
+                options: ['10', '12', '14', '7'],
+                answer: 1, explanation: 'A year contains 12 months.',
+                image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 132, subject: 'gk', topic: 'Days & Months',
+                question: 'Which month comes after December and starts a new year?',
+                options: ['February', 'January', 'November', 'July'],
+                answer: 1, explanation: 'After December, the new year starts with January.',
+                image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Our Country (India)
+            {
+                id: 133, subject: 'gk', topic: 'Our Country (India)',
+                question: 'What is the name of our Country?',
+                options: ['India / Bharat', 'America', 'London', 'Japan'],
+                answer: 0, explanation: 'Our country is India (Bharat).',
+                image: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 134, subject: 'gk', topic: 'Our Country (India)',
+                question: 'Which is the National Bird of India?',
+                options: ['Crow', 'Peacock', 'Parrot', 'Duck'],
+                answer: 1, explanation: 'The Peacock is India’s national bird.',
+                image: 'https://images.unsplash.com/photo-1535083783855-76ae62b2914e?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 135, subject: 'gk', topic: 'Our Country (India)',
+                question: 'Which is the National Animal of India?',
+                options: ['Tiger', 'Lion', 'Elephant', 'Camel'],
+                answer: 0, explanation: 'The Bengal Tiger is India’s national animal.',
+                image: 'https://images.unsplash.com/photo-1535083783855-76ae62b2914e?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 136, subject: 'gk', topic: 'Our Country (India)',
+                question: 'How many main colors are in the Indian National Flag (Tiranga)?',
+                options: ['2', '3', '4', '5'],
+                answer: 1, explanation: '3 colors: Saffron, White, and Green.',
+                image: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 137, subject: 'gk', topic: 'Our Country (India)',
+                question: 'Which is the National Flower of India?',
+                options: ['Rose', 'Lotus', 'Sunflower', 'Lily'],
+                answer: 1, explanation: 'Lotus is the national flower.',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 138, subject: 'gk', topic: 'Our Country (India)',
+                question: 'Which fruit is known as India’s National Fruit?',
+                options: ['Apple', 'Mango', 'Banana', 'Orange'],
+                answer: 1, explanation: 'Mango is the national fruit of India.',
+                image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Computer Basics & Smart Devices
+            {
+                id: 139, subject: 'gk', topic: 'Computer Basics',
+                question: 'What type of machine works on electricity and helps us type & draw?',
+                options: ['Computer', 'Bicycle', 'Chair', 'Table'],
+                answer: 0, explanation: 'A computer is an electronic smart machine.',
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 140, subject: 'gk', topic: 'Computer Basics',
+                question: 'Which part of the computer looks like a TV screen?',
+                options: ['Monitor', 'Keyboard', 'Mouse', 'CPU'],
+                answer: 0, explanation: 'The monitor displays graphics and text like a TV screen.',
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 141, subject: 'gk', topic: 'Computer Basics',
+                question: 'Which device has many small keys with letters and numbers?',
+                options: ['Keyboard', 'Mouse', 'Printer', 'Speaker'],
+                answer: 0, explanation: 'A keyboard has keys for typing.',
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 142, subject: 'gk', topic: 'Computer Basics',
+                question: 'Which small device named after an animal is used to point and click?',
+                options: ['Cat', 'Mouse', 'Dog', 'Rabbit'],
+                answer: 1, explanation: 'A computer mouse points and clicks items on screen.',
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 143, subject: 'gk', topic: 'Computer Basics',
+                question: 'Which part is called the "Brain" of the computer?',
+                options: ['CPU', 'Monitor', 'Keyboard', 'Mouse'],
+                answer: 0, explanation: 'The CPU processes instructions like a brain.',
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 144, subject: 'gk', topic: 'Computer Basics',
+                question: 'Can a computer get tired like humans?',
+                options: ['Yes, very quickly', 'No, it can work continuously', 'Only in winter', 'Yes, it sleeps at noon'],
+                answer: 1, explanation: 'Machines like computers do not get tired.',
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&auto=format&fit=crop&q=80'
+            },
+
+            // Topic: Good Manners & Safety
+            {
+                id: 145, subject: 'gk', topic: 'Manners & Safety',
+                question: 'What do you say when someone gives you a chocolate?',
+                options: ['Thank You', 'Sorry', 'Please', 'Go away'],
+                answer: 0, explanation: 'We say "Thank You" to express gratitude.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 146, subject: 'gk', topic: 'Manners & Safety',
+                question: 'What do you say when you hurt someone by mistake?',
+                options: ['Sorry', 'Thank You', 'Welcome', 'Hi'],
+                answer: 0, explanation: 'We say "Sorry" when we make a mistake or hurt someone.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 147, subject: 'gk', topic: 'Manners & Safety',
+                question: 'Where should we cross a busy road safely?',
+                options: ['At Zebra Crossing', 'Anywhere in middle', 'Running fast', 'Behind a bus'],
+                answer: 0, explanation: 'Pedestrians should always cross at zebra crossings.',
+                image: 'https://images.unsplash.com/photo-1508873696983-2df515122519?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 148, subject: 'gk', topic: 'Manners & Safety',
+                question: 'Where should we throw chocolate wrappers?',
+                options: ['In the Dustbin', 'On the floor', 'Out of window', 'Under bed'],
+                answer: 0, explanation: 'Always put waste wrappers in dustbins.',
+                image: 'https://images.unsplash.com/photo-1508873696983-2df515122519?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 149, subject: 'gk', topic: 'Manners & Safety',
+                question: 'Is it safe to play with fire or sharp knives?',
+                options: ['Yes, always', 'No, never', 'Only when alone', 'Sometimes'],
+                answer: 1, explanation: 'Fire and sharp objects cause dangerous burns and cuts.',
+                image: 'https://images.unsplash.com/photo-1508873696983-2df515122519?w=400&auto=format&fit=crop&q=80'
+            },
+            {
+                id: 150, subject: 'gk', topic: 'Manners & Safety',
+                question: 'What magic word do we use when asking for help?',
+                options: ['Please', 'Sorry', 'Bye', 'No'],
+                answer: 0, explanation: '"Please" is a polite request word.',
+                image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&auto=format&fit=crop&q=80'
+            }
+        ];
+
+        // === APP STATE MANAGEMENT ===
+        let currentQuestions = [...questionsDB];
+        let currentIndex = 0;
+        let userAnswers = {}; // { qId: selectedIndex }
+        let appMode = 'quiz'; // 'quiz' or 'cards'
+        let currentSubjectFilter = 'all';
+
+        // === DOM ELEMENTS ===
+        const qText = document.getElementById('q-text');
+        const qImage = document.getElementById('q-image');
+        const badgeSubject = document.getElementById('badge-subject');
+        const badgeTopic = document.getElementById('badge-topic');
+        const qIdTag = document.getElementById('q-id-tag');
+        const optionsBox = document.getElementById('options-box');
+        const explanationBox = document.getElementById('explanation-box');
+        const explanationText = document.getElementById('explanation-text');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackIconBg = document.getElementById('feedback-icon-bg');
+        const progressText = document.getElementById('progress-text');
+        const progressBar = document.getElementById('progress-bar');
+        const navGrid = document.getElementById('nav-grid');
+        const scoreCounter = document.getElementById('score-counter');
+        const topicSelect = document.getElementById('topic-select');
+
+        // === INITIALIZATION ===
+        window.onload = () => {
+            lucide.createIcons();
+            populateTopicDropdown();
+            renderNavigatorGrid();
+            loadQuestion(0);
+            populatePrintView();
+        };
+
+        // Set Mode (Quiz or Flashcard)
+        function setAppMode(mode) {
+            appMode = mode;
+            const qView = document.getElementById('quiz-view');
+            const cView = document.getElementById('cards-view');
+            const qBtn = document.getElementById('mode-quiz-btn');
+            const cBtn = document.getElementById('mode-cards-btn');
+
+            if (mode === 'quiz') {
+                qView.classList.remove('hidden');
+                cView.classList.add('hidden');
+                qBtn.className = "px-3 py-1.5 rounded-lg transition bg-white text-slate-900 shadow";
+                cBtn.className = "px-3 py-1.5 rounded-lg transition text-white hover:bg-white/10";
+            } else {
+                qView.classList.add('hidden');
+                cView.classList.remove('hidden');
+                cBtn.className = "px-3 py-1.5 rounded-lg transition bg-white text-slate-900 shadow";
+                qBtn.className = "px-3 py-1.5 rounded-lg transition text-white hover:bg-white/10";
+            }
+            loadQuestion(currentIndex);
+        }
+
+        // Populate Dynamic Topic Dropdown
+        function populateTopicDropdown() {
+            const topics = [...new Set(questionsDB.map(q => q.topic))];
+            topicSelect.innerHTML = `<option value="all">All Topics (150 Questions)</option>`;
+            topics.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t;
+                opt.textContent = t;
+                topicSelect.appendChild(opt);
+            });
+        }
+
+        // Filter by Subject
+        function filterSubject(sub) {
+            currentSubjectFilter = sub;
+            const btns = document.querySelectorAll('.sub-btn');
+            btns.forEach(b => {
+                if (b.dataset.subject === sub) {
+                    b.className = "sub-btn w-full text-left px-3.5 py-2.5 rounded-2xl font-bold text-sm transition flex items-center justify-between bg-indigo-600 text-white shadow-md";
+                } else {
+                    b.className = "sub-btn w-full text-left px-3.5 py-2.5 rounded-2xl font-bold text-sm transition flex items-center justify-between text-slate-700 hover:bg-slate-100";
+                }
+            });
+
+            if (sub === 'all') {
+                currentQuestions = [...questionsDB];
+            } else {
+                currentQuestions = questionsDB.filter(q => q.subject === sub);
+            }
+
+            topicSelect.value = 'all';
+            renderNavigatorGrid();
+            loadQuestion(0);
+        }
+
+        // Filter by Topic
+        function filterTopic(topic) {
+            if (topic === 'all') {
+                if (currentSubjectFilter === 'all') {
+                    currentQuestions = [...questionsDB];
+                } else {
+                    currentQuestions = questionsDB.filter(q => q.subject === currentSubjectFilter);
+                }
+            } else {
+                currentQuestions = questionsDB.filter(q => q.topic === topic);
+            }
+            renderNavigatorGrid();
+            loadQuestion(0);
+        }
+
+        // Load Single Question Card
+        function loadQuestion(idx) {
+            if (currentQuestions.length === 0) return;
+            currentIndex = idx;
+            const q = currentQuestions[currentIndex];
+
+            qText.textContent = `${idx + 1}. ${q.question}`;
+            qImage.src = q.image;
+            badgeSubject.textContent = q.subject.toUpperCase();
+            badgeTopic.textContent = q.topic;
+            qIdTag.textContent = `Q #${q.id} of 150`;
+
+            const subColors = {
+                math: 'bg-rose-100 text-rose-700 border-rose-200',
+                evs: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                english: 'bg-sky-100 text-sky-700 border-sky-200',
+                hindi: 'bg-amber-100 text-amber-700 border-amber-200',
+                gk: 'bg-purple-100 text-purple-700 border-purple-200'
+            };
+            badgeSubject.className = `px-3 py-1 rounded-full text-xs font-bold border ${subColors[q.subject] || 'bg-slate-100 text-slate-700'}`;
+
+            progressText.textContent = `Question ${currentIndex + 1} of ${currentQuestions.length}`;
+            const pct = Math.round(((currentIndex + 1) / currentQuestions.length) * 100);
+            progressBar.style.width = `${pct}%`;
+
+            document.getElementById('btn-prev').disabled = (currentIndex === 0);
+            document.getElementById('btn-next').disabled = (currentIndex === currentQuestions.length - 1);
+
+            optionsBox.innerHTML = '';
+            const answered = userAnswers[q.id] !== undefined;
+            const userChoice = userAnswers[q.id];
+            const labels = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 rounded-2xl border-2 font-bold text-sm transition flex items-center justify-between ";
+
+                if (!answered) {
+                    btn.className += "bg-slate-50 border-slate-200 text-slate-700 hover:border-indigo-400 hover:bg-indigo-50/50";
+                    btn.onclick = () => selectOption(q.id, optIdx);
+                } else {
+                    btn.disabled = true;
+                    if (optIdx === q.answer) {
+                        btn.className += "bg-emerald-100 border-emerald-500 text-emerald-900 shadow-sm";
+                    } else if (optIdx === userChoice) {
+                        btn.className += "bg-rose-100 border-rose-500 text-rose-900";
+                    } else {
+                        btn.className += "bg-slate-50 border-slate-100 text-slate-400 opacity-60";
+                    }
+                }
+
+                btn.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold ${answered && optIdx === q.answer
+                        ? 'bg-emerald-600 text-white'
+                        : answered && optIdx === userChoice
+                            ? 'bg-rose-600 text-white'
+                            : 'bg-white text-slate-600 border border-slate-200'
+                    }">${labels[optIdx]}</span>
+            <span>${optText}</span>
+          </div>
+          ${answered && optIdx === q.answer
+                        ? '<i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>'
+                        : answered && optIdx === userChoice
+                            ? '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600"></i>'
+                            : ''
+                    }
+        `;
+                optionsBox.appendChild(btn);
+            });
+
+            if (answered) {
+                explanationBox.classList.remove('hidden');
+                explanationText.textContent = q.explanation;
+
+                if (userChoice === q.answer) {
+                    explanationBox.className = "border-2 border-emerald-300 bg-emerald-50/70 rounded-2xl p-4";
+                    feedbackTitle.textContent = "Correct! Super Star!";
+                    feedbackTitle.className = "font-bold text-sm text-emerald-800";
+                    feedbackIconBg.className = "p-2 rounded-xl bg-emerald-500 text-white";
+                } else {
+                    explanationBox.className = "border-2 border-rose-300 bg-rose-50/70 rounded-2xl p-4";
+                    feedbackTitle.textContent = "Oops! Check the answer below.";
+                    feedbackTitle.className = "font-bold text-sm text-rose-800";
+                    feedbackIconBg.className = "p-2 rounded-xl bg-rose-500 text-white";
+                }
+            } else {
+                explanationBox.classList.add('hidden');
+            }
+
+            document.getElementById('card-badge').textContent = `${q.subject.toUpperCase()} - ${q.topic}`;
+            document.getElementById('card-q-text').textContent = q.question;
+            document.getElementById('card-answer-text').textContent = `${labels[q.answer]}) ${q.options[q.answer]}`;
+            document.getElementById('card-exp-text').textContent = q.explanation;
+            document.getElementById('card-answer-box').classList.add('hidden');
+            document.getElementById('flip-hint').classList.remove('hidden');
+
+            lucide.createIcons();
+            highlightActiveNav();
+        }
+
+        function flipCard() {
+            const box = document.getElementById('card-answer-box');
+            const hint = document.getElementById('flip-hint');
+            box.classList.toggle('hidden');
+            hint.classList.toggle('hidden');
+        }
+
+        function selectOption(qId, optIdx) {
+            userAnswers[qId] = optIdx;
+            updateScore();
+            loadQuestion(currentIndex);
+            renderNavigatorGrid();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) loadQuestion(currentIndex - 1);
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentQuestions.length - 1) loadQuestion(currentIndex + 1);
+        }
+
+        function updateScore() {
+            let score = 0;
+            Object.keys(userAnswers).forEach(id => {
+                const q = questionsDB.find(item => item.id == id);
+                if (q && userAnswers[id] === q.answer) score++;
+            });
+            scoreCounter.textContent = `Score: ${score} / ${questionsDB.length}`;
+        }
+
+        function renderNavigatorGrid() {
+            navGrid.innerHTML = '';
+            currentQuestions.forEach((q, i) => {
+                const btn = document.createElement('button');
+                const isAns = userAnswers[q.id] !== undefined;
+                const isCorr = isAns && userAnswers[q.id] === q.answer;
+
+                btn.className = `h-8 text-xs font-bold rounded-xl transition border flex items-center justify-center ${i === currentIndex ? 'ring-2 ring-indigo-500 ring-offset-2' : ''
+                    } ${!isAns
+                        ? 'bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200'
+                        : isCorr
+                            ? 'bg-emerald-500 border-emerald-600 text-white'
+                            : 'bg-rose-500 border-rose-600 text-white'
+                    }`;
+                btn.textContent = i + 1;
+                btn.onclick = () => loadQuestion(i);
+                navGrid.appendChild(btn);
+            });
+        }
+
+        function highlightActiveNav() {
+            const children = navGrid.children;
+            for (let i = 0; i < children.length; i++) {
+                if (i === currentIndex) {
+                    children[i].classList.add('ring-2', 'ring-indigo-500', 'ring-offset-2');
+                } else {
+                    children[i].classList.remove('ring-2', 'ring-indigo-500', 'ring-offset-2');
+                }
+            }
+        }
+
+        function populatePrintView() {
+            const pGrid = document.getElementById('print-questions-grid');
+            const pKey = document.getElementById('print-answer-key');
+
+            pGrid.innerHTML = '';
+            pKey.innerHTML = '';
+
+            questionsDB.forEach((q, idx) => {
+                const qElem = document.createElement('div');
+                qElem.className = "border-b border-slate-300 pb-3 font-sans";
+                qElem.innerHTML = `
+          <div class="font-bold text-slate-900 mb-1">Q${idx + 1}. [${q.subject.toUpperCase()} - ${q.topic}] ${q.question}</div>
+          <div class="grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-slate-800 ml-4">
+            <div>(A) ${q.options[0]}</div>
+            <div>(B) ${q.options[1]}</div>
+            <div>(C) ${q.options[2]}</div>
+            <div>(D) ${q.options[3]}</div>
+          </div>
+        `;
+                pGrid.appendChild(qElem);
+
+                const keyElem = document.createElement('div');
+                keyElem.className = "p-2 bg-slate-50 border rounded";
+                keyElem.innerHTML = `
+          <strong>Q${idx + 1}:</strong> (${['A', 'B', 'C', 'D'][q.answer]}) - <em>${q.explanation}</em>
+        `;
+                pKey.appendChild(keyElem);
+            });
+        }
+    </script>
+</body>
+
+</html>

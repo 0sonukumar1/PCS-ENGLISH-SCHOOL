@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PCS English School | Nurturing Excellence & Character</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-900 text-white text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <p class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
+                <span><strong>Admissions Open (2027–28):</strong> Nursery to Grade XII — Limited seats available.</span>
+            </p>
+            <div class="flex items-center gap-4 text-slate-200">
+                <a href="tel:+910000000000" class="hover:text-white transition">Call: +91 (000) 000-0000</a>
+                <span class="hidden sm:inline">|</span>
+                <button onclick="openPortalModal()" class="hover:text-amber-300 font-semibold transition">Student /
+                    Parent Portal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div
+                    class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md shadow-brand-600/20 group-hover:bg-brand-700 transition">
+                    PCS
+                </div>
+                <div>
+                    <span class="block font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 leading-none">PCS
+                        English School</span>
+                    <span class="block text-xs font-medium text-slate-500 mt-1">Excellence • Integrity •
+                        Innovation</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="#about" class="hover:text-brand-600 transition">About</a>
+                <a href="#academics" class="hover:text-brand-600 transition">Academics</a>
+                <a href="#campus" class="hover:text-brand-600 transition">Facilities</a>
+                <a href="#notices" class="hover:text-brand-600 transition">Notices</a>
+                <a href="#contact" class="hover:text-brand-600 transition">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button onclick="openApplyModal()"
+                    class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm shadow-brand-600/25 transition active:scale-95">
+                    Apply Now
+                </button>
+                <button id="mobileMenuBtn" aria-label="Toggle Menu"
+                    class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2">
+            <a href="#about" class="block py-2 px-3 rounded-lg font-medium text-slate-700 hover:bg-slate-50">About
+                Us</a>
+            <a href="#academics"
+                class="block py-2 px-3 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Academics</a>
+            <a href="#campus" class="block py-2 px-3 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Campus &
+                Facilities</a>
+            <a href="#notices" class="block py-2 px-3 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Notice
+                Board</a>
+            <a href="#contact"
+                class="block py-2 px-3 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white">
+        <div
+            class="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]">
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-amber-300">
+                    <span>English Medium Co-Educational Institution</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+                    Empowering Young Minds for a <span class="text-amber-400">Brighter Tomorrow.</span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                    At PCS English School, we combine strong academic foundations, fluent English communication, modern
+                    STEM labs, and value-based mentorship so every student thrives.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <button onclick="openApplyModal()"
+                        class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition">
+                        Start Online Admission
+                    </button>
+                    <a href="#academics"
+                        class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-7 py-3.5 rounded-xl transition">
+                        Explore Curriculum
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/15 max-w-lg">
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white">25:1</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Student-Teacher Ratio</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-amber-400">100%</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Smart Classrooms</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white">20+</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Clubs & Sports</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Highlight Card -->
+            <div class="lg:col-span-5">
+                <div
+                    class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Quick Inquiry</span>
+                        <span
+                            class="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-semibold">Session
+                            2027–28</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-white">Request a Callback from Admissions</h2>
+                    <form id="heroLeadForm" class="space-y-4">
+                        <input type="text" required placeholder="Parent / Guardian Name"
+                            class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                        <input type="tel" required placeholder="Mobile Number"
+                            class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                        <select required
+                            class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/20 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <option value="">Select Grade Applying For</option>
+                            <option>Pre-Primary (Nursery – UKG)</option>
+                            <option>Primary (Grades I – V)</option>
+                            <option>Middle School (Grades VI – VIII)</option>
+                            <option>Secondary & Senior Secondary (Grades IX – XII)</option>
+                        </select>
+                        <button type="submit"
+                            class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3.5 rounded-xl transition shadow-md">
+                            Get Prospectus & Callback
+                        </button>
+                    </form>
+                    <p id="heroLeadMsg" class="hidden text-xs text-emerald-300 font-medium text-center">
+                        Thank you! Our admissions counselor will contact you shortly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Core Pillars -->
+    <section id="about" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-5">
+                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">About PCS English School</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    Holistic Education Built on Curiosity, Discipline & Fluency
+                </h2>
+                <p class="text-slate-600 leading-relaxed">
+                    PCS English School provides a safe, inclusive, and intellectually stimulating environment where
+                    children grow into confident communicators and responsible citizens. Our teaching moves beyond rote
+                    memorization to emphasize conceptual clarity, spoken English fluency, and digital readiness.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                        <h3 class="font-bold text-slate-900">English Immersion</h3>
+                        <p class="text-sm text-slate-600 mt-1">Debates, public speaking, reading clubs, and language
+                            labs from early grades.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                        <h3 class="font-bold text-slate-900">Safe & Caring Campus</h3>
+                        <p class="text-sm text-slate-600 mt-1">CCTV-monitored premises, GPS-enabled transport, and
+                            attentive pastoral care.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative">
+                <div class="text-brand-600 text-5xl font-serif leading-none mb-4">“</div>
+                <p class="text-slate-700 text-lg leading-relaxed italic">
+                    Education is not merely preparing students for examinations, but preparing them for life. At PCS
+                    English School, every child is mentored to discover their unique strengths with confidence and
+                    integrity.
+                </p>
+                <div class="mt-6 pt-6 border-t border-slate-100 flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center">
+                        PR
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-900">Office of the Principal</p>
+                        <p class="text-xs text-slate-500">PCS English School</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Academic Stages Section -->
+    <section id="academics" class="py-20 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Academic Framework</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Structured Learning Across Every Stage
+                </h2>
+                <p class="text-slate-600">Select a wing below to explore curriculum focus areas, subjects, and
+                    co-curricular integration.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="stageTabs">
+                <button data-stage="preprimary"
+                    class="stage-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-600 text-white shadow-sm transition">
+                    Pre-Primary (Nursery–UKG)
+                </button>
+                <button data-stage="primary"
+                    class="stage-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    Primary (Grades I–V)
+                </button>
+                <button data-stage="middle"
+                    class="stage-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    Middle (Grades VI–VIII)
+                </button>
+                <button data-stage="senior"
+                    class="stage-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    Senior (Grades IX–XII)
+                </button>
+            </div>
+
+            <div id="stageContent"
+                class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Facilities -->
+    <section id="campus" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Infrastructure</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Modern Campus & Facilities</h2>
+            </div>
+            <p class="text-slate-600 max-w-md text-sm sm:text-base">
+                Designed to spark hands-on discovery, athletic discipline, and creative expression.
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-white p-7 rounded-2xl border border-slate-200/90 hover:shadow-lg transition">
+                <div
+                    class="w-12 h-12 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center font-bold text-lg mb-5">
+                    01</div>
+                <h3 class="text-lg font-bold text-slate-900">Interactive Smart Classrooms</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Ergonomic, well-ventilated rooms equipped with
+                    digital boards and multimedia learning modules.</p>
+            </div>
+            <div class="bg-white p-7 rounded-2xl border border-slate-200/90 hover:shadow-lg transition">
+                <div
+                    class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg mb-5">
+                    02</div>
+                <h3 class="text-lg font-bold text-slate-900">Science, Robotics & IT Labs</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Dedicated Physics, Chemistry, Biology, Computer,
+                    and Coding labs for practical experimentation.</p>
+            </div>
+            <div class="bg-white p-7 rounded-2xl border border-slate-200/90 hover:shadow-lg transition">
+                <div
+                    class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg mb-5">
+                    03</div>
+                <h3 class="text-lg font-bold text-slate-900">Digital & Print Library</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Thousands of curated fiction, reference books,
+                    periodicals, and quiet reading zones.</p>
+            </div>
+            <div class="bg-white p-7 rounded-2xl border border-slate-200/90 hover:shadow-lg transition">
+                <div
+                    class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-lg mb-5">
+                    04</div>
+                <h3 class="text-lg font-bold text-slate-900">Sports & Athletics Complex</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Playgrounds and indoor courts supporting cricket,
+                    football, badminton, athletics, and yoga.</p>
+            </div>
+            <div class="bg-white p-7 rounded-2xl border border-slate-200/90 hover:shadow-lg transition">
+                <div
+                    class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-lg mb-5">
+                    05</div>
+                <h3 class="text-lg font-bold text-slate-900">Performing & Visual Arts</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Dedicated studios for music, classical &
+                    contemporary dance, drama, and fine arts.</p>
+            </div>
+            <div class="bg-white p-7 rounded-2xl border border-slate-200/90 hover:shadow-lg transition">
+                <div
+                    class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold text-lg mb-5">
+                    06</div>
+                <h3 class="text-lg font-bold text-slate-900">GPS-Tracked School Fleet</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Safe, punctual bus routes with trained attendants
+                    and live route tracking for parents.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notice Board & Events -->
+    <section id="notices" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-amber-400 font-bold text-sm uppercase tracking-wider">Campus Updates</span>
+                    <h2 class="text-3xl font-extrabold mt-1">Notice Board & Upcoming Events</h2>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="filterNotices('all', this)"
+                        class="notice-filter px-4 py-2 rounded-lg text-xs font-bold bg-brand-600 text-white">All</button>
+                    <button onclick="filterNotices('Admission', this)"
+                        class="notice-filter px-4 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20">Admissions</button>
+                    <button onclick="filterNotices('Event', this)"
+                        class="notice-filter px-4 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20">Events</button>
+                </div>
+            </div>
+
+            <div id="noticeList" class="grid md:grid-cols-3 gap-6">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-white border-t border-slate-200 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200">
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-lg">
+                            PCS</div>
+                        <span class="font-extrabold text-xl text-slate-900">PCS English School</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Committed to academic excellence, moral values, and holistic student development in a supportive
+                        English-medium environment.
+                    </p>
+                    <div class="text-sm text-slate-600 space-y-1 pt-2">
+                        <p><strong>Campus Address:</strong> Main School Road, Knowledge Park</p>
+                        <p><strong>Office Hours:</strong> Mon – Sat, 8:00 AM – 3:30 PM</p>
+                        <p><strong>Email:</strong> admissions@pcsenglishschool.edu</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 space-y-3">
+                    <h3 class="font-bold text-slate-900">Quick Links</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="#about" class="hover:text-brand-600">About School</a></li>
+                        <li><a href="#academics" class="hover:text-brand-600">Academic Wings</a></li>
+                        <li><a href="#campus" class="hover:text-brand-600">Campus Facilities</a></li>
+                        <li><a href="#notices" class="hover:text-brand-600">Circulars & Events</a></li>
+                        <li><button onclick="openApplyModal()" class="hover:text-brand-600">Online Admission
+                                Form</button></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <h3 class="font-bold text-slate-900 mb-3">Send Us a Message</h3>
+                    <form id="contactForm" class="space-y-3">
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <input type="text" required placeholder="Your Name"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                            <input type="email" required placeholder="Email Address"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                        </div>
+                        <textarea rows="3" required placeholder="How can we help you?"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600"></textarea>
+                        <button type="submit"
+                            class="bg-slate-900 hover:bg-brand-600 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition">
+                            Send Message
+                        </button>
+                        <p id="contactStatus" class="hidden text-xs font-semibold text-emerald-600">Message sent! We
+                            will respond within 1 working day.</p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 PCS English School. All rights reserved.</p>
+                <p>Designed for modern education & parent connectivity.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admission Application Modal -->
+    <div id="applyModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeApplyModal()" aria-label="Close modal"
+                class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">
+                ✕
+            </button>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Session 2027–28</span>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Student Admission Form</h3>
+            <p class="text-sm text-slate-600 mt-1">Fill in the student details to generate your registration reference.
+            </p>
+
+            <form id="modalAdmissionForm" class="space-y-4 mt-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Student Full Name</label>
+                    <input type="text" required placeholder="e.g., Aarav Kumar"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Grade Applying For</label>
+                        <select required
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
+                            <option value="">Choose Grade</option>
+                            <option>Nursery / LKG / UKG</option>
+                            <option>Grade I – V</option>
+                            <option>Grade VI – VIII</option>
+                            <option>Grade IX – X</option>
+                            <option>Grade XI – XII</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Date of Birth</label>
+                        <input type="date" required
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Parent Name</label>
+                        <input type="text" required placeholder="Guardian Name"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Contact Phone</label>
+                        <input type="tel" required placeholder="+91 98765 43210"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                    </div>
+                </div>
+                <button type="submit"
+                    class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl shadow-md transition">
+                    Submit Application
+                </button>
+            </form>
+
+            <div id="admissionSuccess"
+                class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+                <p class="font-bold">Application Registered!</p>
+                <p class="mt-1">Reference ID: <span id="refCode" class="font-mono font-bold"></span>. Our admissions
+                    office will reach out with interaction dates.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student / Parent Portal Modal -->
+    <div id="portalModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closePortalModal()" aria-label="Close portal modal"
+                class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">
+                ✕
+            </button>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Digital Campus</span>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Student & Parent Portal</h3>
+            <p class="text-sm text-slate-600 mt-1">Sign in to check attendance, assignments, circulars, and fee status.
+            </p>
+
+            <form id="portalForm" class="space-y-4 mt-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Admission / Roll ID</label>
+                    <input type="text" required placeholder="e.g., PCS2026-042"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <input type="password" required placeholder="••••••••"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                </div>
+                <button type="submit"
+                    class="w-full bg-slate-900 hover:bg-brand-600 text-white font-bold py-3 rounded-xl transition">
+                    Sign In
+                </button>
+            </form>
+            <p id="portalMsg"
+                class="hidden mt-4 text-xs text-amber-800 bg-amber-50 border border-amber-200 p-3 rounded-xl">
+                Demo mode: Connect this form to your school ERP or authentication API to enable live student records.
+            </p>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Academic Stage Data & Switcher
+        const stages = {
+            preprimary: {
+                badge: 'Early Years Foundation',
+                title: 'Play-Based Discovery & Phonics Mastery',
+                description: 'Our Pre-Primary wing nurtures curiosity, motor skills, social confidence, and early English phonetics in a joyful, stress-free setting.',
+                highlights: ['Phonics & Storytelling', 'Montessori Activity Zones', 'Music, Art & Movement', 'Dedicated Caregivers'],
+                schedule: '8:30 AM – 12:30 PM'
+            },
+            primary: {
+                badge: 'Foundational Years',
+                title: 'Strong Core Literacy, Numeracy & Curiosity',
+                description: 'Students build solid foundations in English grammar, Mathematics, Environmental Science, and foundational coding through interactive projects.',
+                highlights: ['English Reading & Elocution', 'Hands-on Math Labs', 'Computer Basics & Logic', 'Visual Arts & Physical Ed'],
+                schedule: '8:00 AM – 2:00 PM'
+            },
+            middle: {
+                badge: 'Exploratory Years',
+                title: 'Analytical Thinking, STEM & Communication',
+                description: 'Transitioning into specialized sciences, social studies, third-language options, robotics clubs, and structured public speaking.',
+                highlights: ['Physics, Chemistry & Biology Labs', 'Robotics & Coding Club', 'Debate & Model UN', 'Inter-House Sports'],
+                schedule: '8:00 AM – 2:30 PM'
+            },
+            senior: {
+                badge: 'Board & Career Readiness',
+                title: 'Academic Excellence & Competitive Guidance',
+                description: 'Focused board exam preparation alongside career counseling, leadership roles, and stream specialization in Science, Commerce, and Humanities.',
+                highlights: ['Science, Commerce & Humanities', 'Career & University Counseling', 'Olympiad & Exam Mentorship', 'Student Council Leadership'],
+                schedule: '8:00 AM – 2:30 PM'
+            }
+        };
+
+        const stageContent = document.getElementById('stageContent');
+        const stageBtns = document.querySelectorAll('.stage-btn');
+
+        function renderStage(key) {
+            const data = stages[key];
+            stageContent.innerHTML = `
+        <div class="md:col-span-7 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold">${data.badge}</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${data.title}</h3>
+          <p class="text-slate-600 leading-relaxed">${data.description}</p>
+          <div class="pt-2 flex items-center gap-4 text-sm">
+            <span class="font-semibold text-slate-800">School Timings:</span>
+            <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 font-medium text-slate-700">${data.schedule}</span>
+          </div>
+        </div>
+        <div class="md:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <h4 class="font-bold text-slate-900 text-sm uppercase tracking-wider">Key Highlights</h4>
+          <ul class="space-y-2.5">
+            ${data.highlights.map(item => `
+              <li class="flex items-center gap-2.5 text-sm text-slate-700 font-medium">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
+                ${item}
+              </li>
+            `).join('')}
+          </ul>
+          <button onclick="openApplyModal()" class="w-full mt-4 bg-slate-900 hover:bg-brand-600 text-white text-sm font-semibold py-2.5 rounded-xl transition">
+            Enquire for This Wing
+          </button>
+        </div>
+      `;
+        }
+
+        stageBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                stageBtns.forEach(b => {
+                    b.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                btn.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+                btn.classList.remove('bg-slate-100', 'text-slate-700');
+                renderStage(btn.dataset.stage);
+            });
+        });
+
+        renderStage('preprimary');
+
+        // Notice Board Data & Filter
+        const notices = [
+            { category: 'Admission', date: 'Session 2027–28', title: 'Admissions Open for Nursery to Grade IX & XI', desc: 'Registration forms are available online and at the school administrative office.' },
+            { category: 'Event', date: 'Annual Calendar', title: 'Inter-House English Debate & Elocution Fest', desc: 'Students from Grades V to XII will compete in parliamentary debate and storytelling.' },
+            { category: 'Event', date: 'STEM Showcase', title: 'Annual Science & Robotics Exhibition', desc: 'Parents are invited to explore student-built working models and coding prototypes.' }
+        ];
+
+        const noticeList = document.getElementById('noticeList');
+        function filterNotices(cat, activeBtn) {
+            if (activeBtn) {
+                document.querySelectorAll('.notice-filter').forEach(b => {
+                    b.classList.remove('bg-brand-600', 'text-white');
+                    b.classList.add('bg-white/10', 'text-slate-200');
+                });
+                activeBtn.classList.add('bg-brand-600', 'text-white');
+                activeBtn.classList.remove('bg-white/10', 'text-slate-200');
+            }
+
+            const filtered = cat === 'all' ? notices : notices.filter(n => n.category === cat);
+            noticeList.innerHTML = filtered.map(n => `
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 font-bold">${n.category}</span>
+              <span class="text-slate-400">${n.date}</span>
+            </div>
+            <h3 class="font-bold text-lg text-white">${n.title}</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">${n.desc}</p>
+          </div>
+          <button onclick="openApplyModal()" class="mt-5 text-xs font-bold text-amber-400 hover:text-amber-300 text-left">
+            Learn More →
+          </button>
+        </div>
+      `).join('');
+        }
+        filterNotices('all');
+
+        // Modal Controls
+        const applyModal = document.getElementById('applyModal');
+        function openApplyModal() {
+            applyModal.classList.remove('hidden');
+            applyModal.classList.add('flex');
+        }
+        function closeApplyModal() {
+            applyModal.classList.add('hidden');
+            applyModal.classList.remove('flex');
+        }
+        applyModal.addEventListener('click', (e) => {
+            if (e.target === applyModal) closeApplyModal();
+        });
+
+        const portalModal = document.getElementById('portalModal');
+        function openPortalModal() {
+            portalModal.classList.remove('hidden');
+            portalModal.classList.add('flex');
+        }
+        function closePortalModal() {
+            portalModal.classList.add('hidden');
+            portalModal.classList.remove('flex');
+        }
+        portalModal.addEventListener('click', (e) => {
+            if (e.target === portalModal) closePortalModal();
+        });
+
+        // Form Submissions
+        document.getElementById('heroLeadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            document.getElementById('heroLeadMsg').classList.remove('hidden');
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            document.getElementById('contactStatus').classList.remove('hidden');
+        });
+
+        document.getElementById('modalAdmissionForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const randomRef = 'PCS-' + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('refCode').textContent = randomRef;
+            document.getElementById('admissionSuccess').classList.remove('hidden');
+            e.target.reset();
+        });
+
+        document.getElementById('portalForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('portalMsg').classList.remove('hidden');
+        });
+    </script>
+</body>
+
+</html>

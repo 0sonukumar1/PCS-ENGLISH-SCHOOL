@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Little Wonder Book: LKG & UKG Interactive Workbook</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Playful Kid-Friendly Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --font-display: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: radial-gradient(circle at top left, #fef3c7 0%, #e0f2fe 45%, #fce7f3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-display {
+            font-family: var(--font-display);
+        }
+
+        /* Book Spine & 3D Paper Feel */
+        .book-wrapper {
+            box-shadow:
+                0 25px 50px -12px rgba(30, 41, 59, 0.22),
+                0 0 0 6px #ffffff,
+                0 0 0 10px #fbbf24;
+        }
+
+        .book-spine-dots {
+            background-image: radial-gradient(#cbd5e1 3px, transparent 3px);
+            background-size: 100% 36px;
+        }
+
+        /* Page Flip & Entrance Animations */
+        @keyframes pageFlipIn {
+            0% {
+                opacity: 0;
+                transform: perspective(1200px) rotateY(-12deg) scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: perspective(1200px) rotateY(0deg) scale(1);
+            }
+        }
+
+        @keyframes pageFlipPrev {
+            0% {
+                opacity: 0;
+                transform: perspective(1200px) rotateY(12deg) scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: perspective(1200px) rotateY(0deg) scale(1);
+            }
+        }
+
+        .animate-page-next {
+            animation: pageFlipIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-page-prev {
+            animation: pageFlipPrev 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Playful Tactile 3D Buttons */
+        .btn-3d {
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+        }
+
+        .btn-3d:active {
+            transform: translateY(3px) scale(0.98);
+        }
+
+        @keyframes floatSlow {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(3deg);
+            }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        @keyframes popBounce {
+            0% {
+                transform: scale(0.85);
+            }
+
+            60% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .animate-pop {
+            animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes shakeWrong {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-6px);
+            }
+
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        .animate-shake {
+            animation: shakeWrong 0.32s ease-in-out;
+        }
+
+        /* Ruled Notebook Lines */
+        .notebook-bg {
+            background-color: #fffdf9;
+            background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+            background-size: 100% 32px;
+        }
+
+        /* Custom Scrollbar for horizontal TOC */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Print Styles for Certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #certificate-printable,
+            #certificate-printable * {
+                visibility: visible;
+            }
+
+            #certificate-printable {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="p-2 sm:p-4 md:p-6 flex flex-col items-center justify-center">
+
+    <!-- Confetti Canvas Overlay -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Toast Feedback Banner (Replaces alert()) -->
+    <div id="toast-banner"
+        class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+        <div id="toast-content"
+            class="bg-amber-400 text-slate-900 font-display font-bold text-base sm:text-lg px-6 py-3 rounded-full shadow-xl border-4 border-white flex items-center gap-2">
+            <span id="toast-icon">🌟</span>
+            <span id="toast-text">Great Job!</span>
+        </div>
+    </div>
+
+    <!-- Main Digital Workbook Container -->
+    <div class="w-full max-w-6xl book-wrapper bg-white rounded-3xl overflow-hidden flex flex-col relative">
+
+        <!-- Top Workbook Header Bar -->
+        <header
+            class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 shadow-md z-20">
+            <!-- Brand / Home Button -->
+            <button onclick="goToPage(0)"
+                class="btn-3d flex items-center gap-2 bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-2xl text-left">
+                <span class="text-2xl sm:text-3xl">📘</span>
+                <div>
+                    <div class="font-display font-bold text-sm sm:text-lg leading-tight">My Little Wonder Book</div>
+                    <div class="text-[11px] sm:text-xs text-yellow-200 font-bold tracking-wide">Interactive LKG &amp;
+                        UKG Workbook</div>
+                </div>
+            </button>
+
+            <!-- Level Switcher (LKG vs UKG) -->
+            <div class="flex items-center bg-black/20 p-1 rounded-2xl border border-white/25" role="group"
+                aria-label="Select Class Level">
+                <button id="btn-level-lkg" onclick="setLevel('LKG')"
+                    class="px-3 sm:px-4 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-yellow-300 text-slate-900 shadow">
+                    🧸 LKG (3–4 Yrs)
+                </button>
+                <button id="btn-level-ukg" onclick="setLevel('UKG')"
+                    class="px-3 sm:px-4 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all text-white hover:bg-white/10">
+                    🚀 UKG (4–6 Yrs)
+                </button>
+            </div>
+
+            <!-- Right Controls: Star Counter, Voice Toggle, Contents Toggle -->
+            <div class="flex items-center gap-2">
+                <!-- Stars Earned Pill -->
+                <button onclick="goToPage(6)" title="View Star Chart & Certificate"
+                    class="btn-3d bg-amber-300 text-slate-900 px-3 py-1.5 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-1.5 shadow border-2 border-white">
+                    <span class="text-lg">⭐</span>
+                    <span id="star-count-display">0</span>
+                </button>
+
+                <!-- Sound / Speech Synthesis Mute Toggle -->
+                <button id="btn-sound-toggle" onclick="toggleSound()" title="Toggle Read-Aloud Voice"
+                    class="btn-3d bg-emerald-400 hover:bg-emerald-300 text-slate-900 p-2 rounded-2xl font-bold shadow border-2 border-white flex items-center gap-1 text-xs sm:text-sm">
+                    <span id="sound-icon" class="text-base sm:text-lg">🔊</span>
+                    <span class="hidden md:inline font-display">Voice On</span>
+                </button>
+
+                <!-- Table of Contents Drawer Toggle -->
+                <button onclick="toggleTocModal()"
+                    class="btn-3d bg-sky-300 hover:bg-sky-200 text-slate-900 px-3 py-1.5 rounded-2xl font-display font-bold text-xs sm:text-sm shadow border-2 border-white flex items-center gap-1">
+                    <span>📑</span>
+                    <span class="hidden sm:inline">Pages</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Quick Chapter Ribbon Tabs -->
+        <nav
+            class="bg-amber-50 border-b-2 border-amber-200 px-2 sm:px-4 py-2 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="goToPage(0)" data-nav="0"
+                class="nav-pill shrink-0 px-3 py-1.5 rounded-xl font-display font-semibold text-xs sm:text-sm bg-white border-2 border-amber-300 text-slate-700 hover:bg-amber-100 transition">
+                🏠 Cover
+            </button>
+            <button onclick="goToPage(1)" data-nav="1"
+                class="nav-pill shrink-0 px-3 py-1.5 rounded-xl font-display font-semibold text-xs sm:text-sm bg-white border-2 border-rose-200 text-slate-700 hover:bg-rose-50 transition">
+                🔤 English &amp; Phonics
+            </button>
+            <button onclick="goToPage(2)" data-nav="2"
+                class="nav-pill shrink-0 px-3 py-1.5 rounded-xl font-display font-semibold text-xs sm:text-sm bg-white border-2 border-sky-200 text-slate-700 hover:bg-sky-50 transition">
+                🔢 Numbers &amp; Math
+            </button>
+            <button onclick="goToPage(3)" data-nav="3"
+                class="nav-pill shrink-0 px-3 py-1.5 rounded-xl font-display font-semibold text-xs sm:text-sm bg-white border-2 border-purple-200 text-slate-700 hover:bg-purple-50 transition">
+                🎨 Colors &amp; Shapes
+            </button>
+            <button onclick="goToPage(4)" data-nav="4"
+                class="nav-pill shrink-0 px-3 py-1.5 rounded-xl font-display font-semibold text-xs sm:text-sm bg-white border-2 border-emerald-200 text-slate-700 hover:bg-emerald-50 transition">
+                🦁 General Knowledge
+            </button>
+            <button onclick="goToPage(5)" data-nav="5"
+                class="nav-pill shrink-0 px-3 py-1.5 rounded-xl font-display font-semibold text-xs sm:text-sm bg-white border-2 border-orange-200 text-slate-700 hover:bg-orange-50 transition">
+                ✏️ Magic Slate
+            </button>
+            <button onclick="goToPage(6)" data-nav="6"
+                class="nav-pill shrink-0 px-3 py-1.5 rounded-xl font-display font-semibold text-xs sm:text-sm bg-white border-2 border-yellow-300 text-slate-700 hover:bg-yellow-50 transition">
+                🏆 Star Chart
+            </button>
+        </nav>
+
+        <!-- Book Body with Left Spiral Binding Decoration -->
+        <div class="flex flex-1 min-h-[560px] sm:min-h-[620px] relative notebook-bg">
+            <!-- Decorative Spiral Binding Strip on Left -->
+            <div
+                class="hidden sm:block w-8 bg-gradient-to-r from-slate-200 via-slate-100 to-transparent border-r border-slate-300 book-spine-dots shrink-0">
+            </div>
+
+            <!-- Active Page Viewport -->
+            <main id="book-viewport" class="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto">
+                <!-- Dynamic Page Content Injected Here -->
+            </main>
+        </div>
+
+        <!-- Bottom Book Navigation Footer -->
+        <footer
+            class="bg-slate-100 border-t-2 border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <button id="btn-prev-page" onclick="prevPage()"
+                class="btn-3d flex items-center gap-2 bg-white hover:bg-indigo-50 text-indigo-700 border-2 border-indigo-300 px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base shadow-sm disabled:opacity-40 disabled:pointer-events-none">
+                <span>⬅️</span>
+                <span>Previous</span>
+            </button>
+
+            <!-- Page Progress Dots & Label -->
+            <div class="flex flex-col items-center">
+                <div id="page-dots" class="flex items-center gap-1.5 mb-1"></div>
+                <span id="page-indicator" class="text-xs sm:text-sm font-bold text-slate-600">Page 1 of 7</span>
+            </div>
+
+            <button id="btn-next-page" onclick="nextPage()"
+                class="btn-3d flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 px-4 sm:px-5 py-2 rounded-2xl font-display font-bold text-sm sm:text-base shadow-md disabled:opacity-40 disabled:pointer-events-none">
+                <span>Next</span>
+                <span>➡️</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Table of Contents Modal -->
+    <div id="toc-modal"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4"
+        onclick="if(event.target===this) toggleTocModal()">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 border-4 border-amber-300 shadow-2xl animate-pop">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-indigo-700 flex items-center gap-2">
+                    <span>📑</span> Book Contents (<span id="toc-level-badge" class="text-pink-600">LKG</span>)
+                </h2>
+                <button onclick="toggleTocModal()"
+                    class="bg-slate-100 hover:bg-rose-100 text-slate-700 w-9 h-9 rounded-full font-bold text-lg">✕</button>
+            </div>
+            <div id="toc-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+    </div>
+
+    <script>
+        /*************************************************************************
+         * 1. APPLICATION STATE & CURRICULUM DATA (LKG & UKG)
+         *************************************************************************/
+        const state = {
+            level: 'LKG', // 'LKG' or 'UKG'
+            currentPage: 0,
+            soundEnabled: true,
+            stars: 0,
+            childName: 'Little Star',
+            completedActivities: {},
+            // Sub-tab states per page
+            englishTab: 'learn', // 'learn' | 'game'
+            mathTab: 'learn',    // 'learn' | 'game'
+            colorTab: 'colors',  // 'colors' | 'shapes' | 'mixer'
+            evsCategory: 'fruits', // 'fruits' | 'animals' | 'body' | 'habits' | 'quiz'
+            // Interactive Game states
+            lkgLetterTarget: null,
+            ukgSelectedWordIdx: 0,
+            ukgRhymeTarget: null,
+            lkgCountTarget: null,
+            ukgMathProblem: null,
+            selectedColorName: 'Red',
+            mixColor1: 'Red',
+            mixColor2: 'Yellow',
+            shapeQuizTarget: null,
+            evsQuizQuestion: null,
+            // Drawing Slate states
+            slateTemplate: 'A',
+            slateColor: '#ef4444',
+            slateSize: 10,
+            slateStamp: null
+        };
+
+        const PAGES = [
+            { id: 0, title: 'Book Cover', icon: '📘', desc: 'Welcome & Level Select' },
+            { id: 1, title: 'English & Phonics', icon: '🔤', desc: 'Letters, Sounds & Words' },
+            { id: 2, title: 'Numbers & Math', icon: '🔢', desc: 'Counting, Grids & Sums' },
+            { id: 3, title: 'Colors & Shapes', icon: '🎨', desc: 'Palette, Mixing & 2D Shapes' },
+            { id: 4, title: 'General Knowledge', icon: '🦁', desc: 'Fruits, Animals, Body & Habits' },
+            { id: 5, title: 'Magic Drawing Slate', icon: '✏️', desc: 'Trace Letters, Numbers & Art' },
+            { id: 6, title: 'Star Chart & Award', icon: '🏆', desc: 'Rewards & Certificate' }
+        ];
+
+        // A-Z Phonics Data (Indian & Universal Early Learning Friendly)
+        const ALPHABET_DATA = [
+            { letter: 'A', word: 'Apple', emoji: '🍎', phonetic: 'A says ah, ah, Apple', color: 'bg-rose-100 border-rose-300' },
+            { letter: 'B', word: 'Ball', emoji: '⚽', phonetic: 'B says buh, buh, Ball', color: 'bg-sky-100 border-sky-300' },
+            { letter: 'C', word: 'Cat', emoji: '🐱', phonetic: 'C says kuh, kuh, Cat', color: 'bg-amber-100 border-amber-300' },
+            { letter: 'D', word: 'Dog', emoji: '🐶', phonetic: 'D says duh, duh, Dog', color: 'bg-orange-100 border-orange-300' },
+            { letter: 'E', word: 'Elephant', emoji: '🐘', phonetic: 'E says eh, eh, Elephant', color: 'bg-purple-100 border-purple-300' },
+            { letter: 'F', word: 'Fish', emoji: '🐠', phonetic: 'F says fff, fff, Fish', color: 'bg-cyan-100 border-cyan-300' },
+            { letter: 'G', word: 'Grapes', emoji: '🍇', phonetic: 'G says guh, guh, Grapes', color: 'bg-violet-100 border-violet-300' },
+            { letter: 'H', word: 'Hen', emoji: '🐔', phonetic: 'H says huh, huh, Hen', color: 'bg-yellow-100 border-yellow-300' },
+            { letter: 'I', word: 'Ice Cream', emoji: '🍦', phonetic: 'I says ih, ih, Ice Cream', color: 'bg-pink-100 border-pink-300' },
+            { letter: 'J', word: 'Jug', emoji: '🏺', phonetic: 'J says juh, juh, Jug', color: 'bg-amber-100 border-amber-300' },
+            { letter: 'K', word: 'Kite', emoji: '🪁', phonetic: 'K says kuh, kuh, Kite', color: 'bg-emerald-100 border-emerald-300' },
+            { letter: 'L', word: 'Lion', emoji: '🦁', phonetic: 'L says lll, lll, Lion', color: 'bg-orange-100 border-orange-300' },
+            { letter: 'M', word: 'Mango', emoji: '🥭', phonetic: 'M says mmm, mmm, Mango', color: 'bg-yellow-100 border-yellow-300' },
+            { letter: 'N', word: 'Nest', emoji: '🪺', phonetic: 'N says nnn, nnn, Nest', color: 'bg-lime-100 border-lime-300' },
+            { letter: 'O', word: 'Orange', emoji: '🍊', phonetic: 'O says aw, aw, Orange', color: 'bg-orange-100 border-orange-300' },
+            { letter: 'P', word: 'Peacock', emoji: '🦚', phonetic: 'P says puh, puh, Peacock', color: 'bg-teal-100 border-teal-300' },
+            { letter: 'Q', word: 'Queen', emoji: '👑', phonetic: 'Q says kwuh, kwuh, Queen', color: 'bg-amber-100 border-amber-300' },
+            { letter: 'R', word: 'Rabbit', emoji: '🐰', phonetic: 'R says rrr, rrr, Rabbit', color: 'bg-rose-100 border-rose-300' },
+            { letter: 'S', word: 'Sun', emoji: '☀️', phonetic: 'S says sss, sss, Sun', color: 'bg-yellow-100 border-yellow-300' },
+            { letter: 'T', word: 'Tiger', emoji: '🐯', phonetic: 'T says tuh, tuh, Tiger', color: 'bg-orange-100 border-orange-300' },
+            { letter: 'U', word: 'Umbrella', emoji: '☂️', phonetic: 'U says uh, uh, Umbrella', color: 'bg-indigo-100 border-indigo-300' },
+            { letter: 'V', word: 'Van', emoji: '🚐', phonetic: 'V says vvv, vvv, Van', color: 'bg-sky-100 border-sky-300' },
+            { letter: 'W', word: 'Watch', emoji: '⌚', phonetic: 'W says wuh, wuh, Watch', color: 'bg-slate-100 border-slate-300' },
+            { letter: 'X', word: 'Xylophone', emoji: '🎶', phonetic: 'X says ks, ks, Xylophone', color: 'bg-fuchsia-100 border-fuchsia-300' },
+            { letter: 'Y', word: 'Yak', emoji: '🐂', phonetic: 'Y says yuh, yuh, Yak', color: 'bg-amber-100 border-amber-300' },
+            { letter: 'Z', word: 'Zebra', emoji: '🦓', phonetic: 'Z says zzz, zzz, Zebra', color: 'bg-emerald-100 border-emerald-300' }
+        ];
+
+        // UKG CVC 3-Letter Words Data
+        const CVC_WORDS = [
+            { word: 'CAT', vowel: 'A', emoji: '🐱', sounds: ['Kuh', 'Ah', 'Tuh'], family: '-AT', rhymes: ['BAT', 'HAT', 'MAT'] },
+            { word: 'BAT', vowel: 'A', emoji: '🦇', sounds: ['Buh', 'Ah', 'Tuh'], family: '-AT', rhymes: ['CAT', 'RAT', 'HAT'] },
+            { word: 'HEN', vowel: 'E', emoji: '🐔', sounds: ['Huh', 'Eh', 'Nnn'], family: '-EN', rhymes: ['PEN', 'TEN', 'MEN'] },
+            { word: 'PEN', vowel: 'E', emoji: '🖊️', sounds: ['Puh', 'Eh', 'Nnn'], family: '-EN', rhymes: ['HEN', 'DEN', 'TEN'] },
+            { word: 'PIG', vowel: 'I', emoji: '🐷', sounds: ['Puh', 'Ih', 'Guh'], family: '-IG', rhymes: ['BIG', 'DIG', 'WIG'] },
+            { word: 'PIN', vowel: 'I', emoji: '📌', sounds: ['Puh', 'Ih', 'Nnn'], family: '-IN', rhymes: ['BIN', 'TIN', 'FIN'] },
+            { word: 'DOG', vowel: 'O', emoji: '🐶', sounds: ['Duh', 'Aw', 'Guh'], family: '-OG', rhymes: ['LOG', 'FOG', 'JOG'] },
+            { word: 'POT', vowel: 'O', emoji: '🍯', sounds: ['Puh', 'Aw', 'Tuh'], family: '-OT', rhymes: ['HOT', 'COT', 'DOT'] },
+            { word: 'SUN', vowel: 'U', emoji: '☀️', sounds: ['Sss', 'Uh', 'Nnn'], family: '-UN', rhymes: ['BUN', 'RUN', 'FUN'] },
+            { word: 'BUS', vowel: 'U', emoji: '🚌', sounds: ['Buh', 'Uh', 'Sss'], family: '-US', rhymes: ['CUP', 'PUP', 'SUN'] }
+        ];
+
+        // LKG Numbers 1-10 Data
+        const NUMBERS_1_TO_10 = [
+            { num: 1, word: 'One', emoji: '🍎', item: 'Red Apple' },
+            { num: 2, word: 'Two', emoji: '🦆', item: 'Yellow Ducks' },
+            { num: 3, word: 'Three', emoji: '🎈', item: 'Party Balloons' },
+            { num: 4, word: 'Four', emoji: '🚗', item: 'Toy Cars' },
+            { num: 5, word: 'Five', emoji: '⭐', item: 'Bright Stars' },
+            { num: 6, word: 'Six', emoji: '🍓', item: 'Sweet Strawberries' },
+            { num: 7, word: 'Seven', emoji: '🦋', item: 'Butterflies' },
+            { num: 8, word: 'Eight', emoji: '🍪', item: 'Yummy Cookies' },
+            { num: 9, word: 'Nine', emoji: '🌸', item: 'Pink Flowers' },
+            { num: 10, word: 'Ten', emoji: '🐝', item: 'Busy Bees' }
+        ];
+
+        // Colors Data
+        const COLORS_DATA = [
+            { name: 'Red', hex: '#ef4444', bg: 'bg-red-500', light: 'bg-red-50 border-red-300', examples: [{ emoji: '🍎', label: 'Apple' }, { emoji: '🚒', label: 'Fire Truck' }, { emoji: '🍓', label: 'Strawberry' }] },
+            { name: 'Blue', hex: '#3b82f6', bg: 'bg-blue-500', light: 'bg-blue-50 border-blue-300', examples: [{ emoji: '🐳', label: 'Whale' }, { emoji: '🫐', label: 'Blueberry' }, { emoji: '🧢', label: 'Blue Cap' }] },
+            { name: 'Yellow', hex: '#eab308', bg: 'bg-yellow-400', light: 'bg-yellow-50 border-yellow-300', examples: [{ emoji: '☀️', label: 'Sun' }, { emoji: '🍌', label: 'Banana' }, { emoji: '🌻', label: 'Sunflower' }] },
+            { name: 'Green', hex: '#22c55e', bg: 'bg-green-500', light: 'bg-green-50 border-green-300', examples: [{ emoji: '🐸', label: 'Frog' }, { emoji: '🌳', label: 'Tree' }, { emoji: '🐢', label: 'Turtle' }] },
+            { name: 'Orange', hex: '#f97316', bg: 'bg-orange-500', light: 'bg-orange-50 border-orange-300', examples: [{ emoji: '🍊', label: 'Orange' }, { emoji: '🥕', label: 'Carrot' }, { emoji: '🐯', label: 'Tiger' }] },
+            { name: 'Purple', hex: '#a855f7', bg: 'bg-purple-500', light: 'bg-purple-50 border-purple-300', examples: [{ emoji: '🍇', label: 'Grapes' }, { emoji: '🍆', label: 'Brinjal' }, { emoji: '☂️', label: 'Umbrella' }] },
+            { name: 'Pink', hex: '#ec4899', bg: 'bg-pink-500', light: 'bg-pink-50 border-pink-300', examples: [{ emoji: '🪷', label: 'Lotus' }, { emoji: '🦩', label: 'Flamingo' }, { emoji: '🧁', label: 'Cupcake' }] }
+        ];
+
+        // 2D Shapes Data
+        const SHAPES_DATA = [
+            {
+                name: 'Circle',
+                sides: '0 corners, round & smooth',
+                example: 'Sun, Wheel, Chapati',
+                color: '#ef4444',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><circle cx="50" cy="50" r="40" fill="#ef4444" stroke="#991b1b" stroke-width="4"/></svg>`
+            },
+            {
+                name: 'Square',
+                sides: '4 equal sides & 4 corners',
+                example: 'Window, Bread Slice, Ludo Dice',
+                color: '#3b82f6',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><rect x="15" y="15" width="70" height="70" rx="6" fill="#3b82f6" stroke="#1e40af" stroke-width="4"/></svg>`
+            },
+            {
+                name: 'Triangle',
+                sides: '3 sides & 3 corners',
+                example: 'Samosa, Pizza Slice, Mountain',
+                color: '#22c55e',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><polygon points="50,12 88,85 12,85" fill="#22c55e" stroke="#166534" stroke-width="4" stroke-linejoin="round"/></svg>`
+            },
+            {
+                name: 'Rectangle',
+                sides: '2 long sides & 2 short sides',
+                example: 'Door, Book, Mobile Phone',
+                color: '#f97316',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><rect x="10" y="26" width="80" height="48" rx="6" fill="#f97316" stroke="#9a3412" stroke-width="4"/></svg>`
+            },
+            {
+                name: 'Star',
+                sides: '5 shiny points',
+                example: 'Twinkling Star, Starfish',
+                color: '#eab308',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><polygon points="50,8 62,36 92,39 69,59 76,89 50,73 24,89 31,59 8,39 38,36" fill="#eab308" stroke="#854d0e" stroke-width="4" stroke-linejoin="round"/></svg>`
+            },
+            {
+                name: 'Heart',
+                sides: 'Curved top & pointed bottom',
+                example: 'Love Heart, Strawberry',
+                color: '#ec4899',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto"><path d="M50 85 C50 85 12 60 12 34 C12 20 23 12 35 12 C43 12 48 17 50 22 C52 17 57 12 65 12 C77 12 88 20 88 34 C88 60 50 85 50 85 Z" fill="#ec4899" stroke="#9d174d" stroke-width="4"/></svg>`
+            }
+        ];
+
+        // EVS (General Knowledge) Data
+        const EVS_DATA = {
+            fruits: [
+                { name: 'Mango', emoji: '🥭', fact: 'King of Fruits! Sweet and yellow.', tag: 'Fruit' },
+                { name: 'Banana', emoji: '🍌', fact: 'Soft, yellow, and gives energy.', tag: 'Fruit' },
+                { name: 'Apple', emoji: '🍎', fact: 'Crunchy red fruit that keeps us healthy.', tag: 'Fruit' },
+                { name: 'Watermelon', emoji: '🍉', fact: 'Green outside, juicy red inside!', tag: 'Fruit' },
+                { name: 'Carrot', emoji: '🥕', fact: 'Orange veggie good for our eyes.', tag: 'Vegetable' },
+                { name: 'Potato', emoji: '🥔', fact: 'Grows under the soil. Yummy!', tag: 'Vegetable' },
+                { name: 'Tomato', emoji: '🍅', fact: 'Red and juicy vegetable for salads.', tag: 'Vegetable' },
+                { name: 'Brinjal', emoji: '🍆', fact: 'Purple vegetable with a green crown.', tag: 'Vegetable' }
+            ],
+            animals: [
+                { name: 'Lion', emoji: '🦁', soundText: 'Roar! Roar! I am the King of the Jungle!', soundLabel: 'Roars', pitch: 0.7 },
+                { name: 'Dog', emoji: '🐶', soundText: 'Woof! Woof! Bow wow! I am a friendly dog!', soundLabel: 'Barks', pitch: 1.1 },
+                { name: 'Cat', emoji: '🐱', soundText: 'Meow! Meow! Purr! I love milk!', soundLabel: 'Meows', pitch: 1.5 },
+                { name: 'Cow', emoji: '🐄', soundText: 'Mooo! Mooo! I give healthy milk!', soundLabel: 'Moos', pitch: 0.8 },
+                { name: 'Elephant', emoji: '🐘', soundText: 'Pawoo! Trumpet! I have a long trunk!', soundLabel: 'Trumpets', pitch: 0.75 },
+                { name: 'Duck', emoji: '🦆', soundText: 'Quack! Quack! Quack! I love swimming!', soundLabel: 'Quacks', pitch: 1.4 },
+                { name: 'Frog', emoji: '🐸', soundText: 'Ribbit! Ribbit! Croak! I hop high!', soundLabel: 'Croaks', pitch: 1.2 },
+                { name: 'Peacock', emoji: '🦚', soundText: 'May-awe! I am India’s national bird!', soundLabel: 'Calls', pitch: 1.3 }
+            ],
+            body: [
+                { name: 'Eyes', emoji: '👀', fact: 'We see the colorful world with our 2 eyes.' },
+                { name: 'Nose', emoji: '👃', fact: 'We smell yummy food and flowers with our nose.' },
+                { name: 'Ears', emoji: '👂', fact: 'We hear music and voices with our 2 ears.' },
+                { name: 'Mouth & Teeth', emoji: '👄', fact: 'We eat, smile, and speak with our mouth.' },
+                { name: 'Hands', emoji: '🙌', fact: 'We write, clap, and hold toys with our hands.' },
+                { name: 'Legs & Feet', emoji: '🦶', fact: 'We walk, run, and jump with our legs.' }
+            ],
+            habits: [
+                { name: 'Brush Twice Daily', emoji: '🪥', fact: 'Brush teeth in the morning and before bed!' },
+                { name: 'Wash Your Hands', emoji: '🧼', fact: 'Wash hands with soap before eating food.' },
+                { name: 'Eat Healthy Food', emoji: '🥗', fact: 'Eat fresh fruits, veggies, and drink water.' },
+                { name: 'Say Magic Words', emoji: '🙏', fact: 'Always say Please, Thank You, and Sorry!' },
+                { name: 'Keep Surroundings Clean', emoji: '🗑️', fact: 'Always throw wrappers in the dustbin.' },
+                { name: 'Sleep Early', emoji: '😴', fact: 'Early to bed and early to rise makes you smart!' }
+            ]
+        };
+
+        /*************************************************************************
+         * 2. AUDIO, SPEECH SYNTHESIS & VISUAL FEEDBACK UTILITIES
+         *************************************************************************/
+        function speak(text, pitch = 1.15, rate = 0.92) {
+            if (!state.soundEnabled) return;
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.pitch = pitch;
+                    utterance.rate = rate;
+                    utterance.volume = 1;
+                    window.speechSynthesis.speak(utterance);
+                }
+            } catch (e) {
+                // Ignore if browser blocks speech
+            }
+        }
+
+        // Gentle synthesized chime using Web Audio API (no external audio URLs)
+        function playChime(type = 'success') {
+            if (!state.soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+                const notes = type === 'success' ? [523.25, 659.25, 783.99, 1046.5] : [330, 261.63];
+
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = type === 'success' ? 'triangle' : 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                    gain.gain.setValueAtTime(0.14, now + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.28);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.08);
+                    osc.stop(now + i * 0.08 + 0.3);
+                });
+            } catch (e) {
+                // Fallback silently
+            }
+        }
+
+        let toastTimeout = null;
+        function showToast(message, icon = '🌟', bgClass = 'bg-amber-300') {
+            const banner = document.getElementById('toast-banner');
+            const content = document.getElementById('toast-content');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-text').textContent = message;
+
+            content.className = `${bgClass} text-slate-900 font-display font-bold text-base sm:text-lg px-6 py-3 rounded-full shadow-xl border-4 border-white flex items-center gap-2`;
+            banner.classList.remove('opacity-0', '-translate-y-4');
+            banner.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.remove('opacity-100', 'translate-y-0');
+                banner.classList.add('opacity-0', '-translate-y-4');
+            }, 2200);
+        }
+
+        function awardStar(activityKey, reason = 'Awesome! You earned a Star!') {
+            state.stars += 1;
+            if (activityKey) {
+                state.completedActivities[activityKey] = (state.completedActivities[activityKey] || 0) + 1;
+            }
+            document.getElementById('star-count-display').textContent = state.stars;
+            playChime('success');
+            showToast(reason, '⭐', 'bg-amber-300');
+            launchConfetti(45);
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const btn = document.getElementById('btn-sound-toggle');
+            const icon = document.getElementById('sound-icon');
+            if (state.soundEnabled) {
+                icon.textContent = '🔊';
+                btn.classList.remove('bg-slate-300');
+                btn.classList.add('bg-emerald-400');
+                btn.querySelector('span:last-child').textContent = 'Voice On';
+                speak('Voice is on!');
+            } else {
+                icon.textContent = '🔇';
+                btn.classList.remove('bg-emerald-400');
+                btn.classList.add('bg-slate-300');
+                btn.querySelector('span:last-child').textContent = 'Muted';
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        /*************************************************************************
+         * 3. CONFETTI CELEBRATION ENGINE
+         *************************************************************************/
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function launchConfetti(count = 70) {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#ec4899'];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: -15 - Math.random() * 80,
+                    size: 7 + Math.random() * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 5,
+                    vy: 2.5 + Math.random() * 4.5,
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 10
+                });
+            }
+
+            if (!confettiAnimId) {
+                function updateConfetti() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    confettiParticles.forEach((p) => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.rot += p.vRot;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rot * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                        ctx.restore();
+                    });
+                    confettiParticles = confettiParticles.filter((p) => p.y < canvas.height + 20);
+                    if (confettiParticles.length > 0) {
+                        confettiAnimId = requestAnimationFrame(updateConfetti);
+                    } else {
+                        confettiAnimId = null;
+                    }
+                }
+                updateConfetti();
+            }
+        }
+
+        /*************************************************************************
+         * 4. BOOK NAVIGATION & LEVEL SWITCHER
+         *************************************************************************/
+        function setLevel(lvl) {
+            state.level = lvl;
+            const lkgBtn = document.getElementById('btn-level-lkg');
+            const ukgBtn = document.getElementById('btn-level-ukg');
+
+            if (lvl === 'LKG') {
+                lkgBtn.className = 'px-3 sm:px-4 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-yellow-300 text-slate-900 shadow';
+                ukgBtn.className = 'px-3 sm:px-4 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all text-white hover:bg-white/10';
+                speak('L K G Mode selected! Let us learn and play!');
+            } else {
+                ukgBtn.className = 'px-3 sm:px-4 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-cyan-300 text-slate-900 shadow';
+                lkgBtn.className = 'px-3 sm:px-4 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition-all text-white hover:bg-white/10';
+                speak('U K G Mode selected! Ready for exciting challenges!');
+            }
+
+            // Reset level-specific games cleanly
+            state.lkgLetterTarget = null;
+            state.ukgRhymeTarget = null;
+            state.lkgCountTarget = null;
+            state.ukgMathProblem = null;
+            renderCurrentPage('next');
+        }
+
+        function goToPage(pageIdx, direction = 'next') {
+            if (pageIdx < 0 || pageIdx >= PAGES.length) return;
+            state.currentPage = pageIdx;
+            renderCurrentPage(direction);
+        }
+
+        function nextPage() {
+            if (state.currentPage < PAGES.length - 1) {
+                goToPage(state.currentPage + 1, 'next');
+            }
+        }
+
+        function prevPage() {
+            if (state.currentPage > 0) {
+                goToPage(state.currentPage - 1, 'prev');
+            }
+        }
+
+        function toggleTocModal() {
+            const modal = document.getElementById('toc-modal');
+            const isHidden = modal.classList.contains('hidden');
+            if (isHidden) {
+                document.getElementById('toc-level-badge').textContent = state.level;
+                const list = document.getElementById('toc-list');
+                list.innerHTML = PAGES.map((p) => `
+          <button onclick="goToPage(${p.id}); toggleTocModal();" class="btn-3d flex items-center gap-3 p-3.5 rounded-2xl border-2 ${state.currentPage === p.id ? 'bg-amber-100 border-amber-400' : 'bg-slate-50 border-slate-200 hover:bg-indigo-50'} text-left">
+            <span class="text-3xl">${p.icon}</span>
+            <div>
+              <div class="font-display font-bold text-slate-800">Page ${p.id + 1}: ${p.title}</div>
+              <div class="text-xs text-slate-500 font-semibold">${p.desc}</div>
+            </div>
+          </button>
+        `).join('');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function updateNavigationChrome() {
+            // Update Prev / Next Buttons
+            document.getElementById('btn-prev-page').disabled = state.currentPage === 0;
+            document.getElementById('btn-next-page').disabled = state.currentPage === PAGES.length - 1;
+
+            // Update Page Indicator & Dots
+            document.getElementById('page-indicator').textContent = `Page ${state.currentPage + 1} of ${PAGES.length} • ${PAGES[state.currentPage].title}`;
+            const dotsEl = document.getElementById('page-dots');
+            dotsEl.innerHTML = PAGES.map((p) => `
+        <button onclick="goToPage(${p.id})" aria-label="Go to page ${p.id + 1}" class="h-2.5 rounded-full transition-all ${p.id === state.currentPage ? 'w-7 bg-indigo-600' : 'w-2.5 bg-slate-300 hover:bg-indigo-300'}"></button>
+      `).join('');
+
+            // Highlight active top ribbon pill
+            document.querySelectorAll('.nav-pill').forEach((btn) => {
+                const idx = Number(btn.getAttribute('data-nav'));
+                if (idx === state.currentPage) {
+                    btn.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50', 'font-bold');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-indigo-500', 'bg-indigo-50', 'font-bold');
+                }
+            });
+        }
+
+        /*************************************************************************
+         * 5. PAGE RENDERERS (PAGES 0 TO 6)
+         *************************************************************************/
+        function renderCurrentPage(direction = 'next') {
+            updateNavigationChrome();
+            const viewport = document.getElementById('book-viewport');
+            viewport.classList.remove('animate-page-next', 'animate-page-prev');
+            void viewport.offsetWidth; // trigger reflow for page flip animation
+            viewport.classList.add(direction === 'prev' ? 'animate-page-prev' : 'animate-page-next');
+
+            switch (state.currentPage) {
+                case 0:
+                    viewport.innerHTML = renderCoverPage();
+                    break;
+                case 1:
+                    viewport.innerHTML = renderEnglishPage();
+                    break;
+                case 2:
+                    viewport.innerHTML = renderNumbersPage();
+                    break;
+                case 3:
+                    viewport.innerHTML = renderColorsShapesPage();
+                    break;
+                case 4:
+                    viewport.innerHTML = renderEvsPage();
+                    break;
+                case 5:
+                    viewport.innerHTML = renderSlatePage();
+                    initCanvasSlate();
+                    break;
+                case 6:
+                    viewport.innerHTML = renderRewardPage();
+                    break;
+            }
+        }
+
+        /* ---------------- PAGE 0: ANIMATED BOOK COVER ---------------- */
+        function renderCoverPage() {
+            return `
+        <div class="h-full flex flex-col items-center justify-center text-center py-4">
+          <div class="max-w-3xl w-full bg-gradient-to-br from-amber-200 via-yellow-100 to-sky-200 rounded-3xl p-6 sm:p-10 border-4 border-amber-400 shadow-xl relative overflow-hidden">
+            <!-- Floating Decorative Icons -->
+            <div class="flex justify-between items-center text-3xl sm:text-5xl mb-2">
+              <span class="animate-float">🎈</span>
+              <span class="animate-float" style="animation-delay:0.4s">🌈</span>
+              <span class="animate-float" style="animation-delay:0.8s">🦋</span>
+              <span class="animate-float" style="animation-delay:1.2s">🚀</span>
+            </div>
+
+            <div class="inline-block bg-white/90 text-indigo-700 font-display font-bold px-4 py-1 rounded-full text-xs sm:text-sm border-2 border-indigo-200 mb-3 shadow-xs">
+              ✨ Early Learning Digital Activity Book • Ages 3 to 6 ✨
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold text-indigo-800 drop-shadow-xs mb-3 leading-tight">
+              My Little Wonder Book
+            </h1>
+            <p class="text-base sm:text-xl font-bold text-pink-600 mb-6">
+              Fun with ABCs, Phonics, Numbers, Colors, Shapes, Animals &amp; Drawing!
+            </p>
+
+            <!-- Level Selection Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-7">
+              <button onclick="setLevel('LKG')" class="btn-3d p-4 rounded-2xl border-4 text-left transition ${state.level === 'LKG' ? 'bg-yellow-300 border-orange-500 shadow-lg scale-[1.02]' : 'bg-white/90 border-slate-200 hover:border-yellow-400'}">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-3xl">🧸</span>
+                  ${state.level === 'LKG' ? '<span class="bg-orange-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">Selected</span>' : ''}
+                </div>
+                <div class="font-display font-bold text-xl text-slate-900">LKG Level</div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-700">A–Z Phonics, 1–10 Counting, Colors, Shapes &amp; Tracing</div>
+              </button>
+
+              <button onclick="setLevel('UKG')" class="btn-3d p-4 rounded-2xl border-4 text-left transition ${state.level === 'UKG' ? 'bg-cyan-300 border-blue-600 shadow-lg scale-[1.02]' : 'bg-white/90 border-slate-200 hover:border-cyan-400'}">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-3xl">🚀</span>
+                  ${state.level === 'UKG' ? '<span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">Selected</span>' : ''}
+                </div>
+                <div class="font-display font-bold text-xl text-slate-900">UKG Level</div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-700">3-Letter CVC Words, Rhymes, 1–50 Grid, Sums &amp; EVS</div>
+              </button>
+            </div>
+
+            <!-- Open Book CTA -->
+            <button onclick="speak('Welcome to My Little Wonder Book! Let us start learning!'); goToPage(1);" class="btn-3d bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-display font-bold text-xl sm:text-2xl px-8 py-4 rounded-full shadow-xl border-4 border-white inline-flex items-center gap-3">
+              <span>📖 Open Book &amp; Start</span>
+              <span>✨</span>
+            </button>
+          </div>
+        </div>
+      `;
+        }
+
+        /* ---------------- PAGE 1: ENGLISH & PHONICS ---------------- */
+        function renderEnglishPage() {
+            const isLKG = state.level === 'LKG';
+
+            return `
+        <div>
+          <!-- Chapter Header & Sub-tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-rose-200">
+            <div>
+              <span class="bg-rose-100 text-rose-700 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Chapter 1 • ${state.level}</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-rose-600 mt-1">
+                ${isLKG ? '🔤 A–Z Alphabet & Phonics Explorer' : '📚 CVC 3-Letter Words & Rhyming'}
+              </h2>
+            </div>
+
+            <div class="flex gap-2">
+              <button onclick="state.englishTab='learn'; renderCurrentPage();" class="btn-3d px-4 py-2 rounded-2xl font-display font-bold text-sm border-2 ${state.englishTab === 'learn' ? 'bg-rose-500 text-white border-rose-600 shadow' : 'bg-white text-rose-600 border-rose-200'}">
+                ${isLKG ? '🅰️ Learn A–Z' : '🗣️ Word Blender'}
+              </button>
+              <button onclick="state.englishTab='game'; initEnglishGame(); renderCurrentPage();" class="btn-3d px-4 py-2 rounded-2xl font-display font-bold text-sm border-2 ${state.englishTab === 'game' ? 'bg-amber-400 text-slate-900 border-amber-500 shadow' : 'bg-white text-slate-700 border-amber-200'}">
+                ${isLKG ? '🎯 Find the Letter' : '🎵 Rhyme Match'}
+              </button>
+            </div>
+          </div>
+
+          ${isLKG
+                    ? (state.englishTab === 'learn' ? renderLkgAlphabetGrid() : renderLkgLetterGame())
+                    : (state.englishTab === 'learn' ? renderUkgCvcBlender() : renderUkgRhymeGame())
+                }
+        </div>
+      `;
+        }
+
+        function renderLkgAlphabetGrid() {
+            return `
+        <p class="text-sm sm:text-base font-bold text-slate-600 mb-4 flex items-center gap-2">
+          <span>👆</span> Tap any letter card to hear its phonics sound and example word!
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-3">
+          ${ALPHABET_DATA.map((item) => `
+            <button onclick="speak('${item.letter} for ${item.word}. ${item.phonetic}'); this.classList.add('animate-pop'); setTimeout(()=>this.classList.remove('animate-pop'), 350);" class="btn-3d ${item.color} border-2 rounded-2xl p-3 flex flex-col items-center justify-center shadow-xs hover:shadow-md text-center">
+              <div class="font-display font-bold text-2xl sm:text-3xl text-slate-800">
+                ${item.letter}<span class="text-indigo-600">${item.letter.toLowerCase()}</span>
+              </div>
+              <div class="text-3xl sm:text-4xl my-1.5">${item.emoji}</div>
+              <div class="font-bold text-xs sm:text-sm text-slate-700">${item.word}</div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+        }
+
+        function initEnglishGame() {
+            if (state.level === 'LKG') {
+                const pool = [...ALPHABET_DATA].sort(() => Math.random() - 0.5);
+                const target = pool[0];
+                const choices = [target, pool[1], pool[2], pool[3]].sort(() => Math.random() - 0.5);
+                state.lkgLetterTarget = { target, choices };
+                speak(`Find the letter ${target.letter}, for ${target.word}`);
+            } else {
+                const pool = [...CVC_WORDS].sort(() => Math.random() - 0.5);
+                const target = pool[0];
+                const correctRhyme = target.rhymes[0];
+                const distractors = pool.filter((w) => w.family !== target.family).slice(0, 2).map((w) => w.word);
+                const choices = [correctRhyme, ...distractors].sort(() => Math.random() - 0.5);
+                state.ukgRhymeTarget = { target, correctRhyme, choices };
+                speak(`Which word rhymes with ${target.word}?`);
+            }
+        }
+
+        function renderLkgLetterGame() {
+            if (!state.lkgLetterTarget) initEnglishGame();
+            const { target, choices } = state.lkgLetterTarget;
+
+            return `
+        <div class="max-w-xl mx-auto bg-rose-50 border-4 border-rose-200 rounded-3xl p-6 text-center shadow-md">
+          <div class="text-sm font-bold text-rose-600 uppercase mb-1">Phonics Listening Game</div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-3">
+            Find the letter for <span class="text-rose-600 underline">${target.word}</span>!
+          </h3>
+
+          <button onclick="speak('Find the letter ${target.letter}, for ${target.word}')" class="btn-3d bg-white border-2 border-rose-300 px-5 py-3 rounded-2xl inline-flex items-center gap-3 mb-6 shadow-xs">
+            <span class="text-5xl">${target.emoji}</span>
+            <span class="font-display font-bold text-indigo-600 text-base">🔊 Hear Again</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-4">
+            ${choices.map((c) => `
+              <button onclick="checkLkgLetter('${c.letter}', this)" class="btn-3d bg-white hover:bg-amber-50 border-4 border-indigo-200 rounded-2xl py-5 font-display font-bold text-4xl sm:text-5xl text-slate-800 shadow">
+                ${c.letter}${c.letter.toLowerCase()}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+        }
+
+        function checkLkgLetter(chosen, btnEl) {
+            if (chosen === state.lkgLetterTarget.target.letter) {
+                awardStar('lkg_letter', `Yes! ${chosen} is for ${state.lkgLetterTarget.target.word}!`);
+                setTimeout(() => {
+                    initEnglishGame();
+                    renderCurrentPage();
+                }, 900);
+            } else {
+                btnEl.classList.add('animate-shake', 'border-red-400', 'bg-red-50');
+                playChime('wrong');
+                speak(`Oops, that is ${chosen}. Try again!`);
+                setTimeout(() => btnEl.classList.remove('animate-shake', 'border-red-400', 'bg-red-50'), 500);
+            }
+        }
+
+        function renderUkgCvcBlender() {
+            const item = CVC_WORDS[state.ukgSelectedWordIdx];
+            const letters = item.word.split('');
+
+            return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Left: Word Selector List -->
+          <div class="bg-white rounded-3xl p-4 border-2 border-rose-200 shadow-xs">
+            <div class="font-display font-bold text-slate-700 mb-3 text-base">Choose a 3-Letter Word:</div>
+            <div class="grid grid-cols-2 gap-2">
+              ${CVC_WORDS.map((w, idx) => `
+                <button onclick="state.ukgSelectedWordIdx=${idx}; speak('${w.word}'); renderCurrentPage();" class="btn-3d p-2.5 rounded-xl border-2 flex items-center gap-2 font-display font-bold text-sm ${idx === state.ukgSelectedWordIdx ? 'bg-rose-500 text-white border-rose-600' : 'bg-rose-50 text-slate-800 border-rose-100 hover:bg-rose-100'}">
+                  <span class="text-xl">${w.emoji}</span>
+                  <span>${w.word}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Right: Interactive Sound Blender Card -->
+          <div class="lg:col-span-2 bg-gradient-to-br from-rose-50 to-amber-50 rounded-3xl p-6 border-4 border-rose-200 text-center flex flex-col justify-between">
+            <div>
+              <span class="bg-amber-300 text-slate-900 font-bold text-xs px-3 py-1 rounded-full">Vowel "${item.vowel}" • ${item.family} Word Family</span>
+              <div class="text-7xl my-4 animate-float">${item.emoji}</div>
+              <p class="text-sm font-bold text-slate-600 mb-4">Tap each letter block to hear its sound, then blend the whole word!</p>
+
+              <!-- 3 Letter Sound Blocks -->
+              <div class="flex justify-center gap-3 sm:gap-5 mb-6">
+                ${letters.map((ltr, i) => `
+                  <button onclick="speak('${item.sounds[i]}')" class="btn-3d w-20 h-24 sm:w-24 sm:h-28 rounded-2xl border-4 ${i === 1 ? 'bg-amber-300 border-amber-500 text-rose-700' : 'bg-white border-indigo-300 text-slate-800'} flex flex-col items-center justify-center shadow-md">
+                    <span class="font-display font-bold text-4xl sm:text-5xl">${ltr}</span>
+                    <span class="text-xs font-bold text-slate-500 mt-1">/${item.sounds[i]}/</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <button onclick="speak('${item.sounds.join(' ... ')} ... ${item.word}!')" class="btn-3d bg-indigo-600 hover:bg-indigo-500 text-white font-display font-bold text-lg sm:text-xl px-6 py-3.5 rounded-2xl shadow-lg border-2 border-white mx-auto">
+              🔊 Blend Word: "${item.word}"
+            </button>
+          </div>
+        </div>
+      `;
+        }
+
+        function renderUkgRhymeGame() {
+            if (!state.ukgRhymeTarget) initEnglishGame();
+            const { target, choices } = state.ukgRhymeTarget;
+
+            return `
+        <div class="max-w-xl mx-auto bg-amber-50 border-4 border-amber-300 rounded-3xl p-6 text-center shadow-md">
+          <div class="text-sm font-bold text-amber-700 uppercase mb-1">UKG Rhyming Challenge</div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-3">
+            Which word rhymes with <span class="text-rose-600">${target.word}</span>?
+          </h3>
+          <div class="text-6xl mb-5">${target.emoji}</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${choices.map((word) => `
+              <button onclick="checkUkgRhyme('${word}', this)" class="btn-3d bg-white hover:bg-emerald-50 border-4 border-indigo-200 rounded-2xl py-4 font-display font-bold text-2xl text-slate-800 shadow">
+                ${word}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+        }
+
+        function checkUkgRhyme(word, btnEl) {
+            const { target, correctRhyme } = state.ukgRhymeTarget;
+            if (word === correctRhyme) {
+                awardStar('ukg_rhyme', `Super! ${target.word} and ${word} rhyme!`);
+                setTimeout(() => {
+                    initEnglishGame();
+                    renderCurrentPage();
+                }, 900);
+            } else {
+                btnEl.classList.add('animate-shake', 'border-red-400', 'bg-red-50');
+                playChime('wrong');
+                speak(`${word} does not rhyme with ${target.word}. Try again!`);
+                setTimeout(() => btnEl.classList.remove('animate-shake', 'border-red-400', 'bg-red-50'), 500);
+            }
+        }
+
+        /* ---------------- PAGE 2: NUMBERS & MATH ---------------- */
+        function renderNumbersPage() {
+            const isLKG = state.level === 'LKG';
+
+            return `
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-sky-200">
+            <div>
+              <span class="bg-sky-100 text-sky-700 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Chapter 2 • ${state.level}</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-sky-700 mt-1">
+                ${isLKG ? '🔢 Numbers 1 to 10 & Counting' : '🧮 Numbers 1–50 & Picture Math'}
+              </h2>
+            </div>
+
+            <div class="flex gap-2">
+              <button onclick="state.mathTab='learn'; renderCurrentPage();" class="btn-3d px-4 py-2 rounded-2xl font-display font-bold text-sm border-2 ${state.mathTab === 'learn' ? 'bg-sky-500 text-white border-sky-600 shadow' : 'bg-white text-sky-700 border-sky-200'}">
+                ${isLKG ? '1️⃣ Learn 1–10' : '📊 1–50 Number Grid'}
+              </button>
+              <button onclick="state.mathTab='game'; initMathGame(); renderCurrentPage();" class="btn-3d px-4 py-2 rounded-2xl font-display font-bold text-sm border-2 ${state.mathTab === 'game' ? 'bg-amber-400 text-slate-900 border-amber-500 shadow' : 'bg-white text-slate-700 border-amber-200'}">
+                ${isLKG ? '🍎 Count Quiz' : '➕ Picture Sums'}
+              </button>
+            </div>
+          </div>
+
+          ${isLKG
+                    ? (state.mathTab === 'learn' ? renderLkgNumbersList() : renderLkgCountQuiz())
+                    : (state.mathTab === 'learn' ? renderUkgNumberGrid() : renderUkgPictureMath())
+                }
+        </div>
+      `;
+        }
+
+        function renderLkgNumbersList() {
+            return `
+        <p class="text-sm sm:text-base font-bold text-slate-600 mb-4">
+          👆 Tap any number card to hear it counted aloud!
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          ${NUMBERS_1_TO_10.map((n) => `
+            <button onclick="speak('${n.num}. ${n.word} ${n.item}'); this.classList.add('animate-pop'); setTimeout(()=>this.classList.remove('animate-pop'), 350);" class="btn-3d bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 rounded-2xl p-4 flex flex-col items-center justify-between shadow-xs text-center">
+              <div class="flex items-baseline gap-2">
+                <span class="font-display font-bold text-4xl text-sky-700">${n.num}</span>
+                <span class="font-display font-bold text-lg text-slate-700">${n.word}</span>
+              </div>
+              <div class="text-2xl sm:text-3xl my-2 leading-relaxed tracking-wider">
+                ${Array(n.num).fill(n.emoji).join('')}
+              </div>
+              <div class="text-xs font-bold text-slate-500">${n.item}</div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+        }
+
+        function initMathGame() {
+            if (state.level === 'LKG') {
+                const item = NUMBERS_1_TO_10[Math.floor(Math.random() * NUMBERS_1_TO_10.length)];
+                const opts = new Set([item.num]);
+                while (opts.size < 4) {
+                    opts.add(1 + Math.floor(Math.random() * 10));
+                }
+                state.lkgCountTarget = { item, choices: [...opts].sort((a, b) => a - b) };
+                speak(`How many ${item.item} do you see?`);
+            } else {
+                const types = ['add', 'between'];
+                const type = types[Math.floor(Math.random() * types.length)];
+                if (type === 'add') {
+                    const a = 1 + Math.floor(Math.random() * 5);
+                    const b = 1 + Math.floor(Math.random() * 5);
+                    const ans = a + b;
+                    const opts = new Set([ans]);
+                    while (opts.size < 4) opts.add(2 + Math.floor(Math.random() * 9));
+                    state.ukgMathProblem = { type: 'add', a, b, ans, emoji: '🍎', choices: [...opts].sort((x, y) => x - y) };
+                    speak(`What is ${a} plus ${b}?`);
+                } else {
+                    const start = 5 + Math.floor(Math.random() * 35);
+                    const ans = start + 1;
+                    const opts = new Set([ans]);
+                    while (opts.size < 4) opts.add(start - 2 + Math.floor(Math.random() * 6));
+                    state.ukgMathProblem = { type: 'between', start, end: start + 2, ans, choices: [...opts].sort((x, y) => x - y) };
+                    speak(`Which number comes between ${start} and ${start + 2}?`);
+                }
+            }
+        }
+
+        function renderLkgCountQuiz() {
+            if (!state.lkgCountTarget) initMathGame();
+            const { item, choices } = state.lkgCountTarget;
+
+            return `
+        <div class="max-w-xl mx-auto bg-sky-50 border-4 border-sky-200 rounded-3xl p-6 text-center shadow-md">
+          <div class="text-sm font-bold text-sky-600 uppercase mb-1">Counting Challenge</div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">
+            Count the ${item.item}!
+          </h3>
+
+          <div class="bg-white rounded-2xl p-5 border-2 border-sky-200 text-4xl sm:text-5xl tracking-widest leading-relaxed mb-6 shadow-inner">
+            ${Array(item.num).fill(item.emoji).join(' ')}
+          </div>
+
+          <div class="grid grid-cols-4 gap-3">
+            ${choices.map((num) => `
+              <button onclick="checkLkgCount(${num}, this)" class="btn-3d bg-white hover:bg-amber-100 border-4 border-sky-300 rounded-2xl py-4 font-display font-bold text-3xl text-sky-800 shadow">
+                ${num}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+        }
+
+        function checkLkgCount(num, btnEl) {
+            const targetNum = state.lkgCountTarget.item.num;
+            if (num === targetNum) {
+                awardStar('lkg_count', `Yay! There are ${targetNum}!`);
+                setTimeout(() => {
+                    initMathGame();
+                    renderCurrentPage();
+                }, 900);
+            } else {
+                btnEl.classList.add('animate-shake', 'border-red-400', 'bg-red-50');
+                playChime('wrong');
+                speak(`Not ${num}. Let us count together and try again!`);
+                setTimeout(() => btnEl.classList.remove('animate-shake', 'border-red-400', 'bg-red-50'), 500);
+            }
+        }
+
+        function renderUkgNumberGrid() {
+            const nums = Array.from({ length: 50 }, (_, i) => i + 1);
+            return `
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <p class="text-sm font-bold text-slate-600">👆 Tap any number from 1 to 50 to hear it! Gold numbers show Skip Counting by 5s.</p>
+          <span class="bg-amber-200 text-amber-900 text-xs font-bold px-3 py-1 rounded-full">⭐ Skip Count by 5s Highlighted</span>
+        </div>
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+          ${nums.map((n) => {
+                const isSkip5 = n % 5 === 0;
+                return `
+              <button onclick="speak('${n}')" class="btn-3d py-2.5 rounded-xl font-display font-bold text-lg sm:text-xl border-2 shadow-2xs ${isSkip5 ? 'bg-amber-300 border-amber-500 text-slate-900' : 'bg-white border-sky-200 text-sky-800 hover:bg-sky-50'}">
+                ${n}
+              </button>
+            `;
+            }).join('')}
+        </div>
+      `;
+        }
+
+        function renderUkgPictureMath() {
+            if (!state.ukgMathProblem) initMathGame();
+            const prob = state.ukgMathProblem;
+
+            return `
+        <div class="max-w-xl mx-auto bg-sky-50 border-4 border-sky-300 rounded-3xl p-6 text-center shadow-md">
+          ${prob.type === 'add' ? `
+            <div class="text-sm font-bold text-sky-700 uppercase mb-1">Picture Addition</div>
+            <h3 class="text-2xl font-bold text-slate-800 mb-4">How many apples in total?</h3>
+            <div class="flex flex-wrap items-center justify-center gap-3 bg-white p-4 rounded-2xl border-2 border-sky-200 mb-6">
+              <div class="text-center">
+                <div class="text-3xl">${Array(prob.a).fill(prob.emoji).join('')}</div>
+                <div class="font-display font-bold text-xl text-sky-700 mt-1">${prob.a}</div>
+              </div>
+              <div class="font-display font-bold text-3xl text-rose-500">+</div>
+              <div class="text-center">
+                <div class="text-3xl">${Array(prob.b).fill(prob.emoji).join('')}</div>
+                <div class="font-display font-bold text-xl text-sky-700 mt-1">${prob.b}</div>
+              </div>
+              <div class="font-display font-bold text-3xl text-slate-600">= ?</div>
+            </div>
+          ` : `
+            <div class="text-sm font-bold text-purple-700 uppercase mb-1">Before, After &amp; Between</div>
+            <h3 class="text-2xl font-bold text-slate-800 mb-4">Which number comes in between?</h3>
+            <div class="flex items-center justify-center gap-4 bg-white p-5 rounded-2xl border-2 border-purple-200 mb-6">
+              <span class="w-16 h-16 rounded-2xl bg-purple-100 flex items-center justify-center font-display font-bold text-3xl text-purple-800">${prob.start}</span>
+              <span class="w-16 h-16 rounded-2xl bg-amber-200 border-2 border-dashed border-amber-500 flex items-center justify-center font-display font-bold text-3xl text-amber-800">?</span>
+              <span class="w-16 h-16 rounded-2xl bg-purple-100 flex items-center justify-center font-display font-bold text-3xl text-purple-800">${prob.end}</span>
+            </div>
+          `}
+
+          <div class="grid grid-cols-4 gap-3">
+            ${prob.choices.map((val) => `
+              <button onclick="checkUkgMath(${val}, this)" class="btn-3d bg-white hover:bg-emerald-50 border-4 border-sky-300 rounded-2xl py-4 font-display font-bold text-3xl text-slate-800 shadow">
+                ${val}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+        }
+
+        function checkUkgMath(val, btnEl) {
+            if (val === state.ukgMathProblem.ans) {
+                awardStar('ukg_math', `Brilliant! ${val} is the right answer!`);
+                setTimeout(() => {
+                    initMathGame();
+                    renderCurrentPage();
+                }, 900);
+            } else {
+                btnEl.classList.add('animate-shake', 'border-red-400', 'bg-red-50');
+                playChime('wrong');
+                speak(`Not ${val}. Try again!`);
+                setTimeout(() => btnEl.classList.remove('animate-shake', 'border-red-400', 'bg-red-50'), 500);
+            }
+        }
+
+        /* ---------------- PAGE 3: COLORS, SHAPES & PATTERNS ---------------- */
+        function renderColorsShapesPage() {
+            return `
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b-2 border-purple-200">
+            <div>
+              <span class="bg-purple-100 text-purple-700 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Chapter 3 • ${state.level}</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-purple-700 mt-1">🎨 Rainbow Colors &amp; 2D Shapes</h2>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="state.colorTab='colors'; renderCurrentPage();" class="btn-3d px-3.5 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm border-2 ${state.colorTab === 'colors' ? 'bg-purple-600 text-white border-purple-700 shadow' : 'bg-white text-purple-700 border-purple-200'}">
+                🌈 Colors
+              </button>
+              <button onclick="state.colorTab='mixer'; renderCurrentPage();" class="btn-3d px-3.5 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm border-2 ${state.colorTab === 'mixer' ? 'bg-pink-500 text-white border-pink-600 shadow' : 'bg-white text-pink-600 border-pink-200'}">
+                🧪 Color Mixer
+              </button>
+              <button onclick="state.colorTab='shapes'; initShapeQuiz(); renderCurrentPage();" class="btn-3d px-3.5 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm border-2 ${state.colorTab === 'shapes' ? 'bg-amber-400 text-slate-900 border-amber-500 shadow' : 'bg-white text-slate-700 border-amber-200'}">
+                🔺 2D Shapes
+              </button>
+            </div>
+          </div>
+
+          ${state.colorTab === 'colors'
+                    ? renderColorPaletteSection()
+                    : state.colorTab === 'mixer'
+                        ? renderColorMixerSection()
+                        : renderShapesSection()
+                }
+        </div>
+      `;
+        }
+
+        function renderColorPaletteSection() {
+            const selected = COLORS_DATA.find((c) => c.name === state.selectedColorName) || COLORS_DATA[0];
+
+            return `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <!-- Left Color Swatches -->
+          <div class="md:col-span-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 gap-3">
+            ${COLORS_DATA.map((c) => `
+              <button onclick="state.selectedColorName='${c.name}'; speak('${c.name}'); renderCurrentPage();" class="btn-3d p-3 rounded-2xl border-4 flex items-center gap-3 bg-white ${c.name === selected.name ? 'border-slate-900 shadow-md scale-[1.02]' : 'border-slate-200'}">
+                <span class="w-8 h-8 rounded-full ${c.bg} shrink-0 border-2 border-white shadow"></span>
+                <span class="font-display font-bold text-base text-slate-800">${c.name}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Right Real-World Object Showcase -->
+          <div class="md:col-span-7 ${selected.light} border-4 rounded-3xl p-6 text-center shadow-sm">
+            <div class="w-20 h-20 rounded-full ${selected.bg} mx-auto mb-3 border-4 border-white shadow-md"></div>
+            <h3 class="text-3xl font-bold text-slate-800 mb-1">${selected.name} Color</h3>
+            <p class="text-sm font-bold text-slate-600 mb-5">Things that are ${selected.name.toLowerCase()} in color:</p>
+
+            <div class="grid grid-cols-3 gap-3">
+              ${selected.examples.map((ex) => `
+                <button onclick="speak('${selected.name} ${ex.label}')" class="btn-3d bg-white rounded-2xl p-4 border-2 border-slate-200 shadow-xs">
+                  <div class="text-4xl sm:text-5xl mb-2">${ex.emoji}</div>
+                  <div class="font-display font-bold text-sm text-slate-800">${ex.label}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+        }
+
+        function renderColorMixerSection() {
+            const combos = {
+                'Red+Yellow': { name: 'Orange', bg: 'bg-orange-500', emoji: '🍊' },
+                'Yellow+Red': { name: 'Orange', bg: 'bg-orange-500', emoji: '🍊' },
+                'Blue+Yellow': { name: 'Green', bg: 'bg-green-500', emoji: '🐸' },
+                'Yellow+Blue': { name: 'Green', bg: 'bg-green-500', emoji: '🐸' },
+                'Red+Blue': { name: 'Purple', bg: 'bg-purple-500', emoji: '🍇' },
+                'Blue+Red': { name: 'Purple', bg: 'bg-purple-500', emoji: '🍇' },
+                'Red+Red': { name: 'Red', bg: 'bg-red-500', emoji: '🍎' },
+                'Blue+Blue': { name: 'Blue', bg: 'bg-blue-500', emoji: '🐳' },
+                'Yellow+Yellow': { name: 'Yellow', bg: 'bg-yellow-400', emoji: '☀️' }
+            };
+
+            const result = combos[`${state.mixColor1}+${state.mixColor2}`];
+            const primaries = [
+                { name: 'Red', bg: 'bg-red-500' },
+                { name: 'Blue', bg: 'bg-blue-500' },
+                { name: 'Yellow', bg: 'bg-yellow-400' }
+            ];
+
+            return `
+        <div class="max-w-2xl mx-auto bg-gradient-to-br from-purple-50 to-pink-50 border-4 border-purple-200 rounded-3xl p-6 text-center">
+          <h3 class="text-2xl font-bold text-slate-800 mb-2">🧪 Magic Color Mixer Lab</h3>
+          <p class="text-sm font-bold text-slate-600 mb-6">Pick two primary colors to see what new color they make!</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-4 mb-6">
+            <!-- Bowl 1 -->
+            <div class="bg-white p-4 rounded-2xl border-2 border-purple-200">
+              <div class="text-xs font-bold text-slate-500 mb-2">Color 1</div>
+              <div class="flex justify-center gap-2">
+                ${primaries.map((p) => `
+                  <button onclick="state.mixColor1='${p.name}'; renderCurrentPage();" class="w-10 h-10 rounded-full ${p.bg} border-4 ${state.mixColor1 === p.name ? 'border-slate-900 scale-110' : 'border-white'} shadow"></button>
+                `).join('')}
+              </div>
+              <div class="font-display font-bold mt-2">${state.mixColor1}</div>
+            </div>
+
+            <div class="font-display font-bold text-4xl text-purple-600">+</div>
+
+            <!-- Bowl 2 -->
+            <div class="bg-white p-4 rounded-2xl border-2 border-purple-200">
+              <div class="text-xs font-bold text-slate-500 mb-2">Color 2</div>
+              <div class="flex justify-center gap-2">
+                ${primaries.map((p) => `
+                  <button onclick="state.mixColor2='${p.name}'; renderCurrentPage();" class="w-10 h-10 rounded-full ${p.bg} border-4 ${state.mixColor2 === p.name ? 'border-slate-900 scale-110' : 'border-white'} shadow"></button>
+                `).join('')}
+              </div>
+              <div class="font-display font-bold mt-2">${state.mixColor2}</div>
+            </div>
+          </div>
+
+          <button onclick="speak('${state.mixColor1} plus ${state.mixColor2} makes ${result.name}!'); awardStar('color_mix', '${state.mixColor1} + ${state.mixColor2} = ${result.name}!');" class="btn-3d bg-white border-4 border-purple-300 rounded-3xl p-5 inline-flex items-center gap-4 shadow-lg">
+            <span class="w-16 h-16 rounded-full ${result.bg} border-4 border-white shadow-inner"></span>
+            <div class="text-left">
+              <div class="text-xs font-bold text-slate-500 uppercase">Magic Result (Tap Me!)</div>
+              <div class="font-display font-bold text-2xl sm:text-3xl text-slate-800">${result.name} ${result.emoji}</div>
+            </div>
+          </button>
+        </div>
+      `;
+        }
+
+        function initShapeQuiz() {
+            const target = SHAPES_DATA[Math.floor(Math.random() * SHAPES_DATA.length)];
+            state.shapeQuizTarget = target;
+        }
+
+        function renderShapesSection() {
+            if (!state.shapeQuizTarget) initShapeQuiz();
+            const target = state.shapeQuizTarget;
+
+            return `
+        <!-- Quick Shape Finder Bar -->
+        <div class="bg-amber-100 border-2 border-amber-300 rounded-2xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div class="font-display font-bold text-base sm:text-lg text-slate-800">
+            🎯 Shape Hunt: Tap the <span class="text-rose-600 underline">${target.name}</span>!
+          </div>
+          <button onclick="speak('Tap the ${target.name}')" class="bg-white px-3 py-1 rounded-xl font-bold text-xs text-indigo-700 border border-indigo-200">
+            🔊 Hear Hint
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          ${SHAPES_DATA.map((s) => `
+            <button onclick="handleShapeClick('${s.name}', this)" class="btn-3d bg-white hover:bg-purple-50 border-2 border-purple-200 rounded-3xl p-4 text-center shadow-xs">
+              ${s.svg}
+              <div class="font-display font-bold text-xl text-slate-800 mt-2">${s.name}</div>
+              <div class="text-xs font-bold text-purple-600">${s.sides}</div>
+              <div class="text-[11px] text-slate-500 mt-1">Like: ${s.example}</div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+        }
+
+        function handleShapeClick(shapeName, btnEl) {
+            speak(shapeName);
+            if (shapeName === state.shapeQuizTarget.name) {
+                awardStar('shape_hunt', `Great eyes! That is a ${shapeName}!`);
+                initShapeQuiz();
+                setTimeout(() => renderCurrentPage(), 800);
+            } else {
+                btnEl.classList.add('animate-shake');
+                setTimeout(() => btnEl.classList.remove('animate-shake'), 400);
+            }
+        }
+
+        /* ---------------- PAGE 4: GENERAL KNOWLEDGE (EVS) ---------------- */
+        function renderEvsPage() {
+            const tabs = [
+                { id: 'fruits', label: '🍎 Fruits & Veggies' },
+                { id: 'animals', label: '🦁 Animals & Sounds' },
+                { id: 'body', label: '👀 Body Parts' },
+                { id: 'habits', label: '🪥 Good Habits' },
+                { id: 'quiz', label: '❓ EVS Quiz' }
+            ];
+
+            return `
+        <div>
+          <div class="mb-4 pb-3 border-b-2 border-emerald-200">
+            <span class="bg-emerald-100 text-emerald-700 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Chapter 4 • Environmental Studies</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">🌍 My World &amp; General Knowledge</h2>
+          </div>
+
+          <!-- Category Pills -->
+          <div class="flex flex-wrap gap-2 mb-5">
+            ${tabs.map((t) => `
+              <button onclick="state.evsCategory='${t.id}'; if(t.id==='quiz') initEvsQuiz(); renderCurrentPage();" class="btn-3d px-3.5 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm border-2 ${state.evsCategory === t.id ? 'bg-emerald-600 text-white border-emerald-700 shadow' : 'bg-white text-emerald-800 border-emerald-200 hover:bg-emerald-50'}">
+                ${t.label}
+              </button>
+            `).join('')}
+          </div>
+
+          ${state.evsCategory === 'quiz' ? renderEvsQuiz() : renderEvsCards(state.evsCategory)}
+        </div>
+      `;
+        }
+
+        function renderEvsCards(cat) {
+            const items = EVS_DATA[cat];
+            return `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          ${items.map((item) => {
+                const speechStr = item.soundText ? `${item.name}. ${item.soundText}` : `${item.name}. ${item.fact}`;
+                return `
+              <button onclick="speak('${speechStr.replace(/'/g, '')}', ${item.pitch || 1.15}); this.classList.add('animate-pop'); setTimeout(()=>this.classList.remove('animate-pop'), 350);" class="btn-3d bg-white hover:bg-emerald-50 border-2 border-emerald-200 rounded-3xl p-4 text-center flex flex-col items-center justify-between shadow-xs">
+                ${item.tag ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${item.tag === 'Fruit' ? 'bg-rose-100 text-rose-700' : 'bg-lime-100 text-lime-700'}">${item.tag}</span>` : ''}
+                <div class="text-5xl my-2">${item.emoji}</div>
+                <div class="font-display font-bold text-lg text-slate-800">${item.name}</div>
+                <div class="text-xs font-semibold text-slate-600 mt-1">
+                  ${item.soundLabel ? `🔊 ${item.soundLabel}` : item.fact}
+                </div>
+              </button>
+            `;
+            }).join('')}
+        </div>
+      `;
+        }
+
+        function initEvsQuiz() {
+            const questions = [
+                { q: 'Which fruit is called the King of Fruits?', emoji: '👑', ans: 'Mango', opts: ['Mango', 'Carrot', 'Brinjal'] },
+                { q: 'Which animal says "Mooo" and gives us milk?', emoji: '🥛', ans: 'Cow', opts: ['Lion', 'Cow', 'Duck'] },
+                { q: 'Which body part helps us see colorful rainbows?', emoji: '🌈', ans: 'Eyes', opts: ['Ears', 'Eyes', 'Teeth'] },
+                { q: 'What should we do before eating food?', emoji: '🍽️', ans: 'Wash Hands', opts: ['Wash Hands', 'Throw Trash', 'Sleep'] },
+                { q: 'Which bird is the National Bird of India?', emoji: '🇮🇳', ans: 'Peacock', opts: ['Duck', 'Hen', 'Peacock'] }
+            ];
+            state.evsQuizQuestion = questions[Math.floor(Math.random() * questions.length)];
+        }
+
+        function renderEvsQuiz() {
+            if (!state.evsQuizQuestion) initEvsQuiz();
+            const qObj = state.evsQuizQuestion;
+
+            return `
+        <div class="max-w-xl mx-auto bg-emerald-50 border-4 border-emerald-300 rounded-3xl p-6 text-center shadow-md">
+          <div class="text-5xl mb-3">${qObj.emoji}</div>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mb-5">${qObj.q}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${qObj.opts.map((opt) => `
+              <button onclick="checkEvsAnswer('${opt}', this)" class="btn-3d bg-white hover:bg-amber-50 border-4 border-emerald-300 rounded-2xl py-3.5 px-3 font-display font-bold text-lg text-slate-800 shadow">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+        }
+
+        function checkEvsAnswer(opt, btnEl) {
+            if (opt === state.evsQuizQuestion.ans) {
+                awardStar('evs_quiz', `Correct! ${opt}!`);
+                setTimeout(() => {
+                    initEvsQuiz();
+                    renderCurrentPage();
+                }, 900);
+            } else {
+                btnEl.classList.add('animate-shake', 'border-red-400', 'bg-red-50');
+                playChime('wrong');
+                speak('Try another answer!');
+                setTimeout(() => btnEl.classList.remove('animate-shake', 'border-red-400', 'bg-red-50'), 500);
+            }
+        }
+
+        /* ---------------- PAGE 5: DRAWING & TRACING MAGIC SLATE ---------------- */
+        function renderSlatePage() {
+            const templates = ['Free', 'A', 'B', 'C', '1', '2', '3', '⭐', '❤️'];
+            const crayons = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#1e293b'];
+            const stamps = ['⭐', '❤️', '🦋', '🌸', '🍎', '🚀'];
+
+            return `
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b-2 border-orange-200">
+            <div>
+              <span class="bg-orange-100 text-orange-700 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Chapter 5 • Creative Studio</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-orange-600 mt-1">✏️ Magic Tracing &amp; Crayon Slate</h2>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="clearSlate()" class="btn-3d bg-rose-500 hover:bg-rose-400 text-white font-display font-bold text-xs sm:text-sm px-4 py-2 rounded-2xl shadow">
+                🧽 Clear Slate
+              </button>
+              <button onclick="awardStar('magic_slate', 'Beautiful artwork! +1 Star!')" class="btn-3d bg-amber-400 hover:bg-amber-300 text-slate-900 font-display font-bold text-xs sm:text-sm px-4 py-2 rounded-2xl shadow">
+                ⭐ Finish &amp; Get Star
+              </button>
+            </div>
+          </div>
+
+          <!-- Controls Toolbar -->
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <!-- Tracing Templates -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-bold text-slate-600 mr-1">Trace:</span>
+              ${templates.map((t) => `
+                <button onclick="setSlateTemplate('${t}')" class="px-2.5 py-1 rounded-xl font-display font-bold text-xs sm:text-sm border-2 ${state.slateTemplate === t ? 'bg-orange-500 text-white border-orange-600' : 'bg-white text-slate-700 border-orange-200'}">
+                  ${t}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Crayon Colors -->
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-600 mr-1">Crayons:</span>
+              ${crayons.map((hex) => `
+                <button onclick="state.slateColor='${hex}'; state.slateStamp=null; renderCurrentPage();" style="background:${hex}" class="w-7 h-7 rounded-full border-2 ${state.slateColor === hex && !state.slateStamp ? 'border-slate-900 scale-125' : 'border-white'} shadow"></button>
+              `).join('')}
+            </div>
+
+            <!-- Fun Emoji Stamps -->
+            <div class="flex items-center gap-1">
+              <span class="text-xs font-bold text-slate-600 mr-1">Stamps:</span>
+              ${stamps.map((st) => `
+                <button onclick="state.slateStamp='${st}'; renderCurrentPage();" class="w-8 h-8 rounded-xl border-2 text-base flex items-center justify-center ${state.slateStamp === st ? 'bg-amber-300 border-amber-500 scale-110' : 'bg-white border-slate-200'}">
+                  ${st}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Responsive HTML5 Drawing Canvas Container -->
+          <div id="slate-container" class="w-full h-[330px] sm:h-[380px] bg-white rounded-3xl border-4 border-dashed border-orange-300 relative overflow-hidden shadow-inner touch-none">
+            <canvas id="drawing-canvas" class="block w-full h-full cursor-crosshair"></canvas>
+          </div>
+        </div>
+      `;
+        }
+
+        let slateCtx = null;
+        let isDrawing = false;
+
+        function setSlateTemplate(tpl) {
+            state.slateTemplate = tpl;
+            state.slateStamp = null;
+            if (tpl !== 'Free') speak(`Trace ${tpl}`);
+            renderCurrentPage();
+        }
+
+        function initCanvasSlate() {
+            const container = document.getElementById('slate-container');
+            const canvas = document.getElementById('drawing-canvas');
+            if (!container || !canvas) return;
+
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            slateCtx = canvas.getContext('2d');
+            drawSlateGuide();
+
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            };
+
+            const startDraw = (e) => {
+                e.preventDefault();
+                const pos = getPos(e);
+                if (state.slateStamp) {
+                    slateCtx.font = '42px sans-serif';
+                    slateCtx.textAlign = 'center';
+                    slateCtx.textBaseline = 'middle';
+                    slateCtx.fillText(state.slateStamp, pos.x, pos.y);
+                    playChime('success');
+                    return;
+                }
+                isDrawing = true;
+                slateCtx.beginPath();
+                slateCtx.moveTo(pos.x, pos.y);
+            };
+
+            const moveDraw = (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                slateCtx.lineWidth = state.slateSize;
+                slateCtx.lineCap = 'round';
+                slateCtx.lineJoin = 'round';
+                slateCtx.strokeStyle = state.slateColor;
+                slateCtx.lineTo(pos.x, pos.y);
+                slateCtx.stroke();
+            };
+
+            const endDraw = () => {
+                isDrawing = false;
+            };
+
+            canvas.onmousedown = startDraw;
+            canvas.onmousemove = moveDraw;
+            window.onmouseup = endDraw;
+
+            canvas.ontouchstart = startDraw;
+            canvas.ontouchmove = moveDraw;
+            canvas.ontouchend = endDraw;
+        }
+
+        function drawSlateGuide() {
+            const canvas = document.getElementById('drawing-canvas');
+            if (!canvas || !slateCtx) return;
+            slateCtx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw subtle ruled lines
+            slateCtx.strokeStyle = '#f1f5f9';
+            slateCtx.lineWidth = 2;
+            for (let y = 50; y < canvas.height; y += 50) {
+                slateCtx.beginPath();
+                slateCtx.moveTo(0, y);
+                slateCtx.lineTo(canvas.width, y);
+                slateCtx.stroke();
+            }
+
+            if (state.slateTemplate !== 'Free') {
+                slateCtx.save();
+                slateCtx.font = `bold ${Math.min(canvas.width * 0.45, 220)}px Fredoka, sans-serif`;
+                slateCtx.textAlign = 'center';
+                slateCtx.textBaseline = 'middle';
+                slateCtx.setLineDash([12, 10]);
+                slateCtx.lineWidth = 5;
+                slateCtx.strokeStyle = '#cbd5e1';
+                slateCtx.strokeText(state.slateTemplate, canvas.width / 2, canvas.height / 2 + 8);
+                slateCtx.restore();
+            }
+        }
+
+        function clearSlate() {
+            drawSlateGuide();
+        }
+
+        /* ---------------- PAGE 6: REWARD & SUPER STAR CERTIFICATE ---------------- */
+        function renderRewardPage() {
+            const badgeTitle =
+                state.stars >= 10
+                    ? '👑 Grand Wonder Genius'
+                    : state.stars >= 5
+                        ? '🚀 Super Star Explorer'
+                        : '🌟 Rising Little Learner';
+
+            return `
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="mb-5">
+            <span class="bg-amber-200 text-amber-900 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Chapter 6 • Rewards &amp; Achievement</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-indigo-700 mt-1">🏆 My Star Chart &amp; Super Certificate</h2>
+          </div>
+
+          <!-- Star Progress Banner -->
+          <div class="bg-gradient-to-r from-amber-100 via-yellow-100 to-orange-100 border-4 border-amber-300 rounded-3xl p-4 mb-6 flex flex-wrap items-center justify-around gap-4">
+            <div>
+              <div class="text-xs font-bold text-slate-600 uppercase">Total Stars Earned</div>
+              <div class="font-display font-bold text-4xl text-amber-600 flex items-center justify-center gap-2">
+                <span>⭐</span> <span>${state.stars}</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-600 uppercase">Current Rank</div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-indigo-700">${badgeTitle}</div>
+            </div>
+            <button onclick="launchConfetti(90); speak('Congratulations ${state.childName}! You are a Super Star!');" class="btn-3d bg-pink-500 hover:bg-pink-400 text-white font-display font-bold px-4 py-2.5 rounded-2xl shadow">
+              🎉 Celebrate!
+            </button>
+          </div>
+
+          <!-- Printable / Viewable Super Star Certificate -->
+          <div id="certificate-printable" class="bg-gradient-to-br from-yellow-50 via-white to-sky-50 border-8 border-double border-amber-400 rounded-3xl p-6 sm:p-8 shadow-xl relative">
+            <div class="text-4xl sm:text-5xl mb-2">🏅</div>
+            <div class="font-display font-bold text-xs sm:text-sm uppercase tracking-widest text-amber-600">Certificate of Excellence</div>
+            <h3 class="text-3xl sm:text-4xl font-bold text-indigo-800 my-2">Super Star Learner Award</h3>
+            <p class="text-sm sm:text-base font-bold text-slate-600">This proud award is presented to</p>
+
+            <!-- Editable Child Name Input -->
+            <div class="my-4 max-w-md mx-auto">
+              <input
+                type="text"
+                value="${state.childName}"
+                oninput="state.childName = this.value || 'Little Star'"
+                aria-label="Enter Child Name"
+                placeholder="Type Child's Name Here..."
+                class="w-full text-center font-display font-bold text-2xl sm:text-3xl text-pink-600 bg-amber-50/70 border-b-4 border-pink-400 rounded-t-xl py-2 px-3 focus:outline-none focus:bg-amber-100"
+              />
+              <div class="text-[11px] font-bold text-slate-400 mt-1">(Tap name above to personalize)</div>
+            </div>
+
+            <p class="text-sm sm:text-base font-bold text-slate-700 max-w-lg mx-auto mb-5">
+              For wonderful curiosity, creativity, and hard work in the <span class="text-indigo-700 font-extrabold">${state.level} Wonder Workbook</span>, earning <span class="text-amber-600 font-extrabold">${state.stars} Shiny Stars</span>!
+            </p>
+
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-500 pt-4 border-t-2 border-amber-200">
+              <span>Level: ${state.level}</span>
+              <span class="text-xl">⭐⭐⭐</span>
+              <button onclick="window.print()" class="btn-3d bg-indigo-600 text-white px-4 py-1.5 rounded-xl font-display font-bold shadow">
+                🖨️ Print Certificate
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+        }
+
+        /*************************************************************************
+         * 6. INITIALIZATION ON WINDOW LOAD
+         *************************************************************************/
+        window.addEventListener('resize', () => {
+            if (state.currentPage === 5) {
+                initCanvasSlate();
+            }
+        });
+
+        window.onload = function () {
+            renderCurrentPage('next');
+        };
+    </script>
+</body>
+
+</html>

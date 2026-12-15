@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windows Paint Clone - Select & Copy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #e9eef5;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #f3f6fa;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 10px;
+      border-right: 1px solid #cbd5e1;
+    }
+
+    .tool-group:last-child {
+      border-right: none;
+    }
+
+    button {
+      padding: 6px 12px;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      touch-action: manipulation;
+    }
+
+    button:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #64748b;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .swatch.selected {
+      box-shadow: 0 0 0 2px #0f172a;
+      transform: scale(1.1);
+    }
+
+    label {
+      font-size: 13px;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    #statusText {
+      font-size: 12px;
+      color: #334155;
+      margin-left: auto;
+    }
+
+    .canvas-wrapper {
+      flex: 1;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #paintCanvas {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <!-- Drawing & Selection Tools -->
+    <div class="tool-group">
+      <button id="pencilBtn" class="active" type="button">✏️ Pencil</button>
+      <button id="eraserBtn" type="button">🧹 Eraser</button>
+      <button id="selectBtn" type="button">✂️ Select</button>
+    </div>
+
+    <!-- Copy / Paste Selection -->
+    <div class="tool-group">
+      <button id="copyBtn" type="button" disabled>📋 Copy</button>
+      <button id="pasteBtn" type="button" disabled>📌 Paste</button>
+      <button id="clearSelBtn" type="button" disabled>✖️</button>
+    </div>
+
+    <!-- Colors -->
+    <div class="tool-group">
+      <div class="swatches" id="swatches">
+        <button class="swatch selected" data-color="#000000" style="background:#000000;" title="Black"></button>
+        <button class="swatch" data-color="#ef4444" style="background:#ef4444;" title="Red"></button>
+        <button class="swatch" data-color="#22c55e" style="background:#22c55e;" title="Green"></button>
+        <button class="swatch" data-color="#2563eb" style="background:#2563eb;" title="Blue"></button>
+        <button class="swatch" data-color="#eab308" style="background:#eab308;" title="Yellow"></button>
+      </div>
+      <label title="Custom Color">
+        🎨 <input type="color" id="colorPicker" value="#000000" />
+      </label>
+    </div>
+
+    <!-- Brush Size -->
+    <div class="tool-group">
+      <label>
+        Size: <span id="sizeLabel">4</span>px
+        <input type="range" id="sizeSlider" min="1" max="40" value="4" />
+      </label>
+    </div>
+
+    <!-- Undo & Clear -->
+    <div class="tool-group">
+      <button id="undoBtn" type="button">↩️ Undo</button>
+      <button id="clearBtn" type="button">🗑️ Clear</button>
+    </div>
+
+    <span id="statusText">Ready</span>
+  </div>
+
+  <div class="canvas-wrapper">
+    <canvas id="paintCanvas"></canvas>
+  </div>
+  <!-- 
+<textarea id="lineBox" rows="5" placeholder="Press Enter for a new line..."></textarea>
+
+<script>
+  const box = document.getElementById("lineBox");
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      // Do NOT call e.preventDefault() — browser inserts the newline normally
+      console.log("New line started. Current lines:", box.value.split("\n"));
+    }
+  });
+</script> -->
+  <script>
+    const canvas = document.getElementById("paintCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const pencilBtn = document.getElementById("pencilBtn");
+    const eraserBtn = document.getElementById("eraserBtn");
+    const selectBtn = document.getElementById("selectBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const pasteBtn = document.getElementById("pasteBtn");
+    const clearSelBtn = document.getElementById("clearSelBtn");
+    const colorPicker = document.getElementById("colorPicker");
+    const swatches = document.querySelectorAll(".swatch");
+    const sizeSlider = document.getElementById("sizeSlider");
+    const sizeLabel = document.getElementById("sizeLabel");
+    const undoBtn = document.getElementById("undoBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const statusText = document.getElementById("statusText");
+
+    let mode = "pencil"; // "pencil" | "eraser" | "select"
+    let currentColor = "#000000";
+    let brushSize = 4;
+    let isDrawing = false;
+    let isSelecting = false;
+
+    // Selection rectangle in canvas coordinates
+    let selStart = null;
+    let selection = null; // { x, y, width, height }
+    let baseSnapshot = null; // Clean drawing before drawing dashed box
+    let copiedCanvas = null; // Offscreen canvas holding copied region
+
+    const history = [];
+    const MAX_HISTORY = 25;
+
+    function setStatus(msg) {
+      statusText.textContent = msg;
+    }
+
+    function updateButtons() {
+      const hasSel = Boolean(selection && selection.width >= 2 && selection.height >= 2);
+      copyBtn.disabled = !hasSel;
+      clearSelBtn.disabled = !selection;
+      pasteBtn.disabled = !copiedCanvas;
+    }
+
+    function saveState() {
+      if (canvas.width === 0 || canvas.height === 0) return;
+      history.push(canvas.toDataURL());
+      if (history.length > MAX_HISTORY) {
+        history.shift();
+      }
+    }
+
+    function drawImageToCanvas(dataUrlOrImg, callback) {
+      const img = dataUrlOrImg instanceof HTMLImageElement ? dataUrlOrImg : new Image();
+      const apply = () => {
+        ctx.save();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
+        if (callback) callback();
+      };
+
+      if (dataUrlOrImg instanceof HTMLImageElement) {
+        apply();
+      } else {
+        img.onload = apply;
+        img.src = dataUrlOrImg;
+      }
+    }
+
+    function drawSelectionBox(rect) {
+      if (!rect || rect.width <= 0 || rect.height <= 0) return;
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = "#2563eb";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 4]);
+      ctx.strokeRect(rect.x, rect.y, rect.width, rect.height);
+
+      ctx.fillStyle = "rgba(37, 99, 235, 0.08)";
+      ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+      ctx.restore();
+    }
+
+    function clearSelectionOverlay(restoreClean = true) {
+      if (restoreClean && baseSnapshot) {
+        drawImageToCanvas(baseSnapshot);
+      }
+      selection = null;
+      selStart = null;
+      baseSnapshot = null;
+      updateButtons();
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(1, Math.floor(rect.width));
+      const height = Math.max(1, Math.floor(rect.height));
+
+      if (canvas.width === width && canvas.height === height) return;
+
+      const previousData = canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL() : null;
+      canvas.width = width;
+      canvas.height = height;
+
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (previousData) {
+        drawImageToCanvas(previousData);
+      } else {
+        saveState();
+      }
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function setMode(newMode) {
+      if (mode === "select" && newMode !== "select") {
+        clearSelectionOverlay(true);
+      }
+      mode = newMode;
+      pencilBtn.classList.toggle("active", mode === "pencil");
+      eraserBtn.classList.toggle("active", mode === "eraser");
+      selectBtn.classList.toggle("active", mode === "select");
+      canvas.style.cursor = mode === "select" ? "crosshair" : "crosshair";
+
+      if (mode === "select") {
+        setStatus("Drag across an area to select, then click Copy.");
+      } else {
+        setStatus("Ready");
+      }
+    }
+
+    pencilBtn.addEventListener("click", () => setMode("pencil"));
+    eraserBtn.addEventListener("click", () => setMode("eraser"));
+    selectBtn.addEventListener("click", () => setMode("select"));
+
+    function setColor(hex) {
+      currentColor = hex;
+      colorPicker.value = hex;
+      if (mode === "select") setMode("pencil");
+      swatches.forEach((btn) => {
+        btn.classList.toggle("selected", btn.dataset.color.toLowerCase() === hex.toLowerCase());
+      });
+    }
+
+    swatches.forEach((btn) => {
+      btn.addEventListener("click", () => setColor(btn.dataset.color));
+    });
+
+    colorPicker.addEventListener("input", (e) => {
+      setColor(e.target.value);
+    });
+
+    sizeSlider.addEventListener("input", (e) => {
+      brushSize = Number(e.target.value);
+      sizeLabel.textContent = brushSize;
+    });
+
+    function getPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: Math.max(0, Math.min((e.clientX - rect.left) * scaleX, canvas.width)),
+        y: Math.max(0, Math.min((e.clientY - rect.top) * scaleY, canvas.height))
+      };
+    }
+
+    function normalizeRect(p1, p2) {
+      const x = Math.min(p1.x, p2.x);
+      const y = Math.min(p1.y, p2.y);
+      const width = Math.abs(p2.x - p1.x);
+      const height = Math.abs(p2.y - p1.y);
+      return { x, y, width, height };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      const pt = getPoint(e);
+      canvas.setPointerCapture(e.pointerId);
+
+      if (mode === "select") {
+        // Restore clean canvas before starting a new selection box
+        if (baseSnapshot) {
+          drawImageToCanvas(baseSnapshot, () => {
+            baseSnapshot = canvas.toDataURL();
+            isSelecting = true;
+            selStart = pt;
+            selection = { x: pt.x, y: pt.y, width: 0, height: 0 };
+            drawSelectionBox(selection);
+            updateButtons();
+          });
+        } else {
+          baseSnapshot = canvas.toDataURL();
+          isSelecting = true;
+          selStart = pt;
+          selection = { x: pt.x, y: pt.y, width: 0, height: 0 };
+          drawSelectionBox(selection);
+          updateButtons();
+        }
+        return;
+      }
+
+      // Pencil or Eraser
+      isDrawing = true;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = brushSize;
+
+      if (mode === "eraser") {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.strokeStyle = "rgba(0,0,0,1)";
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = currentColor;
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(pt.x, pt.y);
+      ctx.lineTo(pt.x + 0.01, pt.y + 0.01);
+      ctx.stroke();
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      const pt = getPoint(e);
+
+      if (mode === "select" && isSelecting && selStart) {
+        selection = normalizeRect(selStart, pt);
+        if (baseSnapshot) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.save();
+            ctx.globalCompositeOperation = "source-over";
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            drawSelectionBox(selection);
+            ctx.restore();
+          };
+          img.src = baseSnapshot;
+        }
+        updateButtons();
+        return;
+      }
+
+      if (!isDrawing) return;
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+    });
+
+    function finishPointer(e) {
+      if (e && e.pointerId !== undefined && canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
+
+      if (mode === "select" && isSelecting) {
+        isSelecting = false;
+        if (!selection || selection.width < 2 || selection.height < 2) {
+          clearSelectionOverlay(true);
+          setStatus("Drag a wider area to select.");
+        } else {
+          setStatus(`Selected ${Math.round(selection.width)}×${Math.round(selection.height)}px — click Copy.`);
+        }
+        updateButtons();
+        return;
+      }
+
+      if (isDrawing) {
+        isDrawing = false;
+        ctx.closePath();
+        ctx.globalCompositeOperation = "source-over";
+        saveState();
+      }
+    }
+
+    canvas.addEventListener("pointerup", finishPointer);
+    canvas.addEventListener("pointercancel", finishPointer);
+
+    // Copy selected area from the clean canvas
+    copyBtn.addEventListener("click", async () => {
+      if (!selection || selection.width < 2 || selection.height < 2) return;
+
+      const sx = Math.max(0, Math.floor(selection.x));
+      const sy = Math.max(0, Math.floor(selection.y));
+      const sw = Math.min(canvas.width - sx, Math.floor(selection.width));
+      const sh = Math.min(canvas.height - sy, Math.floor(selection.height));
+
+      if (sw <= 0 || sh <= 0) return;
+
+      // Render clean canvas without dashed selection box onto a temporary canvas
+      const sourceCanvas = document.createElement("canvas");
+      sourceCanvas.width = canvas.width;
+      sourceCanvas.height = canvas.height;
+      const sCtx = sourceCanvas.getContext("2d");
+
+      if (baseSnapshot) {
+        await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            sCtx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve();
+          };
+          img.src = baseSnapshot;
+        });
+      } else {
+        sCtx.drawImage(canvas, 0, 0);
+      }
+
+      // Extract exact selected area
+      copiedCanvas = document.createElement("canvas");
+      copiedCanvas.width = sw;
+      copiedCanvas.height = sh;
+      copiedCanvas.getContext("2d").drawImage(sourceCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+
+      // Try copying to system clipboard as PNG
+      let copiedToClipboard = false;
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          const blob = await new Promise((resolve) => copiedCanvas.toBlob(resolve, "image/png"));
+          if (blob) {
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+            copiedToClipboard = true;
+          }
+        } catch (_) {
+          // Fallback still works via internal copiedCanvas + Paste button
+        }
+      }
+
+      clearSelectionOverlay(true);
+      updateButtons();
+      setStatus(
+        copiedToClipboard
+          ? `Copied ${sw}×${sh}px to clipboard! Click Paste to place it.`
+          : `Copied ${sw}×${sh}px! Click Paste to place it on canvas.`
+      );
+    });
+
+    // Paste copied area onto canvas
+    pasteBtn.addEventListener("click", () => {
+      if (!copiedCanvas) return;
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
+      const offsetX = 24;
+      const offsetY = 24;
+      ctx.drawImage(copiedCanvas, offsetX, offsetY);
+      ctx.restore();
+      saveState();
+      setStatus("Pasted copied selection onto canvas.");
+    });
+
+    // Clear selection box only
+    clearSelBtn.addEventListener("click", () => {
+      clearSelectionOverlay(true);
+      setStatus("Selection cleared.");
+    });
+
+    // Undo
+    undoBtn.addEventListener("click", () => {
+      clearSelectionOverlay(false);
+      if (history.length <= 1) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        setStatus("Canvas cleared.");
+        return;
+      }
+      history.pop();
+      const previous = history[history.length - 1];
+      drawImageToCanvas(previous);
+      setStatus("Undid last action.");
+    });
+
+    // Clear entire canvas
+    clearBtn.addEventListener("click", () => {
+      clearSelectionOverlay(false);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      saveState();
+      setStatus("Cleared canvas.");
+    });
+  </script>
+</body>
+</html>

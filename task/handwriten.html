@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Canvas Statement Checker</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background: #f4f6fb;
+      color: #111827;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+    canvas {
+      width: 100%;
+      height: 240px;
+      border: 2px solid #4f46e5;
+      border-radius: 10px;
+      background: #ffffff;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary { background: #4f46e5; color: #fff; }
+    .secondary { background: #e5e7eb; color: #111827; }
+    .box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      line-height: 1.5;
+    }
+    .ok { background: #dcfce7; border-color: #86efac; color: #14532d; }
+    .err { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>कैनवास स्टेटमेंट चेकर (बेहतर लिखावट पहचान के साथ)</h2>
+    <p>उंगली या माउस से लिखें। कोड अपने आप लिखे हुए हिस्से को क्रॉप करके जाँच के लिए तैयार करता है।</p>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="actions">
+      <button class="primary" id="verifyBtn">लिखावट समझकर जाँचें</button>
+      <button class="secondary" id="clearBtn">साफ़ करें</button>
+    </div>
+
+    <div id="output" class="box">यहाँ पढ़ा गया कथन और सही/गलत का परिणाम दिखेगा।</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const output = document.getElementById("output");
+
+    // स्ट्रोक के निर्देशांक सहेजें ताकि सही बाउंडिंग बॉक्स मिल सके
+    let strokes = [];
+    let currentStroke = null;
+    let isDrawing = false;
+
+    function setupCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      redrawAll();
+    }
+
+    function redrawAll() {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.lineWidth = 7; // स्पष्ट और मोटी रेखा
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#0f172a";
+
+      for (const stroke of strokes) {
+        if (stroke.length === 0) continue;
+        ctx.beginPath();
+        ctx.moveTo(stroke[0].x, stroke[0].y);
+        for (let i = 1; i < stroke.length; i++) {
+          ctx.lineTo(stroke[i].x, stroke[i].y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    setupCanvas();
+    window.addEventListener("resize", setupCanvas);
+
+    function getPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startStroke(e) {
+      e.preventDefault();
+      isDrawing = true;
+      currentStroke = [getPoint(e)];
+      strokes.push(currentStroke);
+    }
+
+    function moveStroke(e) {
+      if (!isDrawing || !currentStroke) return;
+      e.preventDefault();
+      const pt = getPoint(e);
+      currentStroke.push(pt);
+      redrawAll();
+    }
+
+    function endStroke(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      isDrawing = false;
+      currentStroke = null;
+    }
+
+    canvas.addEventListener("mousedown", startStroke);
+    canvas.addEventListener("mousemove", moveStroke);
+    window.addEventListener("mouseup", endStroke);
+
+    canvas.addEventListener("touchstart", startStroke, { passive: false });
+    canvas.addEventListener("touchmove", moveStroke, { passive: false });
+    window.addEventListener("touchend", endStroke, { passive: false });
+
+    clearBtn.addEventListener("click", () => {
+      strokes = [];
+      redrawAll();
+      output.className = "box";
+      output.textContent = "कैनवास साफ़ कर दिया गया है।";
+    });
+
+    // लिखे हुए हिस्से को पैडिंग के साथ क्रॉप करके PNG Base64 निकालना
+    function getCroppedImageBase64(padding = 24) {
+      const points = strokes.flat();
+      if (points.length === 0) return null;
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const p of points) {
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y > maxY) maxY = p.y;
+      }
+
+      const sx = Math.max(0, Math.floor(minX - padding));
+      const sy = Math.max(0, Math.floor(minY - padding));
+      const sw = Math.min(canvas.width - sx, Math.ceil(maxX - minX + padding * 2));
+      const sh = Math.min(canvas.height - sy, Math.ceil(maxY - minY + padding * 2));
+
+      const cropCanvas = document.createElement("canvas");
+      cropCanvas.width = sw;
+      cropCanvas.height = sh;
+      const cctx = cropCanvas.getContext("2d");
+      cctx.fillStyle = "#ffffff";
+      cctx.fillRect(0, 0, sw, sh);
+      cctx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+
+      return cropCanvas.toDataURL("image/png");
+    }
+
+    // यहाँ अपना Vision API / Backend endpoint जोड़ें
+    async function checkWithVisionAI(imageDataUrl) {
+      // उदाहरण: अपने सर्वर को इमेज भेजें जहाँ Vision मॉडल छवि पढ़कर JSON लौटाए:
+      // { "recognizedText": "...", "isCorrect": true/false, "explanation": "..." }
+      const response = await fetch("/api/check-handwritten-statement", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: imageDataUrl })
+      });
+      if (!response.ok) {
+        throw new Error("API से उत्तर नहीं मिला।");
+      }
+      return await response.json();
+    }
+
+    verifyBtn.addEventListener("click", async () => {
+      const croppedImg = getCroppedImageBase64(24);
+      if (!croppedImg) {
+        output.className = "box";
+        output.textContent = "कृपया पहले कैनवास पर कुछ लिखें।";
+        return;
+      }
+
+      output.className = "box";
+      output.textContent = "लिखावट का विश्लेषण किया जा रहा है...";
+
+      try {
+        const result = await checkWithVisionAI(croppedImg);
+        output.className = result.isCorrect ? "box ok" : "box err";
+        output.innerHTML = `
+          <strong>पहचाना गया कथन:</strong> ${result.recognizedText}<br/>
+          <strong>निर्णय:</strong> ${result.isCorrect ? "सही (True)" : "गलत (False)"}<br/>
+          <strong>कारण:</strong> ${result.explanation}
+        `;
+      } catch (err) {
+        output.className = "box err";
+        output.textContent =
+          "कैनवास से क्रॉप्ड इमेज तैयार हो गई है, लेकिन Vision API (/api/check-handwritten-statement) कनेक्ट नहीं है। अपने बैकएंड या Vision मॉडल का endpoint जोड़ने पर यह थोड़ी कम साफ़ लिखावट भी सटीक जाँच पाएगा।";
+      }
+    });
+  </script>
+</body>
+</html>

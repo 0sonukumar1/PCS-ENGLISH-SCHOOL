@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Reader Magic</title>
+  <script src="/netlifyiconjs/netlifyicon.js" defer></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e1b4b, #090d16 70%);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(139, 92, 246, 0.15);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #f0abfc, #818cf8, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .steps-box {
+      background: rgba(30, 41, 59, 0.65);
+      border-left: 4px solid #a855f7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+
+    .steps-box h2 {
+      font-size: 14px;
+      color: #e9d5ff;
+      margin-bottom: 8px;
+    }
+
+    .steps-box ol {
+      padding-left: 20px;
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .steps-box strong {
+      color: #f8fafc;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1120;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    button {
+      flex: 1;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea, #4f46e5);
+      color: #fff;
+    }
+
+    .btn-reset {
+      flex: 0 0 auto;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+    }
+
+    .result-box {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      display: none;
+      text-align: center;
+    }
+
+    .scan-text {
+      font-size: 14px;
+      color: #c4b5fd;
+      min-height: 22px;
+      margin-bottom: 10px;
+    }
+
+    .guessed-number {
+      font-size: 46px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin: 6px 0;
+      text-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+    }
+
+    .final-msg {
+      font-size: 15px;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .error-msg {
+      color: #fda4af;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">✨ Mind Reader Illusion</div>
+    <h1>दिमाग़ पढ़ने वाला मैजिक</h1>
+    <p class="subtitle">
+      बच्चे से मन में एक नंबर सोचने को कहें। वह अपना नंबर बताएगा नहीं—बस नीचे दिए गए स्टेप्स करके आखिरी नंबर बता दे!
+    </p>
+
+    <div class="steps-box">
+      <h2>बच्चे को ये 4 स्टेप्स बताएं:</h2>
+      <ol>
+        <li>मन में <strong>कोई भी एक नंबर</strong> सोचो (मुझे मत बताओ)।</li>
+        <li>उसमें <strong>4 जोड़ो</strong>।</li>
+        <li>जो आए, उसे <strong>3 से गुणा</strong> करो।</li>
+        <li>अब उसमें <strong>6 घटाओ</strong> और <strong>आखिरी नंबर</strong> बताओ!</li>
+      </ol>
+    </div>
+
+    <form id="magicForm">
+      <div class="form-group">
+        <label for="studentName">स्टूडेंट का नाम (वैकल्पिक)</label>
+        <input type="text" id="studentName" placeholder="जैसे: Aarav" />
+      </div>
+
+      <div class="form-group">
+        <label for="finalNumber">बच्चे का बताया हुआ आखिरी नंबर</label>
+        <input type="number" id="finalNumber" placeholder="जैसे: 33" required />
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn-primary" id="revealBtn">🔮 सोचा हुआ नंबर बूझें</button>
+        <button type="button" class="btn-reset" id="resetBtn">रीसेट</button>
+      </div>
+    </form>
+
+    <div class="result-box" id="resultBox">
+      <div class="scan-text" id="scanText"></div>
+      <div id="outputArea"></div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("magicForm");
+    const nameInput = document.getElementById("studentName");
+    const finalInput = document.getElementById("finalNumber");
+    const resultBox = document.getElementById("resultBox");
+    const scanText = document.getElementById("scanText");
+    const outputArea = document.getElementById("outputArea");
+    const revealBtn = document.getElementById("revealBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    // उल्टा फ़ॉर्मूला: ((final + 6) / 3) - 4
+    function deduceSecretNumber(finalNum) {
+      const guessed = (finalNum + 6) / 3 - 4;
+      return Number.isInteger(guessed) ? guessed : null;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const rawName = nameInput.value.trim();
+      const displayName = rawName ? rawName : "तुमने";
+      const finalNum = Number(finalInput.value);
+
+      if (Number.isNaN(finalNum)) return;
+
+      revealBtn.disabled = true;
+      resultBox.style.display = "block";
+      outputArea.innerHTML = "";
+
+      const suspenseLines = [
+        "🧠 दिमाग़ की तरंगें स्कैन हो रही हैं...",
+        "🌀 छिपे हुए नंबर का उल्टा हिसाब लगाया जा रहा है...",
+        "✨ सिग्नल लॉक हो गया! यह रहा नतीजा..."
+      ];
+
+      for (const line of suspenseLines) {
+        scanText.textContent = line;
+        await sleep(750);
+      }
+
+      const guessed = deduceSecretNumber(finalNum);
+
+      if (guessed === null) {
+        outputArea.innerHTML = `
+          <p class="error-msg">
+            🤔 अरे! शायद बीच के किसी जोड़ या गुणा में हल्की-सी गड़बड़ हो गई। बच्चे से कहें कि एक बार फिर ध्यान से स्टेप्स पूरा करे!
+          </p>
+        `;
+      } else {
+        outputArea.innerHTML = `
+          <div class="guessed-number">${guessed}</div>
+          <p class="final-msg">
+            🔮 अद्भुत! ${displayName} शुरुआत में <strong>${guessed}</strong> सोचा था!
+          </p>
+        `;
+      }
+
+      revealBtn.disabled = false;
+    });
+
+    resetBtn.addEventListener("click", () => {
+      form.reset();
+      scanText.textContent = "";
+      outputArea.innerHTML = "";
+      resultBox.style.display = "none";
+      finalInput.focus();
+    });
+  </script>
+</body>
+</html>
