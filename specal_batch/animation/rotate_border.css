@@ -1,0 +1,66 @@
+/* apply class and rotate that whose class name is "border gemini_arc-borde" */
+ @property --gemini-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.gemini-arc-border {
+    --gemini-border-size: 2px;
+    --gemini-arc-size: 75deg;
+    --gemini-track: rgba(255, 255, 255, 0.08);
+
+    position: relative;
+    /* अगर एलिमेंट पहले से absolute/fixed/sticky है तो इसे हटा दें */
+}
+
+/* हल्का स्थिर ट्रैक (चाहें तो --gemini-track: transparent कर दें) */ 
+.gemini-arc-border::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: var(--gemini-border-size);
+    background: var(--gemini-track);
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+}
+
+/* घूमने वाला छोटा टुकड़ा */ 
+.gemini-arc-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: var(--gemini-border-size);
+
+    background: conic-gradient(from var(--gemini-angle),
+            transparent 0deg,
+            #4285f4 15deg,
+            #9b72cb 40deg,
+            #d96570 62deg,
+            transparent var(--gemini-arc-size),
+            transparent 360deg);
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+    animation: gemini-arc-spin 2.4s linear infinite;
+}
+
+@keyframes gemini-arc-spin {
+    to {
+        --gemini-angle: 360deg;
+    }
+} 
+ 

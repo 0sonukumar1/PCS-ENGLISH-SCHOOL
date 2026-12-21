@@ -1,0 +1,65 @@
+@property --gemini-angle {
+syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+    }
+
+    .gemini-hover-arc {
+    --gemini-border-size: 2px;
+    --gemini-arc-size: 75deg;
+
+    position: relative;
+    isolation: isolate;
+    }
+
+    .gemini-hover-arc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: var(--gemini-border-size);
+    pointer-events: none;
+    z-index: 1;
+
+    background: conic-gradient(
+    from var(--gemini-angle),
+    transparent 0deg,
+    #4285f4 15deg,
+    #9b72cb 40deg,
+    #d96570 62deg,
+    transparent var(--gemini-arc-size),
+    transparent 360deg
+    );
+
+    -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    --gemini-angle: 0deg;
+    opacity: 0;
+    animation: none;
+    }
+
+    .gemini-hover-arc:hover::before,
+    .gemini-hover-arc:focus-visible::before {
+    opacity: 1;
+    animation: gemini-hover-spin 2.2s linear infinite;
+    }
+
+    @keyframes gemini-hover-spin {
+    from {
+    --gemini-angle: 0deg;
+    }
+    to {
+    --gemini-angle: 360deg;
+    }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+    .gemini-hover-arc:hover::before,
+    .gemini-hover-arc:focus-visible::before {
+    animation: none;
+    }
+    }
