@@ -4,11 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PCS ENGLISH SCHOOL</title>
+    <link rel="stylesheet" href="/specal_batch/animation/custom_detail_tage.css">
     <link rel="stylesheet" href="/specal_batch/animation/rotate_border_hover.css">
     <script src="/netlifyiconjs/netlifyicon.js" defer></script>
         <link rel="shortcut icon" href="/task/PCS_LOGO.jpeg" type="image/x-icon">
     <link rel="stylesheet" href="/zindex/style1.css">
     <style>
+      
       *{font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;}
      .mc_d1{color:navy;#cf4e0e}
       div .mc_d1 button{
@@ -141,7 +143,7 @@
 
 
  
-  <details>
+  <details class="custom-details">
     <summary>Class Wise </summary>
      
 <div class="under_DS">  
@@ -163,7 +165,7 @@
 
 
 
-      <details>
+      <details class="custom-details">
         <summary>Englis Subject</summary>
  
 <div class="under_DS">
@@ -179,7 +181,7 @@
       </div >
     </ol>
       </details>
-<details>
+<details class="custom-details">
   <summary>Math Subject</summary>
 <div class="under_DS">
   <ol>
@@ -203,7 +205,7 @@
 
 
  
-<details>
+<details class="custom-details">
   <summary>Science Subject</summary>
     
 <div class="under_DS">
@@ -214,7 +216,7 @@
 </ol> -->
 </div>
 </details>
-<details style="margin-bottom: 100px;"><summary>Light masic</summary>
+<details style="margin-bottom: 100px;"class="custom-details"><summary>Light masic</summary>
   <div class="under_DS">
   <ol>  
     <li><a href="/specal_batch/animation/paint.html">Paints writeable</a></li>
@@ -302,18 +304,31 @@
       Contact: +91 8873795418,+91 . . . . 804909, 
     </address>
     <br />
-    <p style="background-color: white ;color: black">&copy; copyright 2026</p>
+    <p style="background-color: white ;color: black">&copy; copyright <span id="copy-year"></span></p>
   </div>
 </footer>
     </div>
     
     <!--  -->
     
-    <script>
+    <script>function dateheaders(){ 
+ const startYear = 2025;
+  const currentYear = new Date().getFullYear();
+
+  const formatRange = (start, current) => {
+    if (current <= start) return `${start}`;
+    const shortEnd = String(current % 100).padStart(2, "0"); // 2026 -> "26", 2027 -> "27"
+    return `${start}–${shortEnd}`;
+  };
+
+  document.getElementById("copy-year").textContent = formatRange(startYear, currentYear);
 
 
 
 
+            };
+            function allfunction_controler(){ dateheaders()  }
+           allfunction_controler()
 
 
 
