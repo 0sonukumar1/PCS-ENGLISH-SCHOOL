@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Full-Screen 3D Solar System</title><script src="/netlifyiconjs/netlifyicon.js" defer></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #02040a;
+      color: #f8fafc;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* फ़ुल-स्क्रीन में सिर्फ़ एक छोटा टॉगल बटन */
+    .fab-toggle {
+      position: fixed;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      right: 16px;
+      z-index: 30;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: rgba(8, 14, 28, 0.85);
+      backdrop-filter: blur(10px);
+      color: #e0f2fe;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fab-toggle:active { transform: scale(0.97); }
+
+    /* हल्का बैकड्रॉप (drawer खुला हो तब) */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(2, 4, 10, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* नीचे से खुलने वाला कॉम्पैक्ट पैनल */
+    .sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: rgba(8, 14, 28, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px 20px 0 0;
+      padding: 12px 16px calc(18px + env(safe-area-inset-bottom));
+      transform: translateY(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 68dvh;
+      overflow-y: auto;
+    }
+    .sheet.open {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.45);
+      margin: 0 auto 12px;
+    }
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .sheet-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .close-btn {
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .planet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .planet-btn {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .planet-btn.active {
+      background: #0369a1;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .action-btn {
+      flex: 1 1 120px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .speed-box input {
+      flex: 1;
+      accent-color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <!-- फ़ुल-स्क्रीन टॉगल बटन -->
+  <button id="openSheetBtn" class="fab-toggle" aria-expanded="false">
+    <span>🪐</span>
+    <span id="currentTargetLabel">ग्रह चुनें</span>
+  </button>
+
+  <div id="backdrop" class="backdrop"></div>
+
+  <!-- नीचे से खुलने वाला ड्रॉअर -->
+  <aside id="sheet" class="sheet" aria-label="Planet Controls">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">कैमरा फोकस (चुनते ही बंद होगा)</div>
+      <button id="closeSheetBtn" class="close-btn">बंद करें</button>
+    </div>
+
+    <div id="planetGrid" class="planet-grid"></div>
+
+    <div class="row">
+      <button id="playBtn" class="action-btn">Pause</button>
+      <button id="galBtn" class="action-btn">Galactic Path: ON</button>
+    </div>
+
+    <div class="speed-box">
+      <span>Speed:</span>
+      <input id="speedRange" type="range" min="0.1" max="5" step="0.1" value="1.2" />
+      <span id="speedVal">1.2x</span>
+    </div>
+  </aside>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    // UI Sheet Logic
+    const openSheetBtn = document.getElementById("openSheetBtn");
+    const closeSheetBtn = document.getElementById("closeSheetBtn");
+    const backdrop = document.getElementById("backdrop");
+    const sheet = document.getElementById("sheet");
+    const currentTargetLabel = document.getElementById("currentTargetLabel");
+    const planetGrid = document.getElementById("planetGrid");
+
+    function setSheetOpen(isOpen) {
+      sheet.classList.toggle("open", isOpen);
+      backdrop.classList.toggle("open", isOpen);
+      openSheetBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    openSheetBtn.addEventListener("click", () => setSheetOpen(true));
+    closeSheetBtn.addEventListener("click", () => setSheetOpen(false));
+    backdrop.addEventListener("click", () => setSheetOpen(false));
+
+    // 3D Scene
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x02040a, 0.0032);
+
+    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 1500);
+    camera.position.set(18, 60, 108);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.maxDistance = 360;
+    controls.minDistance = 5;
+
+    scene.add(new THREE.AmbientLight(0x1e293b, 1.7));
+    const sunLight = new THREE.PointLight(0xfff3d1, 6, 420, 0.5);
+    scene.add(sunLight);
+
+    // Stars
+    const starCount = 5000;
+    const starPositions = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      const r = 85 + Math.random() * 340;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(Math.random() * 2 - 1);
+      starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      starPositions[i * 3 + 1] = r * Math.cos(phi);
+      starPositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+    const starfield = new THREE.Points(
+      starGeo,
+      new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.7, transparent: true, opacity: 0.85 })
+    );
+    scene.add(starfield);
+
+    // Sun Galactic Path
+    const sunOrbitRx = 72, sunOrbitRz = 48, sunOrbitSpeed = 0.022;
+    const sunPathPts = [];
+    for (let i = 0; i <= 220; i++) {
+      const t = (i / 220) * Math.PI * 2;
+      sunPathPts.push(new THREE.Vector3(Math.cos(t) * sunOrbitRx, Math.sin(t * 2) * 5, Math.sin(t) * sunOrbitRz));
+    }
+    const sunPathLine = new THREE.LineLoop(
+      new THREE.BufferGeometry().setFromPoints(sunPathPts),
+      new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.35 })
+    );
+    scene.add(sunPathLine);
+
+    // Sun
+    const sunPivot = new THREE.Group();
+    scene.add(sunPivot);
+    const sunMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(3.5, 32, 32),
+      new THREE.MeshBasicMaterial({ color: 0xffa200 })
+    );
+    sunPivot.add(sunMesh);
+
+    const sunGlow = new THREE.Mesh(
+      new THREE.SphereGeometry(4.4, 24, 24),
+      new THREE.MeshBasicMaterial({
+        color: 0xffd000,
+        transparent: true,
+        opacity: 0.25,
+        blending: THREE.AdditiveBlending,
+        side: THREE.BackSide
+      })
+    );
+    sunPivot.add(sunGlow);
+
+    const bodiesData = [
+      { id: "Mercury", label: "बुध", radius: 0.42, a: 6.8,  e: 0.20, inc: 0.12, speed: 1.8,  color: 0xa1a1aa },
+      { id: "Venus",   label: "शुक्र", radius: 0.72, a: 9.6,  e: 0.02, inc: 0.06, speed: 1.3,  color: 0xf59e0b },
+      { id: "Earth",   label: "पृथ्वी", radius: 0.80, a: 13.0, e: 0.02, inc: 0.00, speed: 1.0,  color: 0x38bdf8, hasMoon: true },
+      { id: "Mars",    label: "मंगल", radius: 0.52, a: 16.2, e: 0.09, inc: 0.03, speed: 0.82, color: 0xef4444 },
+      { id: "Jupiter", label: "बृहस्पति", radius: 1.85, a: 21.8, e: 0.05, inc: 0.02, speed: 0.45, color: 0xf59e0b },
+      { id: "Saturn",  label: "शनि", radius: 1.50, a: 27.5, e: 0.05, inc: 0.04, speed: 0.32, color: 0xfde047, hasRings: true },
+      { id: "Uranus",  label: "अरुण", radius: 1.10, a: 33.0, e: 0.04, inc: 0.01, speed: 0.22, color: 0x22d3ee, hasRings: true },
+      { id: "Neptune", label: "वरुण", radius: 1.05, a: 38.0, e: 0.01, inc: 0.03, speed: 0.16, color: 0x3b82f6 },
+      { id: "Pluto",   label: "प्लूटो", radius: 0.35, a: 44.0, e: 0.25, inc: 0.30, speed: 0.11, color: 0x94a3b8 }
+    ];
+
+    const bodyRuntime = bodiesData.map((b) => {
+      const orbitGroup = new THREE.Group();
+      orbitGroup.rotation.x = b.inc;
+      sunPivot.add(orbitGroup);
+
+      const pts = [];
+      for (let i = 0; i <= 160; i++) {
+        const theta = (i / 160) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(theta) * b.a, 0, Math.sin(theta) * b.a * (1 - b.e)));
+      }
+      orbitGroup.add(
+        new THREE.LineLoop(
+          new THREE.BufferGeometry().setFromPoints(pts),
+          new THREE.LineBasicMaterial({ color: b.color, transparent: true, opacity: 0.32 })
+        )
+      );
+
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(b.radius, 28, 28),
+        new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.45, metalness: 0.15 })
+      );
+      orbitGroup.add(mesh);
+
+      if (b.hasRings) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(b.radius * 1.35, b.radius * 2.25, 48),
+          new THREE.MeshBasicMaterial({
+            color: b.color,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.5,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        ring.rotation.x = Math.PI / 2.3;
+        mesh.add(ring);
+      }
+
+      let moon = null;
+      if (b.hasMoon) {
+        moon = new THREE.Mesh(
+          new THREE.SphereGeometry(0.18, 12, 12),
+          new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.8 })
+        );
+        mesh.add(moon);
+      }
+
+      const trailPoints = [];
+      const trailLine = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(trailPoints),
+        new THREE.LineBasicMaterial({ color: b.color, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending })
+      );
+      scene.add(trailLine);
+
+      return { ...b, mesh, moon, trailPoints, trailLine, angle: Math.random() * Math.PI * 2 };
+    });
+
+    // Planet Selector Buttons (auto-close sheet on selection)
+    let cameraTarget = "free";
+    const focusOptions = [
+      { id: "free", label: "Free View" },
+      { id: "Sun", label: "सूर्य" },
+      ...bodiesData.map((b) => ({ id: b.id, label: b.label }))
+    ];
+
+    const buttons = focusOptions.map((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "planet-btn" + (opt.id === "free" ? " active" : "");
+      btn.textContent = opt.label;
+      btn.addEventListener("click", () => {
+        cameraTarget = opt.id;
+        currentTargetLabel.textContent = opt.id === "free" ? "ग्रह चुनें" : opt.label;
+        buttons.forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        setSheetOpen(false); // चुनते ही पैनल बंद
+      });
+      planetGrid.appendChild(btn);
+      return btn;
+    });
+
+    let running = true;
+    let speedMultiplier = 1.2;
+    let galacticMotionOn = true;
+    let sunAngle = 0;
+
+    const playBtn = document.getElementById("playBtn");
+    const galBtn = document.getElementById("galBtn");
+    const speedRange = document.getElementById("speedRange");
+    const speedVal = document.getElementById("speedVal");
+
+    playBtn.addEventListener("click", () => {
+      running = !running;
+      playBtn.textContent = running ? "Pause" : "Play";
+    });
+
+    galBtn.addEventListener("click", () => {
+      galacticMotionOn = !galacticMotionOn;
+      galBtn.textContent = `Galactic Path: ${galacticMotionOn ? "ON" : "OFF"}`;
+      sunPathLine.visible = galacticMotionOn;
+      if (!galacticMotionOn) sunPivot.position.set(0, 0, 0);
+    });
+
+    speedRange.addEventListener("input", () => {
+      speedMultiplier = Number(speedRange.value);
+      speedVal.textContent = `${speedMultiplier.toFixed(1)}x`;
+    });
+
+    const clock = new THREE.Clock();
+    const tempPos = new THREE.Vector3();
+
+    function animate() {
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      if (running) {
+        const s = dt * speedMultiplier;
+        if (galacticMotionOn) {
+          sunAngle += s * sunOrbitSpeed;
+          sunPivot.position.set(
+            Math.cos(sunAngle) * sunOrbitRx,
+            Math.sin(sunAngle * 2) * 5,
+            Math.sin(sunAngle) * sunOrbitRz
+          );
+        }
+        sunLight.position.copy(sunPivot.position);
+        sunMesh.rotation.y += s * 0.35;
+        sunGlow.scale.setScalar(1 + Math.sin(elapsed * 2) * 0.03);
+        starfield.rotation.y += s * 0.005;
+
+        for (const item of bodyRuntime) {
+          item.angle += s * item.speed;
+          item.mesh.position.set(
+            Math.cos(item.angle) * item.a,
+            0,
+            Math.sin(item.angle) * item.a * (1 - item.e)
+          );
+          item.mesh.rotation.y += s * 0.9;
+
+          if (item.moon) {
+            item.moon.position.set(Math.cos(elapsed * 2.5) * 1.6, 0.1, Math.sin(elapsed * 2.5) * 1.6);
+          }
+
+          item.mesh.getWorldPosition(tempPos);
+          item.trailPoints.push(tempPos.clone());
+          if (item.trailPoints.length > 42) item.trailPoints.shift();
+          item.trailLine.geometry.setFromPoints(item.trailPoints);
+        }
+      }
+
+      if (cameraTarget !== "free") {
+        if (cameraTarget === "Sun") {
+          tempPos.copy(sunPivot.position);
+        } else {
+          const found = bodyRuntime.find((b) => b.id === cameraTarget);
+          if (found) found.mesh.getWorldPosition(tempPos);
+        }
+        const desiredCam = tempPos.clone().add(new THREE.Vector3(0, 12, 22));
+        camera.position.lerp(desiredCam, 0.06);
+        controls.target.lerp(tempPos, 0.08);
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

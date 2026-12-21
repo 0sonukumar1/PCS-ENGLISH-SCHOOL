@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realistic 3D Motion Objects (28 Cards • Default ON)</title><script src="/netlifyiconjs/netlifyicon.js" defer></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #070b16;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+    }
+    header {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      max-width: 1240px;
+      margin: 0 auto 24px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .controls { display: flex; gap: 10px; }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn-master { background: #38bdf8; color: #082f49; }
+    .on { background: #22c55e; color: #052e16; }
+    .off { background: #ef4444; color: #fff; }
+
+    .grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: radial-gradient(circle at 50% 25%, #1e293b, #060913 78%);
+      overflow: hidden;
+    }
+    .stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .meta {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 style="font-size: 18px;">Realistic 3D Motion Gallery (28 Cards • All Default ON)</h1>
+      <p style="font-size: 12px; opacity: 0.78;">Original 8 unchanged + 20 new realistic motion objects • हर कार्ड का ON/OFF</p>
+    </div>
+    <div class="controls">
+      <button id="allOnBtn" class="btn-master" type="button">All ON</button>
+      <button id="allOffBtn" class="off" type="button">All OFF</button>
+    </div>
+  </header>
+
+  <main id="grid" class="grid"></main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+
+    const items = [
+      // Original 8 (unchanged)
+      { id: "heli", name: "1. Realistic Helicopter", sub: "Cockpit, skids, 4-blade & tail rotor", type: "heli" },
+      { id: "jet", name: "2. Passenger Jet Plane", sub: "Swept wings, twin engines, nav lights", type: "jet" },
+      { id: "rocket", name: "3. Orbital Rocket", sub: "Nose cone, fins, animated plasma flame", type: "rocket" },
+      { id: "turbine", name: "4. Wind Turbine", sub: "Tapered tower, nacelle, pitch blades", type: "turbine" },
+      { id: "radar", name: "5. Radar Dish", sub: "Parabolic dish, feed arm, sweep", type: "radar" },
+      { id: "gyro", name: "6. Precision Gyroscope", sub: "3-axis gimbal rings + core", type: "gyro" },
+      { id: "pendulum", name: "7. Brass Pendulum", sub: "Escapement swing & balance bob", type: "pendulum" },
+      { id: "wheel", name: "8. Observation Wheel", sub: "Spokes, cabins, smooth rotation", type: "wheel" },
+
+      // 20 new realistic motion objects
+      { id: "drone", name: "9. Quadcopter Drone", sub: "Carbon arms, 4 spinning rotors, hover", type: "drone" },
+      { id: "satellite", name: "10. Solar Satellite", sub: "Bus body, solar wings, dish sweep", type: "satellite" },
+      { id: "sub", name: "11. Deep Submarine", sub: "Conning tower, periscope, stern prop", type: "sub" },
+      { id: "ship", name: "12. Cargo Vessel", sub: "Hull, bridge, containers, sway", type: "ship" },
+      { id: "rover", name: "13. Mars Rover", sub: "6 wheels, mast camera, suspension", type: "rover" },
+      { id: "gearbox", name: "14. Planetary Gearbox", sub: "Ring gear, sun gear, meshing teeth", type: "gearbox" },
+      { id: "crank", name: "15. Engine Crankshaft", sub: "Flywheel, pistons, reciprocating stroke", type: "crank" },
+      { id: "pulley", name: "16. Hoist Pulley", sub: "Sheave wheel, frame, cable lift", type: "pulley" },
+      { id: "clock", name: "17. Regulator Clock", sub: "Bezel, hour & minute hands", type: "clock" },
+      { id: "compass", name: "18. Marine Compass", sub: "Brass rim, cardinal needle oscillation", type: "compass" },
+      { id: "hourglass", name: "19. Chrono Hourglass", sub: "Glass bulbs, frame, precession", type: "hourglass" },
+      { id: "lamp", name: "20. Filament Lamp", sub: "Socket, glowing core, pulse", type: "lamp" },
+      { id: "lighthouse", name: "21. Coastal Lighthouse", sub: "Tower, lantern room, rotating beam", type: "lighthouse" },
+      { id: "carousel", name: "22. Fair Carousel", sub: "Canopy, pillars, rotating deck", type: "carousel" },
+      { id: "atom", name: "23. Fusion Reactor", sub: "Magnetic rings, plasma core", type: "atom" },
+      { id: "saturn", name: "24. Ringed Planet", sub: "Atmosphere sphere, tilted rings", type: "saturn" },
+      { id: "helix", name: "25. Helical Coil", sub: "Spring turns, axial rotation", type: "helix" },
+      { id: "prop", name: "26. Aero Propeller", sub: "Spinner hub, scimitar blades", type: "prop" },
+      { id: "equalizer", name: "27. Spectrum Bars", sub: "3D acoustic bars, live wave", type: "equalizer" },
+      { id: "vortex", name: "28. Turbine Vortex", sub: "Concentric rings, swirl motion", type: "vortex" }
+    ];
+
+    const POOL_SIZE = 4;
+    const pool = Array.from({ length: POOL_SIZE }, () => {
+      const c = document.createElement("canvas");
+      const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true });
+      r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      r.toneMapping = THREE.ACESFilmicToneMapping;
+      r.toneMappingExposure = 1.15;
+      return { canvas: c, renderer: r, owner: null };
+    });
+
+    function makeMetal(color, metalness = 0.75, roughness = 0.28) {
+      return new THREE.MeshStandardMaterial({ color, metalness, roughness });
+    }
+
+    function buildModel(type) {
+      const root = new THREE.Group();
+      const anim = {};
+
+      if (type === "heli") {
+        const heli = new THREE.Group();
+        const hullMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, metalness: 0.35, roughness: 0.25 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.9, roughness: 0.08 });
+        const darkMat = makeMetal(0x1e293b, 0.7, 0.35);
+
+        const cabin = new THREE.Mesh(new THREE.CapsuleGeometry(0.36, 0.62, 12, 20), hullMat);
+        cabin.rotation.z = Math.PI / 2;
+        cabin.position.set(0.18, 0.02, 0);
+
+        const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.33, 20, 16), glassMat);
+        canopy.scale.set(1.15, 0.85, 0.92);
+        canopy.position.set(0.56, 0.06, 0);
+
+        const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.14, 1.25, 16), hullMat);
+        boom.rotation.z = Math.PI / 2;
+        boom.position.set(-0.92, 0.08, 0);
+
+        const tailFin = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.42, 0.05), makeMetal(0xf97316, 0.3, 0.4));
+        tailFin.position.set(-1.46, 0.24, 0);
+
+        const tailRotor = new THREE.Group();
+        tailRotor.position.set(-1.52, 0.28, 0.08);
+        const trBlade = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.34, 0.02), darkMat);
+        tailRotor.add(trBlade);
+
+        for (const z of [-0.28, 0.28]) {
+          const skid = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.05, 10), darkMat);
+          skid.rotation.z = Math.PI / 2;
+          skid.position.set(0.12, -0.52, z);
+          const strut1 = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.26, 8), darkMat);
+          strut1.position.set(0.36, -0.39, z);
+          const strut2 = strut1.clone();
+          strut2.position.x = -0.14;
+          heli.add(skid, strut1, strut2);
+        }
+
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 0.34, 12), darkMat);
+        mast.position.set(0.14, 0.48, 0);
+        const mainRotor = new THREE.Group();
+        mainRotor.position.set(0.14, 0.64, 0);
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.1, 16), makeMetal(0x94a3b8));
+        mainRotor.add(hub);
+
+        for (let i = 0; i < 4; i++) {
+          const arm = new THREE.Group();
+          arm.rotation.y = (i * Math.PI) / 2;
+          const blade = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.02, 0.11), darkMat);
+          blade.position.set(0.62, 0, 0);
+          blade.rotation.x = 0.12;
+          const tip = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.024, 0.11), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+          tip.position.set(1.16, 0, 0);
+          arm.add(blade, tip);
+          mainRotor.add(arm);
+        }
+
+        heli.add(cabin, canopy, boom, tailFin, tailRotor, mast, mainRotor);
+        root.add(heli);
+        anim.craft = heli;
+        anim.mainRotor = mainRotor;
+        anim.tailRotor = tailRotor;
+      } else if (type === "jet") {
+        const plane = new THREE.Group();
+        const fuselageMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.25, roughness: 0.22 });
+        const accentMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.3, roughness: 0.3 });
+        const engineMat = makeMetal(0x475569, 0.85, 0.25);
+
+        const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 1.45, 12, 24), fuselageMat);
+        body.rotation.z = Math.PI / 2;
+
+        const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.246, 0.246, 0.22, 24), accentMat);
+        stripe.rotation.z = Math.PI / 2;
+        stripe.position.x = -0.35;
+
+        const wings = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.04, 2.15), fuselageMat);
+        wings.position.set(0.05, -0.04, 0);
+        wings.rotation.y = 0.14;
+
+        const tailVert = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.56, 0.04), accentMat);
+        tailVert.position.set(-0.92, 0.28, 0);
+        tailVert.rotation.z = -0.35;
+
+        const hStab = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.03, 0.78), fuselageMat);
+        hStab.position.set(-0.96, 0.08, 0);
+
+        for (const z of [-0.62, 0.62]) {
+          const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.42, 16), engineMat);
+          pod.rotation.z = Math.PI / 2;
+          pod.position.set(0.12, -0.22, z);
+          plane.add(pod);
+        }
+
+        const navL = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+        navL.position.set(-0.02, -0.04, -1.08);
+        const navR = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
+        navR.position.set(-0.02, -0.04, 1.08);
+
+        plane.add(body, stripe, wings, tailVert, hStab, navL, navR);
+        plane.rotation.y = -0.45;
+        root.add(plane);
+        anim.plane = plane;
+      } else if (type === "rocket") {
+        const rocket = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 1.35, 24), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.35, roughness: 0.25 }));
+        const nose = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.56, 24), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.35 }));
+        nose.position.y = 0.95;
+
+        for (let i = 0; i < 4; i++) {
+          const fin = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.44, 0.28), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
+          const a = (i * Math.PI) / 2;
+          fin.position.set(Math.cos(a) * 0.32, -0.48, Math.sin(a) * 0.32);
+          fin.rotation.y = -a;
+          rocket.add(fin);
+        }
+
+        const flame = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.72, 16), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+        flame.rotation.x = Math.PI;
+        flame.position.y = -1.02;
+
+        rocket.add(body, nose, flame);
+        root.add(rocket);
+        anim.rocket = rocket;
+        anim.flame = flame;
+      } else if (type === "turbine") {
+        const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.2, 1.65, 20), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35 }));
+        tower.position.y = -0.35;
+        const nacelle = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.22, 0.22), makeMetal(0xcbd5e1, 0.5, 0.3));
+        nacelle.position.set(-0.08, 0.52, 0);
+
+        const rotor = new THREE.Group();
+        rotor.position.set(0.16, 0.52, 0.04);
+        for (let i = 0; i < 3; i++) {
+          const p = new THREE.Group();
+          p.rotation.z = (i * Math.PI * 2) / 3;
+          const blade = new THREE.Mesh(new THREE.ConeGeometry(0.08, 1.05, 8), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+          blade.position.y = 0.54;
+          blade.rotation.y = 0.35;
+          p.add(blade);
+          rotor.add(p);
+        }
+        root.add(tower, nacelle, rotor);
+        anim.rotor = rotor;
+      } else if (type === "radar") {
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.35, 20), makeMetal(0x334155));
+        base.position.y = -0.78;
+        const head = new THREE.Group();
+        head.position.y = -0.25;
+        const dish = new THREE.Mesh(new THREE.SphereGeometry(0.75, 24, 16, 0, Math.PI, 0, Math.PI * 0.55), makeMetal(0x38bdf8, 0.65, 0.25));
+        dish.rotation.x = Math.PI / 2;
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.72, 8), makeMetal(0xe2e8f0));
+        arm.rotation.x = Math.PI / 2;
+        arm.position.z = 0.36;
+        head.add(dish, arm);
+        root.add(base, head);
+        anim.radar = head;
+      } else if (type === "gyro") {
+        const g = new THREE.Group();
+        const r1 = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.055, 16, 48), makeMetal(0x38bdf8, 0.85, 0.2));
+        const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.05, 16, 48), makeMetal(0xfacc15, 0.85, 0.22));
+        r2.rotation.x = Math.PI / 2;
+        const r3 = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.045, 16, 48), makeMetal(0x22c55e, 0.85, 0.22));
+        r3.rotation.y = Math.PI / 2;
+        const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 1), makeMetal(0xf43f5e, 0.9, 0.15));
+        g.add(r1, r2, r3, core);
+        root.add(g);
+        anim.gyro = g;
+        anim.core = core;
+      } else if (type === "pendulum") {
+        const frame = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.06, 14, 42), makeMetal(0x94a3b8, 0.7, 0.3));
+        const pivot = new THREE.Group();
+        pivot.position.y = 0.65;
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.15, 10), makeMetal(0xe2e8f0, 0.9, 0.2));
+        rod.position.y = -0.58;
+        const bob = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.08, 24), makeMetal(0xf59e0b, 0.9, 0.2));
+        bob.rotation.x = Math.PI / 2;
+        bob.position.y = -1.16;
+        pivot.add(rod, bob);
+        root.add(frame, pivot);
+        anim.pivot = pivot;
+      } else if (type === "wheel") {
+        const wheel = new THREE.Group();
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.045, 12, 48), makeMetal(0xf472b6, 0.75, 0.25));
+        wheel.add(rim);
+        for (let i = 0; i < 8; i++) {
+          const a = (i * Math.PI) / 4;
+          const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 1.72, 8), makeMetal(0xcbd5e1));
+          spoke.rotation.z = a;
+          const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.18, 0.18), new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 }));
+          cabin.position.set(Math.cos(a) * 0.86, Math.sin(a) * 0.86, 0);
+          wheel.add(spoke, cabin);
+        }
+        root.add(wheel);
+        anim.wheel = wheel;
+      } else if (type === "drone") {
+        const drone = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.42, 8, 16), makeMetal(0x1e293b, 0.7, 0.25));
+        body.rotation.z = Math.PI / 2;
+        drone.add(body);
+        const props = [];
+        for (const [x, z] of [[-0.65, -0.52], [0.65, -0.52], [-0.65, 0.52], [0.65, 0.52]]) {
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.85, 8), makeMetal(0x64748b));
+          arm.rotation.z = Math.PI / 2;
+          arm.rotation.y = Math.atan2(z, x);
+          arm.position.set(x * 0.5, 0, z * 0.5);
+          const prop = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.02, 0.08), new THREE.MeshBasicMaterial({ color: 0x22d3ee }));
+          prop.position.set(x, 0.14, z);
+          drone.add(arm, prop);
+          props.push(prop);
+        }
+        root.add(drone);
+        anim.drone = drone;
+        anim.props = props;
+      } else if (type === "satellite") {
+        const sat = new THREE.Group();
+        const bus = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.52, 0.52), makeMetal(0xfacc15, 0.85, 0.22));
+        const panelMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.6, roughness: 0.2 });
+        const p1 = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.04, 0.44), panelMat);
+        p1.position.x = 0.92;
+        const p2 = p1.clone();
+        p2.position.x = -0.92;
+        const dish = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 12, 0, Math.PI), makeMetal(0xe2e8f0));
+        dish.rotation.x = Math.PI / 2;
+        dish.position.set(0, -0.36, 0);
+        sat.add(bus, p1, p2, dish);
+        root.add(sat);
+        anim.sat = sat;
+      } else if (type === "sub") {
+        const sub = new THREE.Group();
+        const hull = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 1.35, 12, 24), makeMetal(0x334155, 0.7, 0.3));
+        hull.rotation.z = Math.PI / 2;
+        const tower = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.38, 0.24), makeMetal(0x475569, 0.7, 0.3));
+        tower.position.set(0.05, 0.42, 0);
+        const prop = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.44, 0.14), makeMetal(0xf59e0b, 0.85, 0.2));
+        prop.position.set(-1.08, 0, 0);
+        sub.add(hull, tower, prop);
+        root.add(sub);
+        anim.sub = sub;
+        anim.subProp = prop;
+      } else if (type === "ship") {
+        const ship = new THREE.Group();
+        const hull = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.36, 0.62), new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.45 }));
+        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.42, 0.52), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
+        bridge.position.set(-0.62, 0.36, 0);
+        const c1 = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.28, 0.46), new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
+        c1.position.set(0.25, 0.3, 0);
+        ship.add(hull, bridge, c1);
+        root.add(ship);
+        anim.ship = ship;
+      } else if (type === "rover") {
+        const rover = new THREE.Group();
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.26, 0.65), makeMetal(0xe2e8f0, 0.5, 0.35));
+        deck.position.y = 0.22;
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.55, 10), makeMetal(0x94a3b8));
+        mast.position.set(0.38, 0.58, 0);
+        const cam = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.16), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
+        cam.position.set(0.38, 0.86, 0);
+        rover.add(deck, mast, cam);
+        const wheels = [];
+        for (const x of [-0.42, 0, 0.42]) {
+          for (const z of [-0.38, 0.38]) {
+            const w = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.14, 16), makeMetal(0x1e293b, 0.4, 0.6));
+            w.rotation.x = Math.PI / 2;
+            w.position.set(x, -0.05, z);
+            rover.add(w);
+            wheels.push(w);
+          }
+        }
+        root.add(rover);
+        anim.wheels = wheels;
+      } else if (type === "gearbox") {
+        const gb = new THREE.Group();
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.14, 12, 32), makeMetal(0x64748b, 0.8, 0.25));
+        const sun = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.22, 16), makeMetal(0xf59e0b, 0.85, 0.2));
+        sun.rotation.x = Math.PI / 2;
+        gb.add(ring, sun);
+        const planets = [];
+        for (let i = 0; i < 3; i++) {
+          const p = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.2, 14), makeMetal(0x38bdf8, 0.85, 0.2));
+          p.rotation.x = Math.PI / 2;
+          const a = (i * Math.PI * 2) / 3;
+          p.position.set(Math.cos(a) * 0.52, Math.sin(a) * 0.52, 0);
+          gb.add(p);
+          planets.push(p);
+        }
+        root.add(gb);
+        anim.gb = gb;
+        anim.planets = planets;
+      } else if (type === "crank") {
+        const flywheel = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.11, 14, 36), makeMetal(0x475569, 0.85, 0.22));
+        const rod = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.15, 0.16), makeMetal(0xf59e0b, 0.8, 0.25));
+        rod.position.y = 0.22;
+        root.add(flywheel, rod);
+        anim.flywheel = flywheel;
+        anim.rod = rod;
+      } else if (type === "pulley") {
+        const wheel = new THREE.Group();
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.09, 14, 32), makeMetal(0x38bdf8, 0.8, 0.25));
+        wheel.add(rim);
+        for (let i = 0; i < 4; i++) {
+          const s = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.1, 0.06), makeMetal(0xe2e8f0));
+          s.rotation.z = (i * Math.PI) / 4;
+          wheel.add(s);
+        }
+        const weight = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.34, 18), makeMetal(0xf97316, 0.6, 0.35));
+        weight.position.set(0.58, -0.95, 0);
+        root.add(wheel, weight);
+        anim.pulleyWheel = wheel;
+        anim.weight = weight;
+      } else if (type === "clock") {
+        const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.08, 14, 42), makeMetal(0xcbd5e1, 0.85, 0.2));
+        const hPivot = new THREE.Group();
+        const hHand = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.46, 0.04), makeMetal(0x38bdf8));
+        hHand.position.y = 0.21;
+        hPivot.add(hHand);
+        const mPivot = new THREE.Group();
+        const mHand = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.68, 0.04), makeMetal(0xfacc15));
+        mHand.position.y = 0.32;
+        mPivot.add(mHand);
+        root.add(bezel, hPivot, mPivot);
+        anim.hPivot = hPivot;
+        anim.mPivot = mPivot;
+      } else if (type === "compass") {
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.08, 14, 42), makeMetal(0xf59e0b, 0.9, 0.18));
+        const needle = new THREE.Group();
+        const n = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.72, 12), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+        n.position.y = 0.3;
+        const s = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.72, 12), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+        s.rotation.x = Math.PI;
+        s.position.y = -0.3;
+        needle.add(n, s);
+        root.add(rim, needle);
+        anim.needle = needle;
+      } else if (type === "hourglass") {
+        const hg = new THREE.Group();
+        const glass = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, roughness: 0.1, transmission: 0.4, transparent: true, opacity: 0.75 });
+        const top = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.72, 24), glass);
+        top.rotation.x = Math.PI;
+        top.position.y = 0.38;
+        const bot = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.72, 24), new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.4 }));
+        bot.position.y = -0.38;
+        hg.add(top, bot);
+        root.add(hg);
+        anim.hg = hg;
+      } else if (type === "lamp") {
+        const mat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 2.2 });
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.54, 24, 24), mat);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.34, 16), makeMetal(0x64748b, 0.85, 0.25));
+        cap.position.y = -0.64;
+        root.add(bulb, cap);
+        anim.bulbMat = mat;
+      } else if (type === "lighthouse") {
+        const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.42, 1.45, 20), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+        const beam = new THREE.Group();
+        beam.position.y = 0.72;
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.05, 18, 1, true), new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.65 }));
+        cone.rotation.z = Math.PI / 2;
+        cone.position.x = 0.52;
+        beam.add(cone);
+        root.add(tower, beam);
+        anim.beam = beam;
+      } else if (type === "carousel") {
+        const c = new THREE.Group();
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(0.92, 0.38, 24), new THREE.MeshStandardMaterial({ color: 0xf43f5e }));
+        roof.position.y = 0.58;
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.88, 0.14, 24), makeMetal(0x38bdf8));
+        base.position.y = -0.56;
+        c.add(roof, base);
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 2;
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.05, 8), makeMetal(0xfacc15));
+          pole.position.set(Math.cos(a) * 0.62, 0, Math.sin(a) * 0.62);
+          c.add(pole);
+        }
+        root.add(c);
+        anim.carousel = c;
+      } else if (type === "atom") {
+        const core = new THREE.Mesh(new THREE.SphereGeometry(0.28, 20, 20), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.6 }));
+        const g = new THREE.Group();
+        for (let i = 0; i < 3; i++) {
+          const r = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.035, 12, 48), makeMetal(0x38bdf8, 0.7, 0.25));
+          r.rotation.set(i * 1.05, i * 0.6, 0);
+          g.add(r);
+        }
+        root.add(core, g);
+        anim.atom = g;
+      } else if (type === "saturn") {
+        const g = new THREE.Group();
+        const p = new THREE.Mesh(new THREE.SphereGeometry(0.54, 24, 24), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.45 }));
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.1, 14, 48), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.35 }));
+        ring.rotation.x = Math.PI / 2.5;
+        g.add(p, ring);
+        root.add(g);
+        anim.saturn = g;
+      } else if (type === "helix") {
+        const g = new THREE.Group();
+        for (let i = 0; i < 6; i++) {
+          const t = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.055, 12, 32), makeMetal(0x34d399, 0.8, 0.25));
+          t.rotation.x = Math.PI / 2;
+          t.position.y = (i - 2.5) * 0.22;
+          g.add(t);
+        }
+        root.add(g);
+        anim.helix = g;
+      } else if (type === "prop") {
+        const g = new THREE.Group();
+        const spinner = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.45, 18), makeMetal(0xef4444, 0.7, 0.3));
+        spinner.rotation.x = Math.PI / 2;
+        spinner.position.z = 0.22;
+        g.add(spinner);
+        for (let i = 0; i < 3; i++) {
+          const b = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.35, 0.04), makeMetal(0x1e293b, 0.8, 0.25));
+          b.rotation.z = (i * Math.PI) / 3;
+          g.add(b);
+        }
+        root.add(g);
+        anim.prop = g;
+      } else if (type === "equalizer") {
+        const bars = [];
+        for (let i = 0; i < 7; i++) {
+          const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.9, 0.22), new THREE.MeshStandardMaterial({ color: 0x818cf8, metalness: 0.4, roughness: 0.3 }));
+          b.position.x = (i - 3) * 0.28;
+          root.add(b);
+          bars.push(b);
+        }
+        anim.bars = bars;
+      } else {
+        const g = new THREE.Group();
+        for (let i = 0; i < 4; i++) {
+          const r = new THREE.Mesh(new THREE.TorusGeometry(0.32 + i * 0.18, 0.045, 12, 36), makeMetal(0x38bdf8, 0.8, 0.2));
+          r.rotation.x = Math.PI / 2.2;
+          r.position.y = (i - 1.5) * 0.22;
+          g.add(r);
+        }
+        root.add(g);
+        anim.vortex = g;
+      }
+
+      return { root, anim };
+    }
+
+    const grid = document.getElementById("grid");
+    const controllers = [];
+
+    items.forEach((item, idx) => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const stage = document.createElement("div");
+      stage.className = "stage";
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+
+      const info = document.createElement("div");
+      const title = document.createElement("div");
+      title.className = "title";
+      title.textContent = item.name;
+      const sub = document.createElement("div");
+      sub.className = "sub";
+      sub.textContent = item.sub;
+      info.append(title, sub);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "on";
+      btn.textContent = "ON";
+
+      meta.append(info, btn);
+      card.append(stage, meta);
+      grid.appendChild(card);
+
+      const scene = new THREE.Scene();
+      scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+      const key = new THREE.DirectionalLight(0xffffff, 1.8);
+      key.position.set(3, 5, 4);
+      const rim = new THREE.DirectionalLight(0x38bdf8, 0.8);
+      rim.position.set(-4, -2, -3);
+      scene.add(key, rim);
+
+      const camera = new THREE.PerspectiveCamera(42, 275 / 230, 0.1, 60);
+      camera.position.set(0.35, 0.55, 3.6);
+      camera.lookAt(0, 0.05, 0);
+
+      const { root, anim } = buildModel(item.type);
+      scene.add(root);
+
+      const ctrl = {
+        stage,
+        scene,
+        camera,
+        anim,
+        isOn: true,
+        power: 1,
+        t: idx * 0.8,
+        slot: null,
+        setOn(val) {
+          this.isOn = val;
+          btn.textContent = val ? "ON" : "OFF";
+          btn.className = val ? "on" : "off";
+        }
+      };
+
+      btn.addEventListener("click", () => ctrl.setOn(!ctrl.isOn));
+      controllers.push(ctrl);
+    });
+
+    document.getElementById("allOnBtn").addEventListener("click", () => controllers.forEach((c) => c.setOn(true)));
+    document.getElementById("allOffBtn").addEventListener("click", () => controllers.forEach((c) => c.setOn(false)));
+
+    function attachSlot(ctrl, slot) {
+      if (ctrl.slot === slot) return;
+      if (slot.owner && slot.owner !== ctrl) slot.owner.slot = null;
+      ctrl.slot = slot;
+      slot.owner = ctrl;
+      if (slot.canvas.parentElement !== ctrl.stage) {
+        ctrl.stage.innerHTML = "";
+        ctrl.stage.appendChild(slot.canvas);
+      }
+      const w = ctrl.stage.clientWidth || 275;
+      const h = ctrl.stage.clientHeight || 230;
+      ctrl.camera.aspect = w / h;
+      ctrl.camera.updateProjectionMatrix();
+      slot.renderer.setSize(w, h, false);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      for (const c of controllers) {
+        const target = c.isOn ? 1 : 0;
+        c.power += (target - c.power) * 0.06;
+        c.t += 0.06 * c.power;
+
+        const { anim } = c;
+        if (anim.mainRotor) anim.mainRotor.rotation.y += 0.42 * c.power;
+        if (anim.tailRotor) anim.tailRotor.rotation.x += 0.65 * c.power;
+        if (anim.craft) {
+          anim.craft.position.y = Math.sin(c.t * 1.4) * 0.1 * c.power;
+          anim.craft.rotation.z = Math.sin(c.t * 1.1) * 0.05 * c.power;
+        }
+        if (anim.plane) {
+          anim.plane.position.y = Math.sin(c.t * 1.2) * 0.12 * c.power;
+          anim.plane.rotation.x = Math.sin(c.t * 1.2) * 0.08 * c.power;
+        }
+        if (anim.rocket && anim.flame) {
+          anim.rocket.position.y = Math.sin(c.t * 1.8) * 0.12 * c.power;
+          const fs = 0.65 + Math.abs(Math.sin(c.t * 6.5)) * 0.75 * c.power;
+          anim.flame.scale.set(1, Math.max(0.1, fs), 1);
+        }
+        if (anim.rotor) anim.rotor.rotation.x -= 0.08 * c.power;
+        if (anim.radar) anim.radar.rotation.y += 0.06 * c.power;
+        if (anim.gyro) {
+          anim.gyro.rotation.x += 0.025 * c.power;
+          anim.gyro.rotation.y += 0.04 * c.power;
+        }
+        if (anim.core) anim.core.rotation.y -= 0.12 * c.power;
+        if (anim.pivot) anim.pivot.rotation.z = Math.sin(c.t * 1.5) * 0.55 * c.power;
+        if (anim.wheel) anim.wheel.rotation.z -= 0.03 * c.power;
+
+        if (anim.drone) anim.drone.position.y = Math.sin(c.t * 1.7) * 0.12 * c.power;
+        if (anim.props) for (const p of anim.props) p.rotation.y += 0.5 * c.power;
+        if (anim.sat) { anim.sat.rotation.y += 0.03 * c.power; anim.sat.rotation.x += 0.015 * c.power; }
+        if (anim.sub) anim.sub.position.y = Math.sin(c.t * 1.2) * 0.09 * c.power;
+        if (anim.subProp) anim.subProp.rotation.x += 0.35 * c.power;
+        if (anim.ship) { anim.ship.rotation.z = Math.sin(c.t * 1.3) * 0.06 * c.power; anim.ship.rotation.x = Math.cos(c.t * 1.1) * 0.04 * c.power; }
+        if (anim.wheels) for (const w of anim.wheels) w.rotation.y += 0.12 * c.power;
+        if (anim.gb) anim.gb.rotation.z += 0.025 * c.power;
+        if (anim.planets) for (const p of anim.planets) p.rotation.y -= 0.1 * c.power;
+        if (anim.flywheel) anim.flywheel.rotation.z += 0.09 * c.power;
+        if (anim.rod) anim.rod.rotation.z = Math.sin(c.t * 2.2) * 0.35 * c.power;
+        if (anim.pulleyWheel) anim.pulleyWheel.rotation.z -= 0.05 * c.power;
+        if (anim.weight) anim.weight.position.y = -0.95 + Math.sin(c.t * 1.4) * 0.14 * c.power;
+        if (anim.hPivot && anim.mPivot) { anim.hPivot.rotation.z -= 0.015 * c.power; anim.mPivot.rotation.z -= 0.1 * c.power; }
+        if (anim.needle) anim.needle.rotation.z = Math.sin(c.t * 1.2) * 0.85 * c.power;
+        if (anim.hg) anim.hg.rotation.y += 0.03 * c.power;
+        if (anim.bulbMat) anim.bulbMat.emissiveIntensity = 0.2 + 2.1 * c.power;
+        if (anim.beam) anim.beam.rotation.y += 0.09 * c.power;
+        if (anim.carousel) anim.carousel.rotation.y += 0.04 * c.power;
+        if (anim.atom) { anim.atom.rotation.y += 0.045 * c.power; anim.atom.rotation.x += 0.02 * c.power; }
+        if (anim.saturn) anim.saturn.rotation.y += 0.035 * c.power;
+        if (anim.helix) anim.helix.rotation.y += 0.06 * c.power;
+        if (anim.prop) anim.prop.rotation.z -= 0.35 * c.power;
+        if (anim.bars) anim.bars.forEach((b, i) => { b.scale.y = Math.max(0.15, 0.35 + Math.abs(Math.sin(c.t * 1.8 + i * 0.6)) * 1.3 * c.power); });
+        if (anim.vortex) anim.vortex.rotation.y += 0.07 * c.power;
+      }
+
+      const visible = controllers
+        .map((c) => ({ c, r: c.stage.getBoundingClientRect() }))
+        .filter(({ r }) => r.bottom > -40 && r.top < window.innerHeight + 40)
+        .slice(0, POOL_SIZE);
+
+      let idx = 0;
+      for (const { c } of visible) {
+        const slot = c.slot && c.slot.owner === c ? c.slot : pool[idx % POOL_SIZE];
+        attachSlot(c, slot);
+        slot.renderer.render(c.scene, c.camera);
+        idx++;
+      }
+    }
+    animate();
+  </script>
+</body>
+</html>

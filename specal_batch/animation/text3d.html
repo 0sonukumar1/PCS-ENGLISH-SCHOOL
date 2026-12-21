@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live 3D Text Generator</title><script src="/netlifyiconjs/netlifyicon.js" defer></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #070b16;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 16px;
+    }
+    .panel {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    input[type="text"] {
+      flex: 1 1 280px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #0b1224;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #38bdf8;
+    }
+    label {
+      font-size: 13px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      background: #38bdf8;
+      color: #082f49;
+    }
+    button.off {
+      background: #334155;
+      color: #e2e8f0;
+    }
+    .stage {
+      max-width: 1120px;
+      width: 100%;
+      height: 520px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at 50% 30%, #1e293b, #060913 78%);
+      position: relative;
+      cursor: grab;
+    }
+    .stage:active { cursor: grabbing; }
+    .hint {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      font-size: 12px;
+      color: rgba(226, 232, 240, 0.72);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <input id="textInput" type="text" value="3D TEXT" maxlength="24" placeholder="यहाँ कोई भी लेटर या शब्द लिखें..." />
+    <label>रंग <input id="colorInput" type="color" value="#38bdf8" /></label>
+    <label>मोटाई <input id="depthInput" type="range" min="4" max="28" value="14" /></label>
+    <button id="rotBtn" type="button">Auto Rotate: ON</button>
+    <button id="resetBtn" class="off" type="button">Reset View</button>
+  </div>
+
+  <div id="stage" class="stage">
+    <div class="hint">Mouse drag से घुमाएँ • Scroll से zoom करें • ऊपर टाइप करते ही 3D अपडेट होगा</div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+
+    const stage = document.getElementById("stage");
+    const textInput = document.getElementById("textInput");
+    const colorInput = document.getElementById("colorInput");
+    const depthInput = document.getElementById("depthInput");
+    const rotBtn = document.getElementById("rotBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, stage.clientWidth / stage.clientHeight, 0.1, 100);
+    camera.position.set(0, 0.3, 7.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(stage.clientWidth, stage.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    stage.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    keyLight.position.set(4, 6, 7);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.1);
+    rimLight.position.set(-5, -3, -4);
+    scene.add(keyLight, rimLight);
+
+    const textGroup = new THREE.Group();
+    scene.add(textGroup);
+
+    let autoRotate = true;
+    let dragging = false;
+    let prevX = 0, prevY = 0;
+
+    function clearGroup(g) {
+      while (g.children.length) {
+        const obj = g.children[0];
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+          else obj.material.dispose();
+        }
+        g.remove(obj);
+      }
+    }
+
+    function build3DText() {
+      clearGroup(textGroup);
+      const raw = (textInput.value || "3D").trim() || "3D";
+      const colorHex = colorInput.value;
+      const layers = Number(depthInput.value);
+
+      // High-res 2D canvas for crisp English & Devanagari glyphs
+      const c = document.createElement("canvas");
+      const ctx = c.getContext("2d");
+      const fontSize = 180;
+      ctx.font = `900 ${fontSize}px "Noto Sans Devanagari", system-ui, -apple-system, sans-serif`;
+      const metrics = ctx.measureText(raw);
+      const textW = Math.max(220, Math.ceil(metrics.width + 80));
+      const textH = 260;
+
+      c.width = textW;
+      c.height = textH;
+      ctx.clearRect(0, 0, textW, textH);
+      ctx.font = `900 ${fontSize}px "Noto Sans Devanagari", system-ui, -apple-system, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(raw, textW / 2, textH / 2 + 8);
+
+      const alphaTex = new THREE.CanvasTexture(c);
+      alphaTex.colorSpace = THREE.NoColorSpace;
+
+      const aspect = textW / textH;
+      const planeH = 2.2;
+      const planeW = planeH * aspect;
+
+      const baseColor = new THREE.Color(colorHex);
+      const sideColor = baseColor.clone().multiplyScalar(0.55);
+
+      const planeGeo = new THREE.PlaneGeometry(planeW, planeH);
+
+      // Extruded depth stack using alpha-cutout layers
+      const depthSpan = 0.72;
+      for (let i = 0; i < layers; i++) {
+        const t = layers === 1 ? 0.5 : i / (layers - 1);
+        const z = (t - 0.5) * depthSpan;
+        const isCap = i === 0 || i === layers - 1;
+        const mat = new THREE.MeshStandardMaterial({
+          color: isCap ? baseColor : sideColor,
+          metalness: isCap ? 0.55 : 0.75,
+          roughness: isCap ? 0.24 : 0.35,
+          alphaMap: alphaTex,
+          alphaTest: 0.35,
+          side: THREE.DoubleSide
+        });
+        const layer = new THREE.Mesh(planeGeo, mat);
+        layer.position.z = z;
+        textGroup.add(layer);
+      }
+
+      // Auto-fit camera distance for long/short text
+      const fitDist = Math.max(5.5, planeW * 0.92);
+      camera.position.set(0, 0.25, fitDist);
+      camera.lookAt(0, 0, 0);
+    }
+
+    build3DText();
+
+    textInput.addEventListener("input", build3DText);
+    colorInput.addEventListener("input", build3DText);
+    depthInput.addEventListener("input", build3DText);
+
+    rotBtn.addEventListener("click", () => {
+      autoRotate = !autoRotate;
+      rotBtn.textContent = `Auto Rotate: ${autoRotate ? "ON" : "OFF"}`;
+      rotBtn.className = autoRotate ? "" : "off";
+    });
+
+    resetBtn.addEventListener("click", () => {
+      textGroup.rotation.set(0, 0, 0);
+      build3DText();
+    });
+
+    stage.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - prevX;
+      const dy = e.clientY - prevY;
+      prevX = e.clientX;
+      prevY = e.clientY;
+      textGroup.rotation.y += dx * 0.01;
+      textGroup.rotation.x += dy * 0.01;
+    });
+
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      camera.position.z = THREE.MathUtils.clamp(camera.position.z + e.deltaY * 0.004, 3.2, 22);
+    }, { passive: false });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (autoRotate && !dragging) {
+        textGroup.rotation.y += 0.012;
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+  </script>
+</body>
+</html>

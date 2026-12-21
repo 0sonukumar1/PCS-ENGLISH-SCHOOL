@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Emoji Count, Add & Subtract Studio — Big Emojis & Left Slide</title><script src="/netlifyiconjs/netlifyicon.js" defer></script>
+  <style>
+    :root {
+      --bg-base: #eef2f6;
+      --bg-elevated: rgba(255, 255, 255, 0.86);
+      --card-bg: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.35);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 26px 20px 56px;
+      background:
+        radial-gradient(circle at 12% 6%, rgba(14, 165, 233, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.09), transparent 40%),
+        linear-gradient(180deg, #f4f6f9 0%, #e9eef4 100%);
+    }
+
+    .shell {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 20px 24px;
+      border-radius: 22px;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .brand p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    .toolbar {
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    button {
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      background: #ffffff;
+      color: #334155;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(2, 132, 199, 0.45);
+      color: #0f172a;
+    }
+
+    button.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.24);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(318px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(15, 23, 42, 0.22);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
+    }
+
+    .card.correct {
+      border-color: rgba(22, 163, 74, 0.85);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16), 0 12px 26px rgba(22, 163, 74, 0.12);
+    }
+
+    .card.wrong {
+      border-color: rgba(225, 29, 72, 0.85);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14), 0 12px 26px rgba(225, 29, 72, 0.1);
+    }
+
+    .card-top {
+      padding: 10px 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.09);
+      color: #0369a1;
+      border: 1px solid rgba(2, 132, 199, 0.2);
+    }
+
+    .status-dot {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .card.correct .status-dot { color: #15803d; }
+    .card.wrong .status-dot { color: #be123c; }
+
+    .stage {
+      width: 100%;
+      height: 176px;
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #e6ecf3 82%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .answer-row {
+      padding: 12px 15px 14px;
+      background: #f8fafc;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .meta-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .label {
+      font-size: 13.5px;
+      color: #0f172a;
+      font-weight: 650;
+    }
+
+    .sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .answer-input {
+      width: 92px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1.8px solid rgba(15, 23, 42, 0.2);
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: 750;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .answer-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .card.correct .answer-input {
+      border-color: #16a34a;
+      color: #15803d;
+      background: #f0fdf4;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+    }
+
+    .card.wrong .answer-input {
+      border-color: #e11d48;
+      color: #be123c;
+      background: #fff1f2;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.13);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <h1>3D Emoji Count, Add &amp; Subtract Studio</h1>
+        <p>बड़े 3D इमोजी — सही उत्तर भरते ही = के आगे बड़ा आउटपुट और कार्ड के अंदर left slide</p>
+      </div>
+      <div class="stats">
+        <span id="scoreBadge" class="badge">सही: 0 / 42</span>
+        <button id="clearBtn" class="primary" type="button">Clear All</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div id="categoryTabs" class="tabs">
+        <button class="active" data-cat="all" type="button">All (42)</button>
+        <button data-cat="fruits" type="button">Fruits</button>
+        <button data-cat="games" type="button">Games</button>
+        <button data-cat="gadgets" type="button">Gadgets</button>
+        <button data-cat="gym" type="button">Gym</button>
+        <button data-cat="medical" type="button">Medical</button>
+        <button data-cat="everyday" type="button">Everyday</button>
+      </div>
+      <div class="tabs">
+        <button class="active" data-mode="all" type="button">All Modes</button>
+        <button data-mode="count" type="button">Count</button>
+        <button data-mode="add" type="button">Add (+)</button>
+        <button data-mode="sub" type="button">Subtract (-)</button>
+      </div>
+    </div>
+
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+
+    const puzzles = [
+      // Fruits (6)
+      { cat: "fruits", mode: "add", emoji: "🍋", a: 2, b: 3, title: "Lemon" },
+      { cat: "fruits", mode: "count", emoji: "🍎", a: 4, b: 0, title: "Apple" },
+      { cat: "fruits", mode: "sub", emoji: "🍌", a: 5, b: 2, title: "Banana" },
+      { cat: "fruits", mode: "count", emoji: "🍓", a: 5, b: 0, title: "Strawberry" },
+      { cat: "fruits", mode: "add", emoji: "🍊", a: 1, b: 4, title: "Orange" },
+      { cat: "fruits", mode: "sub", emoji: "🍇", a: 6, b: 3, title: "Grapes" },
+
+      // Games (6)
+      { cat: "games", mode: "add", emoji: "🎮", a: 2, b: 2, title: "Controller" },
+      { cat: "games", mode: "count", emoji: "🎲", a: 4, b: 0, title: "Dice" },
+      { cat: "games", mode: "sub", emoji: "⚽", a: 5, b: 2, title: "Football" },
+      { cat: "games", mode: "count", emoji: "🎯", a: 2, b: 0, title: "Dartboard" },
+      { cat: "games", mode: "add", emoji: "♟️", a: 3, b: 1, title: "Chess" },
+      { cat: "games", mode: "sub", emoji: "🏀", a: 6, b: 1, title: "Basketball" },
+
+      // Gadgets (6)
+      { cat: "gadgets", mode: "add", emoji: "📱", a: 2, b: 1, title: "Phone" },
+      { cat: "gadgets", mode: "count", emoji: "💻", a: 3, b: 0, title: "Laptop" },
+      { cat: "gadgets", mode: "sub", emoji: "🎧", a: 5, b: 3, title: "Headphones" },
+      { cat: "gadgets", mode: "count", emoji: "⌚", a: 4, b: 0, title: "Smartwatch" },
+      { cat: "gadgets", mode: "add", emoji: "📷", a: 2, b: 3, title: "Camera" },
+      { cat: "gadgets", mode: "sub", emoji: "🔋", a: 6, b: 4, title: "Battery" },
+
+      // Gym Gadgets (6)
+      { cat: "gym", mode: "add", emoji: "🏋️", a: 1, b: 2, title: "Weightlifter" },
+      { cat: "gym", mode: "count", emoji: "🤸", a: 3, b: 0, title: "Gymnast" },
+      { cat: "gym", mode: "sub", emoji: "🚴", a: 4, b: 2, title: "Spin Bike" },
+      { cat: "gym", mode: "count", emoji: "🥊", a: 4, b: 0, title: "Boxing Glove" },
+      { cat: "gym", mode: "add", emoji: "🏃", a: 1, b: 5, title: "Treadmill Run" },
+      { cat: "gym", mode: "sub", emoji: "🧗", a: 5, b: 1, title: "Climber" },
+
+      // Medical Gadgets (6)
+      { cat: "medical", mode: "add", emoji: "🩺", a: 2, b: 1, title: "Stethoscope" },
+      { cat: "medical", mode: "count", emoji: "🌡️", a: 3, b: 0, title: "Thermometer" },
+      { cat: "medical", mode: "sub", emoji: "💉", a: 4, b: 2, title: "Syringe" },
+      { cat: "medical", mode: "count", emoji: "🩹", a: 5, b: 0, title: "Bandage" },
+      { cat: "medical", mode: "add", emoji: "💊", a: 2, b: 4, title: "Capsule" },
+      { cat: "medical", mode: "sub", emoji: "🩻", a: 6, b: 2, title: "X-Ray" },
+
+      // Everyday / Gear (12)
+      { cat: "everyday", mode: "add", emoji: "🎒", a: 2, b: 1, title: "Bag" },
+      { cat: "everyday", mode: "sub", emoji: "👓", a: 5, b: 2, title: "Lens" },
+      { cat: "everyday", mode: "count", emoji: "🪑", a: 4, b: 0, title: "Chair" },
+      { cat: "everyday", mode: "add", emoji: "🧢", a: 1, b: 3, title: "Cap" },
+      { cat: "everyday", mode: "add", emoji: "👖", a: 2, b: 3, title: "Jeans / Pants" },
+      { cat: "everyday", mode: "count", emoji: "🪢", a: 3, b: 0, title: "Wire" },
+      { cat: "everyday", mode: "add", emoji: "🔌", a: 2, b: 2, title: "Switchboard" },
+      { cat: "everyday", mode: "sub", emoji: "⌨️", a: 5, b: 3, title: "Keyboard" },
+      { cat: "everyday", mode: "count", emoji: "🖱️", a: 4, b: 0, title: "Mouse" },
+      { cat: "everyday", mode: "add", emoji: "🔒", a: 3, b: 2, title: "Lock" },
+      { cat: "everyday", mode: "sub", emoji: "🔦", a: 6, b: 3, title: "Torch" },
+      { cat: "everyday", mode: "count", emoji: "🧳", a: 2, b: 0, title: "Suitcase" }
+    ];
+
+    function computeAnswer(p) {
+      if (p.mode === "count") return p.a;
+      if (p.mode === "sub") return p.a - p.b;
+      return p.a + p.b;
+    }
+
+    function buildBaseEquation(p) {
+      if (p.mode === "count") return `${p.emoji.repeat(p.a)} =`;
+      if (p.mode === "sub") return `${p.emoji.repeat(p.a)} - ${p.emoji.repeat(p.b)} =`;
+      return `${p.emoji.repeat(p.a)} + ${p.emoji.repeat(p.b)} =`;
+    }
+
+    function build3DEmojiTexture(p, showAnswer) {
+      const baseExpr = buildBaseEquation(p);
+      const ansCount = Math.max(0, computeAnswer(p));
+      const ansExpr = showAnswer ? p.emoji.repeat(ansCount) : "";
+
+      const c = document.createElement("canvas");
+      const ctx = c.getContext("2d");
+      c.width = 2800;
+      c.height = 460;
+
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.textBaseline = "middle";
+
+      const fontStack = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+      const baseFontSize = 114; // Large default emoji size
+      ctx.font = `700 ${baseFontSize}px ${fontStack}`;
+
+      if (!showAnswer) {
+        ctx.textAlign = "center";
+        ctx.fillText(baseExpr, c.width / 2, c.height / 2 + 8);
+      } else {
+        const gap = 48;
+        const baseW = ctx.measureText(baseExpr).width;
+
+        // Extra-large output emojis
+        let outFontSize = 158;
+        ctx.font = `700 ${outFontSize}px ${fontStack}`;
+        let outW = ctx.measureText(ansExpr).width;
+        const maxOutW = c.width - baseW - gap - 140;
+        if (outW > maxOutW && maxOutW > 180) {
+          outFontSize = Math.max(96, Math.floor(outFontSize * (maxOutW / outW)));
+          ctx.font = `700 ${outFontSize}px ${fontStack}`;
+          outW = ctx.measureText(ansExpr).width;
+        }
+
+        const totalW = baseW + gap + outW;
+        const startX = Math.max(56, (c.width - totalW) / 2);
+
+        ctx.textAlign = "left";
+        ctx.font = `700 ${baseFontSize}px ${fontStack}`;
+        ctx.fillText(baseExpr, startX, c.height / 2 + 8);
+
+        const outStartX = startX + baseW + gap;
+        ctx.save();
+        ctx.fillStyle = "rgba(22, 163, 74, 0.13)";
+        ctx.beginPath();
+        ctx.roundRect(outStartX - 18, 52, Math.min(outW + 36, c.width - outStartX - 18), c.height - 104, 42);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.font = `700 ${outFontSize}px ${fontStack}`;
+        ctx.fillText(ansExpr, outStartX, c.height / 2 + 12);
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function disposeGroup(group) {
+      group.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (obj.material.map) obj.material.map.dispose();
+          obj.material.dispose();
+        }
+      });
+    }
+
+    function build3DEmojiGroup(p, showAnswer) {
+      const group = new THREE.Group();
+      const tex = build3DEmojiTexture(p, showAnswer);
+      const layers = 9;
+      const depth = 0.45;
+      const planeW = showAnswer ? 14.5 : 7.8;
+      const planeH = showAnswer ? 2.65 : 2.35;
+      const geo = new THREE.PlaneGeometry(planeW, planeH);
+
+      for (let i = 0; i < layers; i++) {
+        const t = i / (layers - 1);
+        const isFront = i === layers - 1;
+        const mat = new THREE.MeshStandardMaterial({
+          map: tex,
+          transparent: true,
+          alphaTest: 0.25,
+          roughness: isFront ? 0.22 : 0.58,
+          metalness: isFront ? 0.14 : 0.42,
+          color: isFront ? 0xffffff : 0x94a3b8
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.z = (t - 0.5) * depth;
+        group.add(mesh);
+      }
+      return group;
+    }
+
+    const POOL_SIZE = 4;
+    const pool = Array.from({ length: POOL_SIZE }, () => {
+      const c = document.createElement("canvas");
+      const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true });
+      r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      return { canvas: c, renderer: r, owner: null };
+    });
+
+    const grid = document.getElementById("grid");
+    const scoreBadge = document.getElementById("scoreBadge");
+    const cards = [];
+
+    let activeCat = "all";
+    let activeMode = "all";
+
+    function applyFilters() {
+      let visibleTotal = 0;
+      let visibleCorrect = 0;
+
+      for (const entry of cards) {
+        const matchCat = activeCat === "all" || entry.cat === activeCat;
+        const matchMode = activeMode === "all" || entry.mode === activeMode;
+        const show = matchCat && matchMode;
+        entry.card.style.display = show ? "flex" : "none";
+        if (show) {
+          visibleTotal++;
+          if (entry.isCorrect) visibleCorrect++;
+        }
+      }
+      scoreBadge.textContent = `सही: ${visibleCorrect} / ${visibleTotal}`;
+    }
+
+    puzzles.forEach((p, idx) => {
+      const answer = computeAnswer(p);
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+
+      const modeLabel = p.mode === "count" ? "COUNT" : p.mode === "sub" ? "SUBTRACT" : "ADD";
+      const pill = document.createElement("span");
+      pill.className = "pill";
+      pill.textContent = `${p.cat} • ${modeLabel}`;
+
+      const statusDot = document.createElement("span");
+      statusDot.className = "status-dot";
+      statusDot.textContent = `#${idx + 1}`;
+
+      top.append(pill, statusDot);
+
+      const stage = document.createElement("div");
+      stage.className = "stage";
+
+      const row = document.createElement("div");
+      row.className = "answer-row";
+
+      const metaText = document.createElement("div");
+      metaText.className = "meta-text";
+
+      const label = document.createElement("span");
+      label.className = "label";
+      label.textContent = p.title;
+
+      const sub = document.createElement("span");
+      sub.className = "sub";
+      sub.textContent =
+        p.mode === "count"
+          ? "Count"
+          : p.mode === "sub"
+          ? `${p.a} - ${p.b} Subtract`
+          : `${p.a} + ${p.b} Add`;
+
+      metaText.append(label, sub);
+
+      const input = document.createElement("input");
+      input.type = "number";
+      input.className = "answer-input";
+      input.placeholder = "?";
+      input.min = "0";
+      input.max = "99";
+
+      row.append(metaText, input);
+      card.append(top, stage, row);
+      grid.appendChild(card);
+
+      const scene = new THREE.Scene();
+      scene.add(new THREE.AmbientLight(0xffffff, 1.35));
+      const dir = new THREE.DirectionalLight(0xffffff, 1.5);
+      dir.position.set(2, 4, 5);
+      scene.add(dir);
+
+      const defaultZ = 4.9;
+      const camera = new THREE.PerspectiveCamera(42, 318 / 176, 0.1, 50);
+      camera.position.set(0, 0, defaultZ);
+
+      let model = build3DEmojiGroup(p, false);
+      scene.add(model);
+
+      const entry = {
+        puzzle: p,
+        cat: p.cat,
+        mode: p.mode,
+        card,
+        stage,
+        input,
+        statusDot,
+        answer,
+        scene,
+        camera,
+        model,
+        phase: idx * 0.45,
+        slot: null,
+        isCorrect: false,
+        targetX: 0,
+        targetZ: defaultZ,
+        setReveal(reveal) {
+          const nextModel = build3DEmojiGroup(this.puzzle, reveal);
+          nextModel.position.x = this.model.position.x;
+          this.scene.remove(this.model);
+          disposeGroup(this.model);
+          this.model = nextModel;
+          this.scene.add(this.model);
+
+          if (reveal) {
+            const countFactor = Math.min(1, Math.max(0.35, this.answer / 8));
+            this.targetX = -1.75 * countFactor;
+            this.targetZ = 7.4;
+          } else {
+            this.targetX = 0;
+            this.targetZ = defaultZ;
+          }
+        }
+      };
+
+      input.addEventListener("input", () => {
+        const raw = input.value.trim();
+        card.classList.remove("correct", "wrong");
+        const wasCorrect = entry.isCorrect;
+        entry.isCorrect = false;
+        statusDot.textContent = `#${idx + 1}`;
+
+        if (raw !== "") {
+          if (Number(raw) === answer) {
+            card.classList.add("correct");
+            entry.isCorrect = true;
+            statusDot.textContent = `✓ ${answer}`;
+            if (!wasCorrect) entry.setReveal(true);
+          } else {
+            card.classList.add("wrong");
+            statusDot.textContent = "✕ फिर देखें";
+            if (wasCorrect) entry.setReveal(false);
+          }
+        } else if (wasCorrect) {
+          entry.setReveal(false);
+        }
+        applyFilters();
+      });
+
+      cards.push(entry);
+    });
+
+    document.querySelectorAll("#categoryTabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryTabs button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-mode]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeMode = btn.dataset.mode;
+        applyFilters();
+      });
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      cards.forEach((c, idx) => {
+        c.input.value = "";
+        c.card.classList.remove("correct", "wrong");
+        c.statusDot.textContent = `#${idx + 1}`;
+        if (c.isCorrect) {
+          c.isCorrect = false;
+          c.setReveal(false);
+        }
+      });
+      applyFilters();
+    });
+
+    function attachSlot(entry, slot) {
+      if (entry.slot === slot) return;
+      if (slot.owner && slot.owner !== entry) slot.owner.slot = null;
+      entry.slot = slot;
+      slot.owner = entry;
+      if (slot.canvas.parentElement !== entry.stage) {
+        entry.stage.innerHTML = "";
+        entry.stage.appendChild(slot.canvas);
+      }
+      const w = entry.stage.clientWidth || 318;
+      const h = entry.stage.clientHeight || 176;
+      entry.camera.aspect = w / h;
+      entry.camera.updateProjectionMatrix();
+      slot.renderer.setSize(w, h, false);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      for (const c of cards) {
+        if (c.card.style.display === "none") continue;
+        c.phase += 0.02;
+        c.model.rotation.y = Math.sin(c.phase) * 0.16;
+        c.model.position.y = Math.sin(c.phase * 1.4) * 0.04;
+        c.model.position.x += (c.targetX - c.model.position.x) * 0.12;
+        c.camera.position.z += (c.targetZ - c.camera.position.z) * 0.12;
+      }
+
+      const visible = cards
+        .filter((c) => c.card.style.display !== "none")
+        .map((c) => ({ c, r: c.stage.getBoundingClientRect() }))
+        .filter(({ r }) => r.bottom > -40 && r.top < window.innerHeight + 40)
+        .slice(0, POOL_SIZE);
+
+      let i = 0;
+      for (const { c } of visible) {
+        const slot = c.slot && c.slot.owner === c ? c.slot : pool[i % POOL_SIZE];
+        attachSlot(c, slot);
+        slot.renderer.render(c.scene, c.camera);
+        i++;
+      }
+    }
+
+    applyFilters();
+    animate();
+  </script>
+</body>
+</html>
