@@ -37,6 +37,8 @@
    
    .rotateONTrue{animation: rotateOnTrue 0.5s  linear  ;}
    .rotateONFalse{ animation: rotateONFalse 0.5s  linear  ;}
+   .videos_img_img_overlap ,.img_videos_videos_overlap {display: none !important; }
+    .img_videos_videos_overlap  video{cursor: not-allowed;pointer-events: none;}
       @keyframes rotateOnTrue {
           0%{transform: rotateZ(0deg)  ;}
           100%{transform: rotateZ(90deg)  ;}
@@ -61,9 +63,14 @@
 
       }
       .mcrd_specalBatch{text-align: center;display: flex;justify-content: center;align-items: center; 
-    
+    background-color: rgba(6, 7, 0, 0.24);
+    background:linear-gradient(hotpink,white,hotpink);margin-top: 10px;width: 200px;text-transform: uppercase;color: yellow !important;border: 2px solid rgb(253, 16, 135);
+    transition:rotate_border 2s all;box-shadow: 5px 5px 5px 5px rgba(255, 105, 180, 0.534);
       }
-       .mcrd_specalBatch a{background-color: white !important;}
+
+      .mcrd_specalBatch:hover{ box-shadow: 7px 7px 7px 7px rgba(255, 105, 180, 0.534);border-radius: 50pc; transform: rotateZ(0deg);}
+       .mcrd_specalBatch a{background-color: redd!important;color: black;background-color: blackp;text-decoration-style:; }
+  .mcrd_specalBatch a:hover{background-color: redd!important;color: black;background-color: blackp;   }
       .open_rshu{animation: open_rshu 0.2s linear;
       
       }
@@ -82,10 +89,12 @@
         100%{transform: translateX(90vw);}
       }
     </style>
-     
+     <link rel="stylesheet" href="/comman/slide/img_slide.css">
+     <script src="/comman/slide/img_slide.js" defer></script>
   </head>
   <body>
-
+    
+<!-- slide image contener up -->
    <div class="container zindex_1">
       
       
@@ -108,7 +117,24 @@
         <button type="button" class="home_three_bar">☰</button>
          
       </header>
-
+      <!--class="slider_hole_container" down  -->
+      <div class="slider_hole_container">
+  <div class="slider" id="slider" aria-label="Seamless Automatic Image Slider">
+    <div class="slides" id="slides">
+      <img src="/comman/slide/img_slide/slide1.jpg" alt="Slide 1" loading="eager" decoding="async" />
+      <img src="/comman/slide/img_slide/slide2.jpg" alt="Slide 2" loading="eager" decoding="async" />
+      <img src="/comman/slide/img_slide/slide3.jpg" loading="eager" decoding="async" />
+      <img src="/comman/slide/img_slide/slide4.jpg" alt="Slide 4" loading="eager" decoding="async" />
+      <img src="/comman/slide/img_slide/slide5.jpg" alt="Slide 5" loading="eager" decoding="async" />
+    </div>
+  
+    <button class="omr-slider-nav-btn prev" id="prevBtn" aria-label="Previous slide">&#10094;</button>
+    <button class="omr-slider-nav-btn next" id="nextBtn" aria-label="Next slide">&#10095;</button>
+  
+    <div class="dots" id="dots"style="margin:-10px"></div>
+  </div>
+  </div>
+  <!--class="slider_hole_container" up  -->
       <div class="right_side_hide_upper">
          
 
@@ -201,28 +227,7 @@
 
 </ol></div>
 </details>
-<!-- 
-<details style="margin-bottom: 10vh;display: none;">
-  <summary>Specal Batch</summary>
-  <div class="under_DS">
-    <ol>
-        <li><a href="/specal_batch/fraction_add.html">fraction addition(+)</a></li>
-        <li><a href="/specal_batch/color_background.html">background color</a></li>
-        <li><a href="/specal_batch/testcolor.html">color picker</a></li>
-        <li><a href="/specal_batch/trainmove.html">train traveling</a></li>
-        <li><a href="/specal_batch/boating_in_water.html">boat traveling</a></li>
-        <li><a href="/specal_batch/water_tank.html">water Tank flow</a></li>
-        <li><a href="/specal_batch/monkey_sliding.html">monkey jumping</a></li>
-        <li><a href="/specal_batch/mango.html">mango collecting</a></li>
-        <li><a href="/specal_batch/work_time.html">work time</a></li>
-        <li><a href="/specal_batch/paddy.html">paddy cutting</a></li>
-        <li><a href="/specal_batch/balloon_liking.html">balloon diffusing</a></li>
-       
-      
-    </ol>
-  </div>
-</details>
- -->
+ 
 
 
         <!-- <div class="right_side_hide_upper"> -->
@@ -230,9 +235,9 @@
 
 
 
-<!-- <div style="display: flex;justify-content: center;align-items: center;"> <a href="d"><img src="/image_container/asmd_image.jpeg" alt=""style="width: 100px;">बच्चों का टास्क</a></div> -->
+ 
 
-<div class="" style="display:fldex;width: 20vw;height: 20vw;overflow: hiddene; display: flex;justify-content: center;align-items: center;border: 0px solid rgb(235, 73, 73);border-radius: 50%; transform:translateY(30vw) translateX(35vh) ;background-color: transparent">
+<div class="img_videos_videos_overlap " style="display:fldex;width: 20vw;height: 20vw;overflow: hiddene; display: flex;justify-content: center;align-items: center;border: 0px solid rgb(235, 73, 73);border-radius: 50%; transform:translateY(30vw) translateX(35vh) ;background-color: transparent">
 <video src="/image_container/comman_image/pcs_school_overview_videos.mp4" autoplay muted loop playsinline controls
   style="
     width: 100%;
@@ -247,13 +252,13 @@
         <div class="microdiv_container_without_mcd1"> 
 
 
-<div class="microdiv" style="background-color: transparent;width: 99vw;height:auto;object-fit: cover;margin: 2rem;padding: 0%;"> 
+<div class="microdiv videos_img_img_overlap" style="background-color: transparent;width: 99vw;height:auto;object-fit: cover;margin: 2rem;padding: 0%;"> 
   
   <img src="/image_container/comman_image/pcs_school_image1.3.jpeg" alt=""style="width:100%;height:100%;">
 
 
 </div>
-<div class="microdiv mcrd_specalBatch"><a href="/specal_batch/specal_batch.html"style="border:2px solid white;border-radius:1pc;padding:0.5rem">Specal Batch</a> </div>
+<div class="microdiv mcrd_specalBatch"><a href="/specal_batch/specal_batch.html"style="border:0px solid white;border-radius:1pc;padding:0.5rem">Specal Batch</a> </div>
 <!-- <div class="microdiv microdiv1"> </div> -->
 
 <div class="microdiv" style="background-color: transparent;"> </div>

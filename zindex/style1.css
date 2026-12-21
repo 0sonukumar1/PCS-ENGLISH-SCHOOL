@@ -77,7 +77,9 @@ div .mc_d1 h1 {
   margin-right: auto;
   padding-left: 20px;
 }
-
+.microdiv mcrd_specalBatch{background-color: red;}
+div .microdiv mcrd_specalBatch{background-color: green;}
+.home_three_bar{ cursor: pointer;}
 @media screen and (max-width: 600px) {
   /* div .home_three_bar {
     width: 50px;
