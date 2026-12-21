@@ -50,7 +50,7 @@
   background-color: white;
 }
 .microdiv a {
-  border: 1px solid rgb(255, 255, 255);
+  border: 1px solid rgb(255, 255, 255);box-shadow: 2px 2px 2px 2px rgba(80, 78, 78, 0.658);
 }
 .mcrd_specalBatch {
   width: 50vw;
