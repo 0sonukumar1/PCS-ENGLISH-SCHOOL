@@ -5,36 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>क्रिस्टल क्लियर पानी की तरंग और 3D मछलियाँ</title><script src="/netlifyiconjs/netlifyicon.js" defer></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #eef8fc;
+      background: #e6f4f9;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      color: #1b4d63;
+      color: #144963;
       font-family: system-ui, -apple-system, sans-serif;
       gap: 12px;
     }
+    html,body{width: 100%;height: 100%;overflow: hidden;};
+
     canvas {
       border-radius: 14px;
-      box-shadow: 0 14px 38px rgba(18, 72, 102, 0.14);
+      box-shadow: 0 16px 42px rgba(13, 68, 98, 0.18);
       cursor: crosshair;
       max-width: 95vw;
       max-height: 82vh;
       background:
-        radial-gradient(circle at 30% 25%, #ffffff 0%, #eef7fb 55%, #d9edf6 100%);
+        radial-gradient(circle at 22% 20%, #e7fbff 0%, #c8edf7 48%, #9ad4ea 100%);
     }
+    canvas#water{position: fixed;width: 100vw;height: 100vh;display: block;cursor: crosshair;}
     .hint {
       font-size: 0.95rem;
-      opacity: 0.85;
+      opacity: 0.88;
     }
   </style>
 </head>
 <body>
   <canvas id="water" width="760" height="500"></canvas>
-  <p class="hint">क्लिक या ड्रैग करें — हल्की तरंगें और 3D अंदाज़ में तैरती-उछलती मछलियाँ</p>
+  <!-- <p class="hint">क्लिक या ड्रैग करें — हल्की तरंगें और 3D अंदाज़ में तैरती-उछलती मछलियाँ</p> -->
 
   <script>
     const canvas = document.getElementById("water");

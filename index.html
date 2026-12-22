@@ -11,6 +11,7 @@
     <link rel="shortcut icon" href="/task/PCS_LOGO.jpeg" type="image/x-icon">
     <link rel="stylesheet" href="/zindex/style1.css">
     <style>
+        .zindex_1 iframe{background: whitesmoke !important;}
         * {
             font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
         }
@@ -127,7 +128,7 @@
         }
 
         details summary::after {
-            content: "→";
+            content: "☀︎";
             transition: transform 0.2s ease;
             margin-left: 0px;
             display: flex;
@@ -233,7 +234,7 @@
     <div class="container zindex_1">
 
 
-        <iframe src="/specal_batch/animation/swiming_fish2.html" frameborder="0"
+        <iframe src="" frameborder="0"
             style="width: 100vw; height: 100vh; border: none;"></iframe>
 
 
@@ -277,6 +278,18 @@
 
 
 
+            <details>
+                <summary style="cursor: pointer;"> BACKGROUND MODE</summary>
+                <div class="under_DS">
+                    <ol class="BACKGROUND_MODE">
+                        <li>Default</li>
+                        <li>Fish swiming lw</li>
+                        <li>Fish swiming lb</li>
+                        <li>What's app</li>
+                        <li>Solar systems</li>
+                    </ol>
+                </div>
+            </details>
             <details class="custom-details">
                 <summary>Class Wise </summary>
 
@@ -453,7 +466,34 @@
 
     <!--  -->
 
-    <script>function dateheaders() {
+    <script>
+        function background_mode(){  
+    const BACKGROUND_MODE=document.querySelector(".BACKGROUND_MODE");
+    const B_M_ALL_li=document.querySelectorAll(".BACKGROUND_MODE li")
+    B_M_ALL_li.forEach((el,index)=>{el.classList.add=`mba_li${index}`;
+         el.style.cursor="pointer";
+    });
+    const zindex_1_iframe=document.querySelector(".zindex_1 iframe");
+    BACKGROUND_MODE.addEventListener("click",(e)=>{
+         console.log(B_M_ALL_li.length,e.target.classList)
+for(let i=0;i< B_M_ALL_li.length;i++ ){ 
+       if(e.target.classList.add ===`mba_li${i}`){
+ 
+
+zindex_1_iframe.src=`/specal_batch/animation/zindex1_${i}.html`
+       }
+}
+    })
+     
+          
+
+
+     };background_mode()
+    
+    
+    
+    
+    function dateheaders() {
             const startYear = 2025;
             const currentYear = new Date().getFullYear();
 
